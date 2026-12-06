@@ -54,7 +54,7 @@ export default function Home() {
             </AnnotationBox>
 
             <AnnotationBox className="left-[686px] top-[78px]" widthClass="w-[420px]">
-              <span className="font-bold">ux designer</span> passionate about using <span className="font-bold">empathy</span> to create{' '}
+              <span className="font-bold">product designer</span> passionate about using <span className="font-bold">empathy</span> to create{' '}
               <span className="font-bold">intuitive user interfaces</span>
             </AnnotationBox>
 
