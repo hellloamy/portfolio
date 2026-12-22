@@ -213,3 +213,237 @@ html[data-intro] * {
     animation: none;
   }
 }
+
+/* Seal intro: a letter drops into an envelope, the flap folds shut and the seal is
+   stamped over it. Every delay below is on one shared clock that starts when
+   SealIntro begins playing; the stamp lands at 1.8s and the panel leaves at 3.1s. */
+.seal-scene {
+  position: relative;
+  width: 560px;
+  height: 360px;
+  animation:
+    seal-arrive 0.5s cubic-bezier(0.2, 1.25, 0.4, 1) both,
+    seal-recentre 0.45s 0.95s ease-in-out forwards,
+    seal-thud 0.34s 1.8s linear;
+}
+
+/* Three redrawn frames flipped at 7fps, so the lines shimmer as if inked by hand */
+.seal-ink {
+  position: absolute;
+  background-size: 300% 100%;
+  animation: seal-boil 0.42s steps(3) infinite;
+}
+
+@keyframes seal-boil {
+  to {
+    background-position-x: var(--strip);
+  }
+}
+
+/* Sits low while the flap is up, so the open envelope is what's centred */
+@keyframes seal-arrive {
+  from {
+    transform: translateY(100vh) rotate(-5deg);
+  }
+  to {
+    transform: translateY(110px) rotate(0deg);
+  }
+}
+
+@keyframes seal-recentre {
+  from {
+    transform: translateY(110px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes seal-thud {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  22% {
+    transform: translateY(12px) scale(1.025, 0.955);
+  }
+  55% {
+    transform: translateY(-4px) scale(0.995, 1.012);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+.seal-letter {
+  animation:
+    seal-boil 0.42s steps(3) infinite,
+    seal-letter 0.42s 0.55s cubic-bezier(0.6, 0, 0.8, 0.5) both;
+}
+
+@keyframes seal-letter {
+  from {
+    transform: translateY(-190px) rotate(-2deg);
+  }
+  to {
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+/* The fold is two flaps sharing a hinge: the inside squashes down to the crease,
+   then the outside unfolds from it in front of the letter. */
+.seal-flap-open {
+  transform-origin: 50% calc(100% - 12px);
+  animation:
+    seal-boil 0.42s steps(3) infinite,
+    seal-flap-open 0.2s 0.97s ease-in both;
+}
+
+@keyframes seal-flap-open {
+  from {
+    transform: scaleY(1);
+  }
+  to {
+    transform: scaleY(0);
+  }
+}
+
+.seal-flap-closed {
+  transform-origin: 50% 12px;
+  animation:
+    seal-boil 0.42s steps(3) infinite,
+    seal-flap-closed 0.26s 1.17s cubic-bezier(0.2, 0.7, 0.4, 1.3) both;
+}
+
+@keyframes seal-flap-closed {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.seal-stamp {
+  transform-origin: 50% 100%;
+  animation:
+    seal-boil 0.42s steps(3) infinite,
+    seal-stamp 1.06s 1.4s both;
+}
+
+/* Hovers in, slams at 1.8s, leans on it, then lifts clear */
+@keyframes seal-stamp {
+  0% {
+    transform: translateY(-110vh) rotate(9deg);
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.4, 1);
+  }
+  24% {
+    transform: translateY(-190px) rotate(5deg);
+    animation-timing-function: cubic-bezier(0.8, 0, 1, 0.7);
+  }
+  37.7% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+  43% {
+    transform: translateY(0) rotate(0deg) scale(1.05, 0.93);
+  }
+  60% {
+    transform: translateY(0) rotate(0deg) scale(1.02, 0.97);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.5);
+  }
+  100% {
+    transform: translateY(-120vh) rotate(-8deg);
+  }
+}
+
+/* The impression appears under the stamp, which hides it until it lifts. The paper
+   backing interrupts the flap lines so they don't run through the characters. */
+.seal-mark {
+  position: absolute;
+  left: 219px;
+  top: 107px;
+  width: 122px;
+  height: 197px;
+  max-width: none;
+  border-radius: 14px;
+  background: #fffaf7;
+  visibility: hidden;
+  animation: seal-show 1ms 1.86s forwards;
+}
+
+@keyframes seal-show {
+  to {
+    visibility: visible;
+  }
+}
+
+.seal-burst {
+  opacity: 0;
+  animation:
+    seal-boil 0.42s steps(3) infinite,
+    seal-burst 0.36s 1.8s cubic-bezier(0.1, 0.7, 0.4, 1);
+}
+
+@keyframes seal-burst {
+  from {
+    opacity: 1;
+    transform: scale(0.7);
+  }
+  70% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.18);
+  }
+}
+
+.seal-petal {
+  position: absolute;
+  left: 244px;
+  top: 164px;
+  width: 72px;
+  height: 82px;
+  visibility: hidden;
+  animation: seal-petal 1.3s 1.82s forwards;
+}
+
+/* Kicked out by the impact, then drifting down */
+@keyframes seal-petal {
+  0% {
+    visibility: visible;
+    transform: translate(0, 0) rotate(0deg) scale(0.4);
+    animation-timing-function: cubic-bezier(0.1, 0.7, 0.3, 1);
+  }
+  38% {
+    transform: translate(var(--x), var(--y)) rotate(calc(var(--r) * 0.7)) scale(0.8);
+    animation-timing-function: ease-in-out;
+  }
+  100% {
+    visibility: visible;
+    transform: translate(calc(var(--x) * 1.12), calc(var(--y) + 70px)) rotate(var(--r)) scale(0.8);
+  }
+}
+
+/* Mailed: the envelope dips, then shoots up ahead of the panel */
+.seal-intro.is-leaving {
+  transform: translateY(-100%);
+  transition: transform 0.62s 0.18s cubic-bezier(0.7, 0, 0.3, 1);
+}
+
+.is-leaving .seal-mail {
+  animation: seal-mail 0.6s both;
+}
+
+@keyframes seal-mail {
+  0% {
+    transform: translateY(0);
+    animation-timing-function: ease-out;
+  }
+  30% {
+    transform: translateY(26px) scale(1.02, 0.97);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.6);
+  }
+  100% {
+    transform: translateY(-70vh) rotate(-3deg);
+  }
+}

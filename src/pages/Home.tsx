@@ -1,6 +1,6 @@
 import Layout from '../components/Layout'
 import SelectionBox from '../components/SelectionBox'
-import IntroSplash from '../components/IntroSplash'
+import SealIntro from '../components/SealIntro'
 import ProjectCard from '../components/ProjectCard'
 import SpinningCd from '../components/SpinningCd'
 import WinkingFace from '../components/WinkingFace'
@@ -42,7 +42,7 @@ export default function Home() {
     <Layout>
       <>
         {/* Home only, and it replays on every mount rather than once per session. */}
-        <IntroSplash />
+        <SealIntro />
 
         {/* Hero — tight bounding box around just the wordmark cluster, centered in one viewport */}
         <div className="relative hidden min-h-[calc(150vh-90px)] items-center justify-center md:flex">
