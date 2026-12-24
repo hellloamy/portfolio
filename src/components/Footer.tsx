@@ -1,31 +1,74 @@
-import arrowExternal from '../assets/icons/arrow-external.svg'
+import { useEffect, useState } from 'react'
+import cloudLeft from '../assets/images/footer/cloud-left.svg'
+import cloudRight from '../assets/images/footer/cloud-right.svg'
 
+/** The day the site was built, which is the day it was pushed. Set in vite.config.ts. */
+declare const __LAST_PUSH__: string
+
+/** The place Amy is in right now is black and the other is gray: move `here` to switch */
+const places = [
+  { name: 'champaign, il', timeZone: 'America/Chicago', here: false },
+  { name: 'livingston, nj', timeZone: 'America/New_York', here: true },
+].map((place) => ({
+  ...place,
+  format: new Intl.DateTimeFormat('en-US', {
+    timeZone: place.timeZone,
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hourCycle: 'h23',
+    timeZoneName: 'short',
+  }),
+}))
+
+/** Its own component, so only the clocks redraw each second */
+function Clocks() {
+  const [now, setNow] = useState(() => new Date())
+
+  useEffect(() => {
+    const id = window.setInterval(() => setNow(new Date()), 1000)
+    return () => window.clearInterval(id)
+  }, [])
+
+  return (
+    <div className="footer-places">
+      {places.map(({ name, format, here }) => {
+        // "14:43:33 CST", or CDT in summer
+        const [time, zone] = format.format(now).split(' ')
+        return (
+          <p key={name} className={here ? 'is-here' : undefined}>
+            <span>{name}</span>
+            <span>{time}</span>
+            <span>{zone}</span>
+          </p>
+        )
+      })}
+    </div>
+  )
+}
+
+/** The footer on every page. Styled by .site-footer in index.css. */
 export default function Footer() {
   return (
-    <footer className="flex items-end justify-between">
-      <div className="text-[24px] text-black tracking-[-0.96px] leading-normal">
-        <p className="m-0 text-gray-2">© Amy Wang, 2026</p>
-        <p className="m-0 hidden sm:block">built and designed with love and lots of podcasts</p>
+    <footer className="site-footer">
+      <div className="footer-info">
+        <div className="footer-credit">
+          <p>© built by amy wang</p>
+          <p>last push: {__LAST_PUSH__}</p>
+        </div>
+        <Clocks />
       </div>
-      {/* On a phone the pair drops to the copyright's own size and sits close
-          together, so the row reads as one group rather than two words pushed
-          against opposite edges. Full size from sm up. */}
-      <div className="flex gap-5 items-center sm:gap-12">
-        <a
-          href="mailto:agwang2@illinois.edu"
-          className="flex gap-1.5 items-center justify-center text-[24px] text-black tracking-[-0.96px] sm:gap-2 sm:text-[32px] sm:tracking-[-1.28px]"
-        >
-          email
-          <img src={arrowExternal} alt="" className="size-[18px] sm:size-6" />
-        </a>
-        <a
-          href="https://www.linkedin.com/in/amywang6"
-          target="_blank"
-          rel="noreferrer"
-          className="flex gap-1.5 items-center justify-center text-[24px] text-black tracking-[-0.96px] sm:gap-2 sm:text-[32px] sm:tracking-[-1.28px]"
-        >
+      <div className="footer-clouds" aria-hidden="true">
+        <img src={cloudLeft} alt="" />
+        <img src={cloudRight} alt="" />
+      </div>
+      <div className="footer-links">
+        <a href="mailto:agwang2@illinois.edu">email</a>
+        <a href="https://www.linkedin.com/in/amywang6" target="_blank" rel="noreferrer">
           linkedin
-          <img src={arrowExternal} alt="" className="size-[18px] sm:size-6" />
+        </a>
+        <a href="/amy-wang-resume.pdf" target="_blank" rel="noreferrer">
+          resume
         </a>
       </div>
     </footer>

@@ -105,11 +105,11 @@ function SparkleIcon({ className }: { className?: string }) {
   )
 }
 
-function PixelStat({ value, label }: { value: string; label: string }) {
+function Stat({ value, label }: { value: string; label: string }) {
   return (
     <div className="flex flex-col items-center text-center">
-      <p className="font-pixel text-[165px] leading-none -mb-4">{value}</p>
-      <p className="text-[24px] tracking-[-0.96px] whitespace-nowrap">{label}</p>
+      <p className="mb-3 text-[80px] leading-none">{value}</p>
+      <p className="text-[24px] whitespace-nowrap">{label}</p>
     </div>
   )
 }
@@ -117,9 +117,8 @@ function PixelStat({ value, label }: { value: string; label: string }) {
 function InsightCell({ insight, className }: { insight: { n: string; text: string }; className?: string }) {
   return (
     <div className={`flex flex-1 flex-col items-center px-6 py-10 text-center ${className ?? ''}`}>
-      {/* pixel glyphs sit low in their line box; nudge up to optically centre */}
-      <p className="font-pixel text-[165px] leading-none -mb-4 -translate-y-[18px]">{insight.n}</p>
-      <p className="text-[24px] tracking-[-0.96px]">{insight.text}</p>
+      <p className="mb-3 text-[80px] leading-none">{insight.n}</p>
+      <p className="text-[24px]">{insight.text}</p>
     </div>
   )
 }
@@ -137,8 +136,8 @@ function PairedVersionCard({
 }) {
   return (
     <div className="flex flex-col items-center gap-12">
-      <PixelStat value={number} label={title} />
-      <div className="text-[24px] tracking-[-0.96px]">
+      <Stat value={number} label={title} />
+      <div className="text-[24px]">
         <p>
           <span className="text-[20px] text-gray-2">pros</span> {pros}
         </p>
@@ -175,23 +174,21 @@ export default function XRedesign() {
           <img src={heroArt} alt="X Redesign hero collage" className="size-full object-cover" />
         </div>
 
-        <div className="mt-1 flex items-baseline">
-          <span className="font-pixel text-[165px] leading-none mr-[16px]">X</span>
-          <span className="font-pixel text-[165px] leading-none mr-[-8px]">R</span>
-          <span className="text-[80px] leading-none tracking-[-3.2px]">edesign</span>
+        <div className="mb-6 mt-14">
+          <span className="text-[80px] leading-none">X Redesign</span>
         </div>
 
-        <p className="text-[24px] tracking-[-0.96px]">
+        <p className="text-[24px]">
           Simplifying X for a more intuitive experience, with my work focused on Trending, side navigation, and
           search.
         </p>
 
         <div className="mt-12 w-full border-t border-gray-2/20" />
-        <div className="mt-5 flex w-full items-center justify-between">
+        <div className="mt-5 grid w-full grid-cols-2 gap-y-8 sm:flex sm:items-center sm:justify-between">
           {metaItems.map((m) => (
             <div key={m.label} className="flex flex-col items-start gap-4">
-              <p className="text-[20px] text-gray-2 tracking-[-0.8px]">{m.label}</p>
-              <p className="text-[24px] text-black tracking-[-0.96px]">{m.value}</p>
+              <p className="text-[20px] text-gray-2">{m.label}</p>
+              <p className="text-[24px] text-black">{m.value}</p>
             </div>
           ))}
         </div>
@@ -199,7 +196,7 @@ export default function XRedesign() {
 
         {/* Pain points */}
         <section className="mt-24">
-          <p className="mb-[37px] text-[20px] text-gray-2 tracking-[-0.8px]">pain points</p>
+          <p className="mb-[37px] text-[20px] text-gray-2">pain points</p>
           <div className="flex w-full justify-between rounded-3xl bg-white px-10 py-12">
             {painPoints.map((p, i) => (
               <div
@@ -209,11 +206,11 @@ export default function XRedesign() {
                 {p.iconFirst ? (
                   <>
                     <SparkleIcon className="size-[77px]" />
-                    <p className="text-[24px] tracking-[-0.96px]">{p.text}</p>
+                    <p className="text-[24px]">{p.text}</p>
                   </>
                 ) : (
                   <>
-                    <p className="text-[24px] tracking-[-0.96px]">{p.text}</p>
+                    <p className="text-[24px]">{p.text}</p>
                     <SparkleIcon className="size-[77px]" />
                   </>
                 )}
@@ -224,16 +221,13 @@ export default function XRedesign() {
 
         {/* Competitor analysis */}
         <section className="mt-24">
-          <p className="mb-[37px] text-[20px] text-gray-2 tracking-[-0.8px]">competitor analysis</p>
+          <p className="mb-[37px] text-[20px] text-gray-2">competitor analysis</p>
           <div className="flex w-full items-stretch overflow-hidden rounded-3xl bg-white">
             {/* Left half: stat + logos above the rule, strengths/weaknesses below */}
             <div className="flex w-1/2 flex-col">
               <div className="flex items-stretch">
                 <div className="flex w-[42%] items-center justify-center py-10">
-                  {/* pixel glyphs sit low in their line box; nudge up to optically centre */}
-                  <div className="-translate-y-[18px]">
-                    <PixelStat value="5" label="Competitors" />
-                  </div>
+                  <Stat value="5" label="Competitors" />
                 </div>
                 <div className="flex flex-1 items-center justify-center border-l border-gray-2/20 py-10">
                   <img
@@ -246,16 +240,16 @@ export default function XRedesign() {
 
               <div className="flex flex-1 flex-col justify-center gap-12 border-t border-gray-2/20 px-10 py-12">
                 <div className="flex gap-10">
-                  <p className="w-[170px] shrink-0 text-[24px] text-gray-2 tracking-[-0.96px]">Strengths</p>
-                  <div className="text-[24px] tracking-[-0.96px]">
+                  <p className="w-[170px] shrink-0 text-[24px] text-gray-2">Strengths</p>
+                  <div className="text-[24px]">
                     <p>Strong community features</p>
                     <p>Customizable feeds</p>
                     <p>Better content controls</p>
                   </div>
                 </div>
                 <div className="flex gap-10">
-                  <p className="w-[170px] shrink-0 text-[24px] text-gray-2 tracking-[-0.96px]">Weaknesses</p>
-                  <div className="text-[24px] tracking-[-0.96px]">
+                  <p className="w-[170px] shrink-0 text-[24px] text-gray-2">Weaknesses</p>
+                  <div className="text-[24px]">
                     <p>Crowded UI</p>
                     <p>Confusing icons</p>
                     <p>Large ads</p>
@@ -273,7 +267,7 @@ export default function XRedesign() {
                   alt="Competitor screenshot showing organized subsections"
                   className="w-full rounded-[4px] border-8 border-white object-cover shadow-[0_20px_35px_-12px_rgba(0,0,0,0.25)]"
                 />
-                <figcaption className="mt-5 text-[20px] tracking-[-0.8px]">
+                <figcaption className="mt-5 text-[20px]">
                   Subsections are more organized and curated for the user specifically
                 </figcaption>
               </figure>
@@ -283,7 +277,7 @@ export default function XRedesign() {
                   alt="Competitor screenshot showing overcrowded UI"
                   className="w-full rounded-[4px] border-8 border-white object-cover shadow-[0_20px_35px_-12px_rgba(0,0,0,0.25)]"
                 />
-                <figcaption className="mt-5 text-[20px] tracking-[-0.8px]">
+                <figcaption className="mt-5 text-[20px]">
                   However, screens can get overcrowded with icons and text
                 </figcaption>
               </figure>
@@ -295,14 +289,11 @@ export default function XRedesign() {
         <section className="mt-24">
           <div className="flex w-full flex-wrap items-stretch gap-11">
             <div className="flex w-[484px] flex-col">
-              <p className="mb-[37px] text-[20px] text-gray-2 tracking-[-0.8px]">user interviews &amp; affinity mapping</p>
+              <p className="mb-[37px] text-[20px] text-gray-2">user interviews &amp; affinity mapping</p>
               <div className="flex w-full flex-1 flex-col justify-center gap-20 rounded-3xl bg-white px-10 py-10">
                 <div className="flex items-center gap-8">
-                  {/* pixel glyphs sit low in their line box; nudge up to optically centre */}
-                  <div className="-translate-y-[18px]">
-                    <PixelStat value="10" label="Interviewees" />
-                  </div>
-                  <p className="flex-1 text-[24px] tracking-[-0.96px]">
+                  <Stat value="10" label="Interviewees" />
+                  <p className="flex-1 text-[24px]">
                     We asked peers with &amp; without X experience to test three user flows, documenting their
                     frustrations and critiques.
                   </p>
@@ -316,7 +307,7 @@ export default function XRedesign() {
                 >
                   <img src={affinityMapping} alt="Affinity mapping of interview notes" className="block w-full" />
                   <span className="absolute inset-0 flex items-center justify-center bg-black/0 transition-colors duration-200 group-hover:bg-black/40">
-                    <span className="text-[20px] tracking-[-0.8px] text-white opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+                    <span className="text-[20px] text-white opacity-0 transition-opacity duration-200 group-hover:opacity-100">
                       click to expand
                     </span>
                   </span>
@@ -324,7 +315,7 @@ export default function XRedesign() {
               </div>
             </div>
             <div className="flex w-[525px] flex-col">
-              <p className="mb-[37px] text-[20px] text-gray-2 tracking-[-0.8px]">synthesis — what should be done?</p>
+              <p className="mb-[37px] text-[20px] text-gray-2">synthesis — what should be done?</p>
               {/* Two independent columns so each cell's rule sits directly below its own
                   content — giving every number + description the same padding. */}
               <div className="flex w-full items-stretch overflow-hidden rounded-3xl bg-white">
@@ -350,11 +341,11 @@ export default function XRedesign() {
           <ScrollMorph>
             {(progress) => (
               <>
-                <p className="mb-[37px] text-[20px] text-gray-2 tracking-[-0.8px]">
+                <p className="mb-[37px] text-[20px] text-gray-2">
                   {progress < 0.5 ? 'original info architecture' : 'redesigned info architecture'}
                 </p>
                 <div className="relative h-[930px] w-full rounded-3xl bg-white">
-                  <p className="absolute left-10 top-[41.5px] text-[20px] text-gray-2 tracking-[-0.8px]">
+                  <p className="absolute left-10 top-[41.5px] text-[20px] text-gray-2">
                     tabs under search &amp; trending
                   </p>
                   <div className="absolute left-[170px] top-[81.5px]">
@@ -363,7 +354,7 @@ export default function XRedesign() {
                   <div className="absolute left-10 top-[393.5px]">
                     <MorphingFlowChart before={menuBefore} after={menuAfter} scale={0.65} progress={progress} />
                   </div>
-                  <p className="absolute right-10 top-[858.5px] text-[20px] text-gray-2 tracking-[-0.8px]">
+                  <p className="absolute right-10 top-[858.5px] text-[20px] text-gray-2">
                     side navigation
                   </p>
                 </div>
@@ -375,7 +366,7 @@ export default function XRedesign() {
         {/* User personas & journey mapping — one card: who he is, then where the
             current flow loses him, step by step. */}
         <section className="mt-24">
-          <p className="mb-[37px] text-[20px] text-gray-2 tracking-[-0.8px]">user personas &amp; journey mapping</p>
+          <p className="mb-[37px] text-[20px] text-gray-2">user personas &amp; journey mapping</p>
 
           <div className="w-full overflow-hidden rounded-3xl bg-white">
             <div className="flex items-center gap-8 px-10 py-9">
@@ -385,13 +376,13 @@ export default function XRedesign() {
                 className="size-[104px] shrink-0 rounded-2xl object-cover"
               />
               <div>
-                <p className="text-[32px] leading-none tracking-[-1.28px]">Informed Issac</p>
-                <p className="mt-3 text-[20px] text-gray-2 tracking-[-0.8px]">occasional user · {persona.meta}</p>
+                <p className="text-[32px] leading-none">Informed Issac</p>
+                <p className="mt-3 text-[20px] text-gray-2">occasional user · {persona.meta}</p>
               </div>
               <div className="ml-auto flex flex-col items-end gap-1">
-                <p className="text-[20px] text-gray-2 tracking-[-0.8px]">needs</p>
+                <p className="text-[20px] text-gray-2">needs</p>
                 {persona.needs.map((n) => (
-                  <p key={n} className="text-[20px] tracking-[-0.8px]">
+                  <p key={n} className="text-[20px]">
                     {n}
                   </p>
                 ))}
@@ -402,8 +393,8 @@ export default function XRedesign() {
               {journey.map((cell, i) => (
                 <div key={i} className={`flex flex-col gap-4 px-6 py-9 ${i > 0 ? 'border-l border-gray-2/20' : ''}`}>
                   <MoodFace mood={cell.mood} className="size-6" />
-                  <p className="text-[20px] leading-snug tracking-[-0.8px]">{cell.step}</p>
-                  <p className="text-[20px] leading-snug tracking-[-0.8px] text-gray-2">{cell.pain}</p>
+                  <p className="text-[20px] leading-snug">{cell.step}</p>
+                  <p className="text-[20px] leading-snug text-gray-2">{cell.pain}</p>
                 </div>
               ))}
             </div>
@@ -414,7 +405,7 @@ export default function XRedesign() {
         <section className="mt-24">
           <div className="relative h-[1120px] w-full">
             <div className="absolute left-0 top-0 w-[504px]">
-              <p className="text-[20px] text-gray-2 tracking-[-0.8px]">paper sketches</p>
+              <p className="text-[20px] text-gray-2">paper sketches</p>
               <div className="mt-[37px] flex gap-6">
                 <img
                   src={sketch1}
@@ -429,7 +420,7 @@ export default function XRedesign() {
               </div>
             </div>
             <div className="absolute left-0 top-[540px] w-[504px]">
-              <p className="text-[20px] text-gray-2 tracking-[-0.8px]">mid-fi wireframes</p>
+              <p className="text-[20px] text-gray-2">mid-fi wireframes</p>
               <div className="mt-[37px] flex gap-6">
                 <img
                   src={midfiSidenav}
@@ -444,7 +435,7 @@ export default function XRedesign() {
               </div>
             </div>
             <div className="absolute left-[552px] top-[270px] w-[504px]">
-              <p className="text-[20px] text-gray-2 tracking-[-0.8px]">low-fi wireframes</p>
+              <p className="text-[20px] text-gray-2">low-fi wireframes</p>
               <div className="mt-[37px] flex gap-6">
                 <img
                   src={lowfiSidenav}
@@ -463,7 +454,7 @@ export default function XRedesign() {
 
         {/* A/B testing */}
         <section className="mt-24">
-          <p className="mb-[37px] text-[20px] text-gray-2 tracking-[-0.8px]">a/b testing</p>
+          <p className="mb-[37px] text-[20px] text-gray-2">a/b testing</p>
           <div className="relative h-[690px] w-full rounded-3xl bg-white">
             <div className="absolute left-1/2 top-0 h-[600px] -translate-x-1/2 border-l border-gray-2/20" />
             <div className="absolute inset-x-0 top-[600px] border-t border-gray-2/20" />
@@ -496,7 +487,7 @@ export default function XRedesign() {
               />
             </div>
 
-            <p className="absolute inset-x-0 top-[625px] text-center text-[24px] tracking-[-0.96px]">
+            <p className="absolute inset-x-0 top-[625px] text-center text-[24px]">
               After conducting more user interviews, we went with option 1!
             </p>
           </div>
@@ -504,7 +495,7 @@ export default function XRedesign() {
 
         {/* Final product */}
         <section className="mb-16 mt-24">
-          <p className="mb-[37px] text-[20px] text-gray-2 tracking-[-0.8px]">final product</p>
+          <p className="mb-[37px] text-[20px] text-gray-2">final product</p>
           <div className="flex w-full gap-6">
             {finalProduct.map((item, i) => (
               <div key={i} className="min-w-0 flex-1">
@@ -519,7 +510,7 @@ export default function XRedesign() {
                   style={{ aspectRatio: 524 / 1062 }}
                   className="w-full object-contain mix-blend-multiply"
                 />
-                <div className="mt-5 text-[24px] tracking-[-0.96px]">
+                <div className="mt-5 text-[24px]">
                   <p>{item.lines[0]}</p>
                   <p className="mt-4">{item.lines[1]}</p>
                 </div>

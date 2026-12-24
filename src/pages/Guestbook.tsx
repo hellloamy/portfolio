@@ -169,7 +169,7 @@ function DrawingPad({
       <button
         type="button"
         onClick={onClear}
-        className="absolute top-3 right-3 z-10 cursor-pointer bg-white/90 px-3 py-1 text-[20px] tracking-[-0.6px] text-gray-2 hover:text-black"
+        className="absolute top-3 right-3 z-10 cursor-pointer bg-white/90 px-3 py-1 text-[20px] text-gray-2 hover:text-black"
       >
         clear
       </button>
@@ -225,7 +225,7 @@ function DoodleCard({ doodle }: { doodle: Doodle }) {
           height={GRID}
           className="block size-[172px] bg-[#fdfdfd] shadow-[inset_0_0_0_0.8px_#e6e6e6] [image-rendering:pixelated]"
         />
-        <figcaption className="mt-4 flex items-baseline justify-between gap-2 text-[20px] tracking-[-0.6px]">
+        <figcaption className="mt-4 flex items-baseline justify-between gap-2 text-[20px]">
           <span className="truncate">{doodle.name}</span>
           <span className="shrink-0 text-[16px] text-gray-2">{date}</span>
         </figcaption>
@@ -291,9 +291,8 @@ export default function Guestbook() {
       <div className="flex flex-1 items-center justify-center py-20">
         <div className="w-full lg:w-fit">
           <div className="flex items-baseline whitespace-nowrap">
-            <span className="font-pixel text-[115px] leading-none lg:text-[140px]">l</span>
-            <span className="text-[56px] leading-none tracking-[-2.24px] lg:text-[72px] lg:tracking-[-2.9px]">
-              eave a doodle :)
+            <span className="text-[56px] leading-none lg:text-[72px]">
+              Leave a doodle :)
             </span>
           </div>
           <div className="mt-14 flex flex-col gap-16 lg:flex-row lg:items-start lg:gap-24">
@@ -368,17 +367,17 @@ export default function Guestbook() {
                   setName(e.target.value)
                   setError('')
                 }}
-                className="mt-6 block h-14 w-full rounded-[14px] border-[0.8px] border-gray-2 bg-white px-4 text-[22px] tracking-[-0.6px] outline-none placeholder:text-gray-2 focus:border-black"
+                className="mt-6 block h-14 w-full rounded-[14px] border-[0.8px] border-gray-2 bg-white px-4 text-[22px] outline-none placeholder:text-gray-2 focus:border-black"
               />
               <button
                 type="button"
                 onClick={submit}
                 disabled={sending}
-                className="mt-5 h-14 w-full cursor-pointer rounded-[14px] bg-black text-[22px] tracking-[-0.6px] text-white disabled:cursor-wait disabled:opacity-60"
+                className="mt-5 h-14 w-full cursor-pointer rounded-[14px] bg-black text-[22px] text-white disabled:cursor-wait disabled:opacity-60"
               >
                 {sending ? 'pinning…' : 'pin to the wall →'}
               </button>
-              <p className="mt-3 min-h-[30px] text-[20px] tracking-[-0.6px]" aria-live="polite">
+              <p className="mt-3 min-h-[30px] text-[20px]" aria-live="polite">
                 {error && <span className="text-red-600">{error}</span>}
               </p>
             </div>
@@ -386,7 +385,7 @@ export default function Guestbook() {
             <div className="w-full lg:w-[664px]">
               {/* Spans the full three-polaroid wall, so the count always sits over the
                   third column, however many doodles there are */}
-              <div className="mb-6 flex justify-between text-[20px] tracking-[-0.6px] text-gray-2">
+              <div className="mb-6 flex justify-between text-[20px] text-gray-2">
                 <span>the wall</span>
                 {wall && <span>{count === 1 ? '1 doodle' : `${count} doodles`}</span>}
               </div>
@@ -395,7 +394,7 @@ export default function Guestbook() {
                   <DoodleCard key={d.id} doodle={d} />
                 ))}
               </div>
-              {wall && count === 0 && <p className="text-[24px] tracking-[-0.96px]">Be the first to leave a doodle.</p>}
+              {wall && count === 0 && <p className="text-[24px]">Be the first to leave a doodle.</p>}
             </div>
           </div>
         </div>

@@ -35,13 +35,12 @@ export default function About() {
 
         <div className="max-w-[530px]">
           <div className="flex items-baseline whitespace-nowrap">
-            <span className="font-pixel text-[115px] leading-none lg:text-[165px]">h</span>
-            <span className="text-[56px] leading-none tracking-[-2.24px] lg:text-[80px] lg:tracking-[-3.2px]">
-              i! I&rsquo;m Amy.
+            <span className="text-[56px] leading-none lg:text-[80px]">
+              Hi! I&rsquo;m Amy.
             </span>
           </div>
 
-          <div className="mt-8 text-[24px] leading-normal tracking-[-0.96px] lg:mt-12">
+          <div className="mt-8 text-[24px] leading-normal lg:mt-12">
             <p>
               I&apos;m a designer born and raised in northern New Jersey and currently studying at the University of
               Illinois Urbana-Champaign. What drew me to design is its ability to create empathetic, thoughtful

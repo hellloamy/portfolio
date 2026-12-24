@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 900" width="560" height="900">
+<!-- The windows and hanging lanterns of roofs.svg, lit up. Drawn over it at night. -->
+<style>
+.swing{transform-origin:0 0}
+.swing{animation:swing 5s ease-in-out infinite}
+@keyframes swing{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+@media (prefers-reduced-motion:reduce){.swing{animation:none}}
+</style>
+<g transform="matrix(-1 0 0 1 1440 0)">
+<g transform="translate(947 713)"><g class="swing" style="animation-delay:-1.20s"><g transform="translate(-947 -713)"><polygon fill="#FF8A4A" points="937.6,748.1 956.7,747.0 963.9,759.7 963.5,771.3 955.5,782.0 938.2,782.5 930.2,770.1 930.8,758.8"/><polygon fill="#FFD270" points="943.1,748.3 951.7,748.4 954.1,764.1 950.8,782.5 943.0,782.6 940.7,765.0"/></g></g></g>
+<g><polygon fill="#FFD270" points="1338.0,623.9 1319.3,623.3 1318.8,665.6 1337.7,665.2"></polygon><polygon fill="#FFD270" points="1313.3,623.4 1293.4,622.8 1294.3,665.6 1312.2,666.0"></polygon></g>
+<g transform="translate(1051 493)"><g class="swing" style="animation-delay:-3.00s"><g transform="translate(-1051 -493)"><polygon fill="#FF8A4A" points="1039.0,537.1 1063.0,536.0 1072.1,550.9 1071.3,566.2 1062.3,579.6 1039.7,579.5 1030.6,565.6 1030.7,549.6"/><polygon fill="#FFD270" points="1046.7,536.6 1056.4,536.9 1060.4,557.0 1056.7,579.8 1046.5,579.0 1043.3,557.2"/></g></g></g>
+</g>
+</svg>

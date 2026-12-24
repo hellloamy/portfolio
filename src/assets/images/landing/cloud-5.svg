@@ -1,0 +1,18 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="295.2" height="60.3" viewBox="0 0 295.2 60.3" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group">
+<path id="Vector" d="M176.04 0L158.22 9.54L157.14 11.97L173.34 13.23L198.36 27.54L197.73 34.29L217.26 28.17L242.91 28.8L255.06 34.38L265.05 34.29L253.8 21.6L213.12 21.96L211.05 12.33L196.02 2.7L176.04 0ZM139.5 5.13L117.99 5.31L100.89 15.21L99.81 22.95L45 23.4L30.69 35.91L39.51 35.82L41.94 32.76L63.63 26.37L88.65 27.27L99.09 33.48L108.63 20.16L138.06 10.44L152.73 11.61L139.5 5.13Z" fill-rule="evenodd" clip-rule="evenodd" fill="url(#paint0_linear_0_35)"/>
+<path id="Vector_2" d="M181.8 58.23L203.31 58.14L210.06 59.76L249.03 59.49L251.37 57.78L277.2 57.6L295.2 50.4L280.8 34.2L255.06 34.38L242.91 28.8L217.26 28.17L197.73 34.29L198.36 27.54L173.34 13.23L138.06 10.44L108.63 20.16L99.09 33.48L88.65 27.27L63.63 26.37L41.94 32.76L39.51 35.82L14.4 36L0 48.6L18.18 58.5L94.23 59.58L95.4 58.86L116.1 58.77L119.61 59.94L147.6 60.3L179.37 60.03L181.8 58.23Z" fill-rule="evenodd" clip-rule="evenodd" fill="url(#paint1_linear_0_35)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_35" x1="-5.4" y1="11.7" x2="-5.4" y2="55.8" gradientUnits="userSpaceOnUse">
+<stop stop-color="#EAEFF2"/>
+<stop offset="0.5" stop-color="#EAEFF2" stop-opacity="0.55"/>
+<stop offset="1" stop-color="#EAEFF2" stop-opacity="0"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_35" x1="-5.4" y1="17.1" x2="-5.4" y2="55.8" gradientUnits="userSpaceOnUse">
+<stop stop-color="#DEE6EB"/>
+<stop offset="0.5" stop-color="#DEE6EB" stop-opacity="0.55"/>
+<stop offset="1" stop-color="#DEE6EB" stop-opacity="0"/>
+</linearGradient>
+</defs>
+</svg>

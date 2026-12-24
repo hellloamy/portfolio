@@ -25,7 +25,7 @@ const metaItems = [
   { label: 'skills', value: 'Figma' },
 ]
 
-const COMPETITOR_GRID = 'grid grid-cols-[286px_repeat(5,1fr)_72px] items-center gap-x-3 pb-6'
+const COMPETITOR_GRID = 'grid grid-cols-[280px_112px_138px_1fr_1fr_120px_64px] items-center gap-x-3 pb-6'
 
 const competitorCols = ['organization', 'personalization', 'sharing', 'ai / smart', 'visual clarity']
 
@@ -131,11 +131,11 @@ function SparkleIcon({ className }: { className?: string }) {
   )
 }
 
-function PixelStat({ value, label }: { value: string; label: string }) {
+function Stat({ value, label }: { value: string; label: string }) {
   return (
     <div className="flex flex-col items-center text-center">
-      <p className="font-pixel text-[165px] leading-none -mb-4">{value}</p>
-      <p className="text-[24px] tracking-[-0.96px] whitespace-nowrap">{label}</p>
+      <p className="mb-3 text-[80px] leading-none">{value}</p>
+      <p className="text-[24px] whitespace-nowrap">{label}</p>
     </div>
   )
 }
@@ -145,11 +145,10 @@ function PixelStat({ value, label }: { value: string; label: string }) {
 function InsightRow({ insight, className }: { insight: { n: string; text: string }; className?: string }) {
   return (
     <div className={`flex flex-1 items-center gap-8 px-10 py-8 ${className ?? ''}`}>
-      {/* pixel glyphs sit low in their line box; nudge up to optically centre */}
-      <p className="w-[72px] shrink-0 text-center font-pixel text-[140px] leading-none -translate-y-[15px]">
+      <p className="w-[72px] shrink-0 text-center text-[80px] leading-none">
         {insight.n}
       </p>
-      <p className="flex-1 text-[24px] tracking-[-0.96px]">{insight.text}</p>
+      <p className="flex-1 text-[24px]">{insight.text}</p>
     </div>
   )
 }
@@ -179,26 +178,21 @@ export default function VoiceMemos() {
           <img src={heroArt} alt="Apple Voice Memos redesign hero" className="size-full object-cover" />
         </div>
 
-        <div className="mt-1 flex items-baseline whitespace-nowrap">
-          <span className="font-pixel text-[165px] leading-none mr-[-48px]">V</span>
-          <span className="text-[80px] leading-none tracking-[-3.2px] mr-[24px]">oice</span>
-          <span className="font-pixel text-[165px] leading-none">M</span>
-          <span className="text-[80px] leading-none tracking-[-3.2px] mr-[24px]">emos</span>
-          <span className="font-pixel text-[165px] leading-none mr-[-8px]">R</span>
-          <span className="text-[80px] leading-none tracking-[-3.2px]">edesign</span>
+        <div className="mb-6 mt-14">
+          <span className="text-[80px] leading-none">Voice Memos Redesign</span>
         </div>
 
-        <p className="text-[24px] tracking-[-0.96px]">
+        <p className="text-[24px]">
           Reduced clutter and added smarter folders to Apple&rsquo;s Voice Memos, making recordings searchable and
           easy to organize.
         </p>
 
         <div className="mt-12 w-full border-t border-gray-2/20" />
-        <div className="mt-5 flex w-full items-center justify-between">
+        <div className="mt-5 grid w-full grid-cols-2 gap-y-8 sm:flex sm:items-center sm:justify-between">
           {metaItems.map((m) => (
             <div key={m.label} className="flex flex-col items-start gap-4">
-              <p className="text-[20px] text-gray-2 tracking-[-0.8px]">{m.label}</p>
-              <p className="text-[24px] text-black tracking-[-0.96px]">{m.value}</p>
+              <p className="text-[20px] text-gray-2">{m.label}</p>
+              <p className="text-[24px] text-black">{m.value}</p>
             </div>
           ))}
         </div>
@@ -206,7 +200,7 @@ export default function VoiceMemos() {
 
         {/* Pain points */}
         <section className="mt-24">
-          <p className="mb-[37px] text-[20px] text-gray-2 tracking-[-0.8px]">pain points</p>
+          <p className="mb-[37px] text-[20px] text-gray-2">pain points</p>
           <div className="flex w-full justify-between rounded-3xl bg-white px-10 py-12">
             {painPoints.map((p, i) => (
               <div
@@ -216,11 +210,11 @@ export default function VoiceMemos() {
                 {p.iconFirst ? (
                   <>
                     <SparkleIcon className="size-[77px]" />
-                    <p className="text-[24px] tracking-[-0.96px]">{p.text}</p>
+                    <p className="text-[24px]">{p.text}</p>
                   </>
                 ) : (
                   <>
-                    <p className="text-[24px] tracking-[-0.96px]">{p.text}</p>
+                    <p className="text-[24px]">{p.text}</p>
                     <SparkleIcon className="size-[77px]" />
                   </>
                 )}
@@ -233,16 +227,16 @@ export default function VoiceMemos() {
             the research doc, so it is rebuilt here as filled / half / empty marks
             that survive the site's flat black-on-white palette. */}
         <section className="mt-24">
-          <p className="mb-[37px] text-[20px] text-gray-2 tracking-[-0.8px]">competitor analysis</p>
+          <p className="mb-[37px] text-[20px] text-gray-2">competitor analysis</p>
           <div className="w-full overflow-hidden rounded-3xl bg-white px-10 py-9">
             <div className={COMPETITOR_GRID}>
-              <p className="text-[20px] text-gray-2 tracking-[-0.8px]">app</p>
+              <p className="text-[20px] text-gray-2">app</p>
               {competitorCols.map((c) => (
-                <p key={c} className="text-center text-[20px] text-gray-2 tracking-[-0.8px]">
+                <p key={c} className="text-center text-[20px] text-gray-2">
                   {c}
                 </p>
               ))}
-              <p className="text-right text-[20px] text-gray-2 tracking-[-0.8px]">pricing</p>
+              <p className="text-right text-[20px] text-gray-2">pricing</p>
             </div>
 
             {competitors.map((row) => (
@@ -253,14 +247,14 @@ export default function VoiceMemos() {
                     alt=""
                     className="size-10 shrink-0 rounded-[10px] object-cover shadow-[0_1px_4px_0_rgba(0,0,0,0.18)]"
                   />
-                  <p className="text-[24px] leading-tight tracking-[-0.96px]">{row.name}</p>
+                  <p className="text-[24px] leading-tight">{row.name}</p>
                 </div>
                 {row.scores.map((s, i) => (
                   <div key={i} className="flex justify-center">
                     <StatusIcon level={s} className="size-6" />
                   </div>
                 ))}
-                <p className="text-right text-[20px] text-gray-2 tracking-[-0.8px]">{row.price}</p>
+                <p className="text-right text-[20px] text-gray-2">{row.price}</p>
               </div>
             ))}
 
@@ -268,7 +262,7 @@ export default function VoiceMemos() {
               {ratingLegend.map(([level, label]) => (
                 <div key={label} className="flex items-center gap-2">
                   <StatusIcon level={level} className="size-5" />
-                  <p className="text-[20px] text-gray-2 tracking-[-0.8px]">{label}</p>
+                  <p className="text-[20px] text-gray-2">{label}</p>
                 </div>
               ))}
             </div>
@@ -279,14 +273,11 @@ export default function VoiceMemos() {
         <section className="mt-24">
           <div className="flex w-full flex-wrap items-stretch gap-11">
             <div className="flex w-[484px] flex-col">
-              <p className="mb-[37px] text-[20px] text-gray-2 tracking-[-0.8px]">user interviews &amp; affinity mapping</p>
+              <p className="mb-[37px] text-[20px] text-gray-2">user interviews &amp; affinity mapping</p>
               <div className="flex w-full flex-1 flex-col justify-center gap-12 rounded-3xl bg-white px-10 py-10">
                 <div className="flex items-center gap-8">
-                  {/* pixel glyphs sit low in their line box; nudge up to optically centre */}
-                  <div className="-translate-y-[18px]">
-                    <PixelStat value="12" label="Interviewees" />
-                  </div>
-                  <p className="flex-1 text-[24px] tracking-[-0.96px]">
+                  <Stat value="12" label="Interviewees" />
+                  <p className="flex-1 text-[24px]">
                     We asked peers who have experience using recording applications to evaluate the recording
                     experience, organization &amp; management, accessibility, &amp; personalization of Apple Voice
                     Memos.
@@ -301,7 +292,7 @@ export default function VoiceMemos() {
                 >
                   <img src={affinityMapping} alt="Affinity map of interview notes" className="block w-full" />
                   <span className="absolute inset-0 flex items-center justify-center bg-black/0 transition-colors duration-200 group-hover:bg-black/40">
-                    <span className="text-[20px] tracking-[-0.8px] text-white opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+                    <span className="text-[20px] text-white opacity-0 transition-opacity duration-200 group-hover:opacity-100">
                       click to expand
                     </span>
                   </span>
@@ -309,7 +300,7 @@ export default function VoiceMemos() {
               </div>
             </div>
             <div className="flex w-[525px] flex-col">
-              <p className="mb-[37px] text-[20px] text-gray-2 tracking-[-0.8px]">synthesis — what should be done?</p>
+              <p className="mb-[37px] text-[20px] text-gray-2">synthesis — what should be done?</p>
               <div className="flex w-full flex-1 flex-col overflow-hidden rounded-3xl bg-white">
                 {insights.map((insight, i) => (
                   <InsightRow
@@ -325,9 +316,9 @@ export default function VoiceMemos() {
 
         {/* How might we — the framing is set in gray so the question itself carries the weight. */}
         <section className="mt-24">
-          <p className="mb-[37px] text-[20px] text-gray-2 tracking-[-0.8px]">how might we</p>
+          <p className="mb-[37px] text-[20px] text-gray-2">how might we</p>
           <div className="w-full rounded-3xl bg-white px-16 py-14">
-            <p className="text-[32px] leading-snug tracking-[-1.28px]">
+            <p className="text-[32px] leading-snug">
               <span className="text-gray-2">How might we</span> create visual organization methods like
               AI-generated summaries to further simplify and facilitate the usage of Voice Memos?
             </p>
@@ -337,7 +328,7 @@ export default function VoiceMemos() {
         {/* User personas & journey mapping — one card: who he is, then where the
             current flow loses him, step by step. */}
         <section className="mt-24">
-          <p className="mb-[37px] text-[20px] text-gray-2 tracking-[-0.8px]">user personas &amp; journey mapping</p>
+          <p className="mb-[37px] text-[20px] text-gray-2">user personas &amp; journey mapping</p>
 
           <div className="w-full overflow-hidden rounded-3xl bg-white">
             <div className="flex items-center gap-8 px-10 py-9">
@@ -347,13 +338,13 @@ export default function VoiceMemos() {
                 className="size-[104px] shrink-0 rounded-2xl object-cover"
               />
               <div>
-                <p className="text-[32px] leading-none tracking-[-1.28px]">Stitch</p>
-                <p className="mt-3 text-[20px] text-gray-2 tracking-[-0.8px]">bandlab user · {persona.meta}</p>
+                <p className="text-[32px] leading-none">Stitch</p>
+                <p className="mt-3 text-[20px] text-gray-2">bandlab user · {persona.meta}</p>
               </div>
               <div className="ml-auto flex flex-col items-end gap-1">
-                <p className="text-[20px] text-gray-2 tracking-[-0.8px]">needs</p>
+                <p className="text-[20px] text-gray-2">needs</p>
                 {persona.needs.map((n) => (
-                  <p key={n} className="text-[20px] tracking-[-0.8px]">
+                  <p key={n} className="text-[20px]">
                     {n}
                   </p>
                 ))}
@@ -364,8 +355,8 @@ export default function VoiceMemos() {
               {journey.map((cell, i) => (
                 <div key={i} className={`flex flex-col gap-4 px-6 py-9 ${i > 0 ? 'border-l border-gray-2/20' : ''}`}>
                   <MoodFace mood={cell.mood} className="size-6" />
-                  <p className="text-[20px] leading-snug tracking-[-0.8px]">{cell.step}</p>
-                  <p className="text-[20px] leading-snug tracking-[-0.8px] text-gray-2">{cell.pain}</p>
+                  <p className="text-[20px] leading-snug">{cell.step}</p>
+                  <p className="text-[20px] leading-snug text-gray-2">{cell.pain}</p>
                 </div>
               ))}
             </div>
@@ -376,7 +367,7 @@ export default function VoiceMemos() {
         <section className="mt-24">
           <div className="flex items-end justify-between">
             <div>
-              <p className="mb-[37px] text-[20px] text-gray-2 tracking-[-0.8px]">low-fi</p>
+              <p className="mb-[37px] text-[20px] text-gray-2">low-fi</p>
               <img
                 src={vmLowfi1}
                 alt="Low-fidelity folder grid"
@@ -385,7 +376,7 @@ export default function VoiceMemos() {
             </div>
 
             <div>
-              <p className="mb-[37px] text-[20px] text-gray-2 tracking-[-0.8px]">low-fi 2</p>
+              <p className="mb-[37px] text-[20px] text-gray-2">low-fi 2</p>
               <img
                 src={vmLowfi2}
                 alt="Low-fidelity folder list with filter"
@@ -394,7 +385,7 @@ export default function VoiceMemos() {
             </div>
 
             <div>
-              <p className="mb-[37px] text-[20px] text-gray-2 tracking-[-0.8px]">mid-fi</p>
+              <p className="mb-[37px] text-[20px] text-gray-2">mid-fi</p>
               <img
                 src={vmMidfi}
                 alt="Mid-fidelity folder list"
@@ -409,7 +400,7 @@ export default function VoiceMemos() {
             right on the page: the area outside each phone is white in the files and
             multiply drops it. */}
         <section className="mb-16 mt-24">
-          <p className="mb-[37px] text-[20px] text-gray-2 tracking-[-0.8px]">final product</p>
+          <p className="mb-[37px] text-[20px] text-gray-2">final product</p>
           <div className="flex items-start justify-center gap-16">
             <div className="flex flex-col items-center">
               <img
@@ -417,7 +408,7 @@ export default function VoiceMemos() {
                 alt="Voice Memos as it ships today"
                 className="h-[690px] w-auto mix-blend-multiply"
               />
-              <p className="mt-6 text-[24px] tracking-[-0.96px]">current</p>
+              <p className="mt-6 text-[24px]">current</p>
             </div>
 
             <div className="flex flex-col items-center">
@@ -429,7 +420,7 @@ export default function VoiceMemos() {
                 playsInline
                 className="h-[690px] w-auto mix-blend-multiply"
               />
-              <p className="mt-6 text-[24px] tracking-[-0.96px]">redesign</p>
+              <p className="mt-6 text-[24px]">redesign</p>
             </div>
           </div>
         </section>

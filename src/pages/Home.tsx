@@ -1,96 +1,43 @@
 import Layout from '../components/Layout'
-import SelectionBox from '../components/SelectionBox'
-import SealIntro from '../components/SealIntro'
-import ProjectCard from '../components/ProjectCard'
-import SpinningCd from '../components/SpinningCd'
-import WinkingFace from '../components/WinkingFace'
-import ClickCursor from '../components/ClickCursor'
-import scrollChevron from '../assets/icons/scroll-chevron.svg'
-import projectsPGlyph from '../assets/icons/projects-p-glyph.png'
+import Landing from '../components/Landing'
+import ProjectCard, { type ProjectCardProps } from '../components/ProjectCard'
 import thumbXRedesign from '../assets/images/thumb-x-redesign.png'
 import thumbVoiceMemos from '../assets/images/thumb-voice-memos.png'
 import thumbPsiEtaMu from '../assets/images/thumb-psi-eta-mu.png'
 import thumbLostFound from '../assets/images/thumb-lost-found.png'
 import thumbWcsImpact from '../assets/images/thumb-wcs-impact.png'
 
-const projects = [
-  { title: 'X Redesign', meta: '2026 · app redesign', image: thumbXRedesign, to: '/projects/x-redesign' },
-  { title: 'Apple Voice Memos Redesign', meta: '2025 · app redesign', image: thumbVoiceMemos, to: '/projects/voice-memos' },
-  { title: 'Psi Eta Mu Website', meta: '2026 · web design', image: thumbPsiEtaMu },
-  { title: 'Lost & Found', meta: '2025 · app design', image: thumbLostFound },
-  { title: 'WCS Impact Map & Wrapped', meta: '2026 · web design', image: thumbWcsImpact },
+// Two staggered columns of mixed heights. `shape` is each tile's crop: the phone shots
+// can go tall, while the website shots need their full width. `order` puts the tiles back
+// in sequence when the columns collapse into one on small screens.
+const columns: ProjectCardProps[][] = [
+  [
+    { title: 'X Redesign', meta: '2026 · app redesign', image: thumbXRedesign, to: '/projects/x-redesign', shape: 'aspect-[8/7]', className: 'order-1' },
+    { title: 'Psi Eta Mu Website', meta: '2026 · web design', image: thumbPsiEtaMu, shape: 'aspect-[492/336]', className: 'order-3' },
+    { title: 'WCS Impact Map & Wrapped', meta: '2026 · web design', image: thumbWcsImpact, shape: 'aspect-[492/336]', className: 'order-5' },
+  ],
+  [
+    { title: 'Apple Voice Memos Redesign', meta: '2025 · app redesign', image: thumbVoiceMemos, to: '/projects/voice-memos', shape: 'aspect-[4/5]', className: 'order-2' },
+    // Stretches so both columns finish on the same line
+    { title: 'Lost & Found', meta: '2025 · app design', image: thumbLostFound, shape: 'aspect-square', className: 'order-4 sm:grow' },
+  ],
 ]
-
-function AnnotationBox({
-  className,
-  widthClass,
-  children,
-}: {
-  className: string
-  widthClass: string
-  children: React.ReactNode
-}) {
-  return (
-    <SelectionBox className={`absolute ${className} ${widthClass}`} innerClassName="px-4 py-3">
-      <p className="text-justify text-[24px] leading-normal tracking-[-0.96px]">{children}</p>
-    </SelectionBox>
-  )
-}
 
 export default function Home() {
   return (
-    <Layout>
+    <Layout
+      hero={(projects) => <Landing>{projects}</Landing>}
+      contentClassName="max-w-[1800px]! px-[calc(var(--edge)*1.5)]!"
+    >
       <>
-        {/* Home only, and it replays on every mount rather than once per session. */}
-        <SealIntro />
-
-        {/* Hero — tight bounding box around just the wordmark cluster, centered in one viewport */}
-        <div className="relative hidden min-h-[calc(150vh-90px)] items-center justify-center md:flex">
-          <div className="relative -translate-y-32 h-[429px] w-[1106px] shrink-0">
-            {/* The draggable description boxes come first so the art, name and cursor
-                all stack above them wherever they're dropped */}
-            <AnnotationBox className="left-0 top-[256px]" widthClass="w-[400px]">
-              currently studying <span className="font-bold">cs + advertising</span> @ <span className="font-bold">uiuc</span>
-            </AnnotationBox>
-
-            <AnnotationBox className="left-[686px] top-[78px]" widthClass="w-[420px]">
-              <span className="font-bold">product designer</span> passionate about using <span className="font-bold">empathy</span> to create{' '}
-              <span className="font-bold">intuitive user interfaces</span>
-            </AnnotationBox>
-
-            <SpinningCd className="absolute left-[120px] top-0 size-[120px]" />
-            <WinkingFace className="absolute left-[858px] top-[309px] size-[120px]" />
-
-            {/* Each row is baseline-aligned so the pixel capital and the sans letters
-                share a bottom edge; the sans margin sets the gap between them. */}
-            <div className="absolute left-[284px] top-[6px] flex items-baseline whitespace-nowrap">
-              <span className="font-pixel text-[264px] leading-none">A</span>
-              <span className="ml-0 text-[128px] leading-none tracking-[-5.12px]">my</span>
-            </div>
-            <div className="absolute left-[468px] top-[163px] flex items-baseline whitespace-nowrap">
-              <span className="font-pixel text-[264px] leading-none">W</span>
-              <span className="ml-[-40px] text-[128px] leading-none tracking-[-5.12px]">ang</span>
-            </div>
-
-            {/* Cursor renders last so it stacks above the annotation boxes it overlaps */}
-            <ClickCursor className="absolute left-[354px] top-[329px] z-10 h-[100px] w-[70px]" />
-          </div>
-
-          <img
-            src={scrollChevron}
-            alt=""
-            className="chevron-pulse absolute bottom-[76px] left-1/2 h-5 w-[35px] -translate-x-1/2"
-          />
-        </div>
-
         {/* Projects */}
-        <div className="mb-12 flex items-baseline pt-24 md:pt-0">
-          <img src={projectsPGlyph} alt="" className="h-[80px] w-auto" />
-          <span className="text-[80px] leading-none tracking-[-3.2px]">rojects</span>
-        </div>
-        <div className="grid grid-cols-1 gap-x-8 gap-y-12 pb-12 sm:grid-cols-2">
-          {projects.map((project) => (
-            <ProjectCard key={project.title} {...project} />
+        <div className="flex flex-col gap-8 pt-4 pb-12 sm:flex-row sm:gap-5">
+          {columns.map((column, i) => (
+            <div key={i} data-column className="contents sm:flex sm:min-w-0 sm:flex-1 sm:flex-col sm:gap-8">
+              {column.map((project) => (
+                <ProjectCard key={project.title} {...project} />
+              ))}
+            </div>
           ))}
         </div>
       </>
