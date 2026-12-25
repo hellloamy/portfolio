@@ -424,7 +424,7 @@ html[data-intro] * {
   gap: 40px;
 }
 
-/* "email copied" takes the place of "email" and runs out to its left, so nothing shifts */
+/* "email copied" types over "email" and grows out to its left, so nothing else shifts */
 .footer-email {
   position: relative;
 }
@@ -439,7 +439,7 @@ html[data-intro] * {
   right: 0;
   display: flex;
   align-items: center;
-  white-space: nowrap;
+  white-space: pre;
 }
 
 /* Any narrower and the clouds would have to be tiny to keep their 80px, so they go */

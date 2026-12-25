@@ -10,17 +10,18 @@ import xMotion from '../assets/images/x-card-motion.svg'
 // Artwork is 1680x1470 for 8:7 and 1680x2100 for 4:5. `shape` is each tile's crop. `order`
 // puts the tiles back in sequence when the columns collapse into one on small screens.
 //
-// A cover without an `image` is blank. Give a project a `to` once it has a case study.
+// A cover without an `image` is blank. Give a project a `to` once it has a case study, which
+// also drops its "coming soon".
 // The five projects that were here before are in git:
 // git show 546bfeb:src/pages/Home.tsx
 const columns: ProjectCardProps[][] = [
   [
-    { title: 'Build Change', meta: 'Fall 2026', image: buildChangeMotion, shape: 'aspect-[8/7]', className: 'order-1' },
-    { title: 'X Redesign', meta: 'Spring 2026', image: xMotion, shape: 'aspect-[4/5]', className: 'order-3' },
+    { title: 'Build Change', meta: 'Fall 2026', device: 'desktop', image: buildChangeMotion, shape: 'aspect-[8/7]', className: 'order-1' },
+    { title: 'X Redesign', meta: 'Spring 2026', device: 'mobile', image: xMotion, shape: 'aspect-[4/5]', className: 'order-3' },
   ],
   [
-    { title: 'Veeza', meta: 'Fall 2026', image: veezaMotion, shape: 'aspect-[4/5]', className: 'order-2' },
-    { title: 'findback.', meta: 'Fall 2026', image: findbackMotion, shape: 'aspect-[8/7]', className: 'order-4' },
+    { title: 'Veeza', meta: 'Fall 2026', device: 'mobile', image: veezaMotion, shape: 'aspect-[4/5]', className: 'order-2' },
+    { title: 'findback.', meta: 'Fall 2026', device: 'mobile', image: findbackMotion, shape: 'aspect-[8/7]', className: 'order-4' },
   ],
 ]
 

@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
+import { useTyping } from './useTyping'
 
 /** Each letter of "uiuc" and what grows out of it */
 const PARTS = [
@@ -25,23 +26,7 @@ function typed(count: number) {
 /** The landing's third line. Hovering "uiuc" types it out in full, and leaving folds it back. */
 export default function Studying() {
   const [open, setOpen] = useState(false)
-  const [count, setCount] = useState(0)
-  const shown = useRef(0)
-
-  useEffect(() => {
-    const target = open ? FULL : 0
-    const from = shown.current
-    if (from === target) return
-    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const began = performance.now()
-    let frame = requestAnimationFrame(function step(now) {
-      const letters = calm ? FULL : Math.max(0, Math.floor((now - began) / PER_LETTER))
-      shown.current = open ? Math.min(target, from + letters) : Math.max(target, from - letters)
-      setCount(shown.current)
-      if (shown.current !== target) frame = requestAnimationFrame(step)
-    })
-    return () => cancelAnimationFrame(frame)
-  }, [open])
+  const count = useTyping(open, FULL, PER_LETTER)
 
   return (
     // Closes on leaving the whole line, since the name can move out from under the mouse
