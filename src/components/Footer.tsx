@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type MouseEvent } from 'react'
 import Roll from './Roll'
 import cloudLeft from '../assets/images/footer/cloud-left.svg'
 import cloudRight from '../assets/images/footer/cloud-right.svg'
@@ -9,7 +9,7 @@ declare const __LAST_PUSH__: string
 /** The place Amy is in right now is black and the other is gray: move `here` to switch */
 const places = [
   { name: 'champaign, il', timeZone: 'America/Chicago', here: false },
-  { name: 'livingston, nj', timeZone: 'America/New_York', here: true },
+  { name: 'new york, ny', timeZone: 'America/New_York', here: true },
 ].map((place) => ({
   ...place,
   format: new Intl.DateTimeFormat('en-US', {
@@ -48,6 +48,45 @@ function Clocks() {
   )
 }
 
+const email = 'agwang2@illinois.edu'
+
+/** Copies the address and says so for a moment. Only opens the mail app if copying fails. */
+function EmailLink() {
+  // Counts copies, so clicking again restarts the timer. 0 is back to normal.
+  const [copies, setCopies] = useState(0)
+
+  useEffect(() => {
+    if (!copies) return
+    const id = window.setTimeout(() => setCopies(0), 2000)
+    return () => window.clearTimeout(id)
+  }, [copies])
+
+  const copy = async (event: MouseEvent) => {
+    event.preventDefault()
+    try {
+      await navigator.clipboard.writeText(email)
+      setCopies((n) => n + 1)
+    } catch {
+      window.location.href = `mailto:${email}`
+    }
+  }
+
+  return (
+    <>
+      <a href={`mailto:${email}`} className={copies ? 'footer-email is-copied' : 'footer-email'} onClick={copy}>
+        <Roll>email</Roll>
+        {copies > 0 && (
+          <span className="footer-copied" aria-hidden="true">
+            {/* Dropped on phones, where there's only room for "copied" */}
+            <span className="max-md:hidden">email&nbsp;</span>copied
+          </span>
+        )}
+      </a>
+      <span role="status" className="sr-only">{copies > 0 ? 'email copied' : ''}</span>
+    </>
+  )
+}
+
 /** The footer on every page. Styled by .site-footer in index.css. */
 export default function Footer() {
   return (
@@ -64,9 +103,7 @@ export default function Footer() {
         <img src={cloudRight} alt="" />
       </div>
       <div className="footer-links">
-        <a href="mailto:agwang2@illinois.edu">
-          <Roll>email</Roll>
-        </a>
+        <EmailLink />
         <a href="https://www.linkedin.com/in/amywang6" target="_blank" rel="noreferrer">
           <Roll>linkedin</Roll>
         </a>

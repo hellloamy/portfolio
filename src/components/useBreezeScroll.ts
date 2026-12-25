@@ -150,7 +150,8 @@ export function useBreezeScroll(root: RefObject<HTMLElement | null>) {
       size.left = art.left
       size.top = art.top
       // Where the first leaf lands, measured from the top of the stage
-      const cover = nodes[0][0].firstElementChild!.getBoundingClientRect()
+      // (the card's own corner, since the cover inside it may still be rising in)
+      const cover = nodes[0][0].getBoundingClientRect()
       size.x = cover.left + cover.width * 0.316
       size.y = cover.top - stage.top - 1
 

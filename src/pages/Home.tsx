@@ -2,24 +2,25 @@ import Layout from '../components/Layout'
 import Landing from '../components/Landing'
 import ProjectCard, { type ProjectCardProps } from '../components/ProjectCard'
 import buildChangeMotion from '../assets/images/build-change-card-motion.svg'
+import findbackMotion from '../assets/images/findback-card-motion.svg'
 import veezaMotion from '../assets/images/veeza-card-motion.svg'
+import xMotion from '../assets/images/x-card-motion.svg'
 
-// Two staggered columns of mixed heights. `shape` is each tile's crop. `order` puts the
-// tiles back in sequence when the columns collapse into one on small screens.
+// Two staggered columns, each with one 8:7 and one 4:5 cover so they finish on the same line.
+// Artwork is 1680x1470 for 8:7 and 1680x2100 for 4:5. `shape` is each tile's crop. `order`
+// puts the tiles back in sequence when the columns collapse into one on small screens.
 //
-// Covers without an image are blank for now. To fill one in, give it an `image` and, once it has a case
-// study, a `to`. The five projects that were here before are in git:
+// A cover without an `image` is blank. Give a project a `to` once it has a case study.
+// The five projects that were here before are in git:
 // git show 546bfeb:src/pages/Home.tsx
 const columns: ProjectCardProps[][] = [
   [
     { title: 'Build Change', meta: 'Fall 2026', image: buildChangeMotion, shape: 'aspect-[8/7]', className: 'order-1' },
-    { title: 'Roam', meta: 'Fall 2026', shape: 'aspect-[492/336]', className: 'order-3' },
-    { title: 'FindBack', meta: 'Fall 2026', shape: 'aspect-[492/336]', className: 'order-5' },
+    { title: 'X Redesign', meta: 'Spring 2026', image: xMotion, shape: 'aspect-[4/5]', className: 'order-3' },
   ],
   [
     { title: 'Veeza', meta: 'Fall 2026', image: veezaMotion, shape: 'aspect-[4/5]', className: 'order-2' },
-    // Stretches so both columns finish on the same line
-    { title: 'X Redesign', meta: 'Spring 2026', shape: 'aspect-square', className: 'order-4 sm:grow' },
+    { title: 'findback.', meta: 'Fall 2026', image: findbackMotion, shape: 'aspect-[8/7]', className: 'order-4' },
   ],
 ]
 

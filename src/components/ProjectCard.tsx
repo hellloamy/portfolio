@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 
 export type ProjectCardProps = {
@@ -12,6 +13,22 @@ export type ProjectCardProps = {
 }
 
 export default function ProjectCard({ title, meta, image, to, shape, className = '' }: ProjectCardProps) {
+  // The cover and words rise in the first time they're scrolled to; see .project-card in index.css
+  const card = useRef<HTMLElement | null>(null)
+  const [shown, setShown] = useState(false)
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return
+        setShown(true)
+        observer.disconnect()
+      },
+      { threshold: 0.15, rootMargin: '0px 0px -10% 0px' },
+    )
+    observer.observe(card.current!)
+    return () => observer.disconnect()
+  }, [])
+
   const content = (
     <>
       <div className={`relative isolate w-full grow overflow-hidden rounded-md bg-[#e6ecf0] ${shape}`}>
@@ -27,15 +44,21 @@ export default function ProjectCard({ title, meta, image, to, shape, className =
   )
 
   // Projects without a destination aren't written up yet, so they stay unclickable
-  const cardClass = `flex flex-col ${className}`
+  const cardProps = {
+    ref: (node: HTMLElement | null) => {
+      card.current = node
+    },
+    'data-shown': shown || undefined,
+    className: `project-card flex flex-col ${className}`,
+  }
 
   if (to) {
     return (
-      <Link to={to} className={cardClass}>
+      <Link to={to} {...cardProps}>
         {content}
       </Link>
     )
   }
 
-  return <div className={cardClass}>{content}</div>
+  return <div {...cardProps}>{content}</div>
 }

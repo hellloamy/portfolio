@@ -319,7 +319,7 @@ html[data-intro] * {
   justify-content: space-between;
   gap: 40px;
   min-height: 102px;
-  padding: 18px var(--edge);
+  padding: 30px var(--edge);
   background: #fff;
   font-size: 16px;
   line-height: 19px;
@@ -422,6 +422,24 @@ html[data-intro] * {
   display: flex;
   flex-shrink: 0;
   gap: 40px;
+}
+
+/* "email copied" takes the place of "email" and runs out to its left, so nothing shifts */
+.footer-email {
+  position: relative;
+}
+
+.footer-email.is-copied .roll {
+  visibility: hidden;
+}
+
+.footer-copied {
+  position: absolute;
+  inset-block: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
 }
 
 /* Any narrower and the clouds would have to be tiny to keep their 80px, so they go */
@@ -648,8 +666,9 @@ html[data-intro] * {
 }
 
 /* "country financial", whose logo pops up on hover, and "uiuc", which spells itself out;
-   see Interning.tsx and Studying.tsx. */
-.landing-logo {
+   see Interning.tsx and Studying.tsx. The companies on About get the same glass and logos. */
+.landing-logo,
+.about-logo {
   display: none;
 }
 
@@ -660,7 +679,8 @@ html[data-intro] * {
     white-space: nowrap;
   }
 
-  .landing-chip {
+  .landing-chip,
+  .about-chip {
     position: relative;
     isolation: isolate;
     margin-left: 3px;
@@ -668,7 +688,8 @@ html[data-intro] * {
 
   /* The nav's glass, with its shadows scaled down. It reaches past the letters without
      taking any room, so they still end at the margin. */
-  .landing-chip::before {
+  .landing-chip::before,
+  .about-chip::before {
     position: absolute;
     z-index: -1;
     inset: -3px;
@@ -699,7 +720,24 @@ html[data-intro] * {
     transition: opacity 0.16s ease-out;
   }
 
-  .landing-work:hover .landing-logo {
+  /* Beside its company rather than above, where it would cover the row before */
+  .about-logo {
+    position: absolute;
+    top: 50%;
+    left: calc(100% + 14px);
+    display: block;
+    width: auto;
+    max-width: none;
+    height: 30px;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-50%);
+    transform-origin: left center;
+    transition: opacity 0.16s ease-out;
+  }
+
+  .landing-work:hover .landing-logo,
+  .about-chip:hover .about-logo {
     opacity: 1;
   }
 }
@@ -714,6 +752,17 @@ html[data-intro] * {
 
   .landing-work:hover .landing-logo {
     transform: none;
+  }
+
+  .about-logo {
+    transform: translate(-8px, -50%) scale(0.8);
+    transition:
+      opacity 0.16s ease-out,
+      transform 0.25s cubic-bezier(0.2, 0.8, 0.3, 1.4);
+  }
+
+  .about-chip:hover .about-logo {
+    transform: translateY(-50%);
   }
 }
 
@@ -1127,5 +1176,434 @@ html[data-intro] * {
 @media (prefers-reduced-motion: no-preference) {
   html:has(.landing) {
     scroll-behavior: smooth;
+  }
+}
+
+/* The load-in. On a fresh load (.is-arriving, set in main.tsx) the landing's words rise out
+   of a slight blur one after another, the seal pops in, and the nav follows. The covers rise
+   the same way as they're scrolled to. About does the same with its own words and photos. The breeze moves .landing-hang, the scene and the cards
+   themselves, so these only ever animate what's inside them. */
+@media (prefers-reduced-motion: no-preference) {
+  .is-arriving :is(.landing-name, .landing-intro > *) {
+    animation: arrive-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  .is-arriving .landing-name {
+    animation-delay: 0.05s;
+  }
+
+  .is-arriving .landing-intro > :nth-child(1) {
+    animation-delay: 0.17s;
+  }
+
+  .is-arriving .landing-intro > :nth-child(2) {
+    animation-delay: 0.29s;
+  }
+
+  .is-arriving .landing-intro > :nth-child(3) {
+    animation-delay: 0.41s;
+  }
+
+  /* About's picture, then its heading and paragraphs */
+  .is-arriving :is(.about-portrait, .about-words > *) {
+    animation: arrive-rise 0.7s 0.05s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  .is-arriving .about-words > :nth-child(1) {
+    animation-delay: 0.17s;
+  }
+
+  .is-arriving .about-words > :nth-child(2) {
+    animation-delay: 0.29s;
+  }
+
+  .is-arriving .about-words > :nth-child(3) {
+    animation-delay: 0.41s;
+  }
+
+  .is-arriving .landing-stamp {
+    animation: arrive-pop 0.8s 0.2s cubic-bezier(0.34, 1.4, 0.64, 1) backwards;
+  }
+
+  /* It hangs from above, so it settles downwards */
+  .is-arriving .landing-lantern {
+    --from: -14px;
+    animation: arrive-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  /* No movement: the breeze measures the roofs to know where the leaves are */
+  .is-arriving :is(.landing-clouds, .landing-roofs, .about-clouds) {
+    animation: arrive-fade 0.8s ease backwards;
+  }
+
+  .is-arriving .site-nav {
+    animation: arrive-fade 0.6s 0.45s ease backwards;
+  }
+
+  .project-card > *,
+  .about-rise :is(h2, li) {
+    transition: 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--wait, 0s);
+    transition-property: opacity, transform, filter;
+  }
+
+  .project-card > * + * {
+    transition-delay: calc(var(--wait, 0s) + 0.06s);
+  }
+
+  [data-column] + [data-column] > .project-card {
+    --wait: 0.08s;
+  }
+
+  /* About's rows and photos follow one another in */
+  .about-rise li:nth-child(1) {
+    --wait: 0.06s;
+  }
+
+  .about-rise li:nth-child(2) {
+    --wait: 0.12s;
+  }
+
+  .about-rise li:nth-child(3) {
+    --wait: 0.18s;
+  }
+
+  .about-rise li:nth-child(4) {
+    --wait: 0.24s;
+  }
+
+  .about-rise li:nth-child(5) {
+    --wait: 0.3s;
+  }
+
+  .project-card:not([data-shown]) > *,
+  .about-rise:not([data-shown]) :is(h2, li) {
+    opacity: 0;
+    filter: blur(4px);
+    transform: translateY(20px);
+  }
+}
+
+@keyframes arrive-rise {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+    transform: translateY(var(--from, 14px));
+  }
+}
+
+@keyframes arrive-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes arrive-pop {
+  from {
+    opacity: 0;
+    rotate: -90deg;
+    scale: 0.2;
+  }
+
+  70% {
+    opacity: 1;
+    scale: 1.15;
+  }
+}
+
+/* The About page. The zoom cancels #root's, so it's in real pixels, the same as Figma's.
+   --side centers its 960px column. The photos ignore it and run off the screen. */
+.about {
+  --side: max(var(--edge), (100% - 960px) / 2);
+  zoom: 1.5;
+  display: flex;
+  flex-direction: column;
+  isolation: isolate; /* keeps the clouds above the page's white */
+  gap: 125px;
+  padding: 166px 0 125px;
+}
+
+.about > section {
+  padding-inline: var(--side);
+}
+
+.about h1,
+.about h2 {
+  margin-bottom: 30px;
+  font-family: var(--font-serif);
+  font-size: 64px;
+  font-style: italic;
+  line-height: 80px;
+}
+
+.about-intro {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 125px;
+}
+
+/* Fills the first screen with the picture and bio in the middle of it, and the next section
+   starts right below. The padding keeps them clear of the nav in a short window. On phones
+   they're stacked and taller than the screen, so they just start under the nav. */
+@media (min-width: 900px) {
+  .about {
+    padding-top: 0;
+  }
+
+  .about-intro {
+    min-height: 100svh;
+    margin-bottom: -125px; /* the gap below it */
+    padding-block: 100px;
+  }
+}
+
+/* A few of the landing's clouds, behind everything and in the empty space around the picture
+   and bio. They drift like the footer's; --far is a share of each cloud's own width. */
+.about-clouds {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow-x: clip;
+  pointer-events: none;
+}
+
+.about-clouds img {
+  position: absolute;
+  max-width: none;
+  animation: footer-drift 21.84s -1.26s ease-in-out infinite alternate;
+}
+
+.about-clouds :nth-child(1) {
+  --far: 2.7%;
+  top: 6%;
+  right: -130px;
+}
+
+.about-clouds :nth-child(2) {
+  --far: 9%;
+  top: 13%;
+  left: 47%;
+  animation-duration: 14.28s;
+  animation-delay: -18.9s;
+}
+
+.about-clouds :nth-child(3) {
+  --far: 5%;
+  bottom: 15%;
+  left: -110px;
+  animation-duration: 16.8s;
+  animation-delay: -13.02s;
+}
+
+.about-clouds :nth-child(4) {
+  --far: 7%;
+  right: 7%;
+  bottom: 3%;
+  animation-duration: 18.5s;
+  animation-delay: -6s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-clouds img {
+    animation: none;
+  }
+}
+
+.about-words {
+  flex: 1;
+  font-size: 16px;
+  line-height: 30px;
+}
+
+.about-words p + p {
+  margin-top: 30px;
+}
+
+/* The glass around each photo. The photo stops short of it, so it's only ever over the white
+   page: a faint tint, with the nav's bright rim inside a hairline edge. */
+.about-frame {
+  flex-shrink: 0;
+  padding: 10px;
+  border-radius: 28px;
+  background: linear-gradient(to bottom, rgb(0 0 0 / 0.045), rgb(0 0 0 / 0.08));
+  box-shadow:
+    inset 0 0 0 0.5px rgb(0 0 0 / 0.18),
+    inset 1.5px 1.5px 1px -0.5px rgb(255 255 255 / 0.95),
+    inset -1.5px -1.5px 1px -0.5px rgb(255 255 255 / 0.8),
+    0 4px 18px rgb(0 0 0 / 0.09);
+}
+
+.about-photo {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 364 / 273;
+  border-radius: 18px;
+}
+
+/* Sized and placed inline, to match each one's crop in Figma */
+.about-photo img {
+  position: absolute;
+  max-width: none;
+}
+
+.about-portrait {
+  width: 375px;
+}
+
+.about-portrait .about-photo {
+  aspect-ratio: 375 / 500;
+}
+
+.about-experience {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font-size: 16px;
+  line-height: 19px;
+}
+
+.about-experience li {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px 40px;
+}
+
+/* The footer's line, between each one */
+.about-experience li + li {
+  padding-top: 16px;
+  border-top: 1px solid rgb(118 118 118 / 0.2);
+}
+
+.about-experience span + span {
+  flex-shrink: 0;
+}
+
+/* The photos start in line with the nav and footer instead */
+.about > section:has(.about-photos) {
+  padding-inline: 0;
+}
+
+.about-photos {
+  display: flex;
+  gap: 40px;
+  overflow-x: auto;
+  /* Room for the tilted corners and the captions, which scrolling would cut off, taken back
+     by the margin */
+  margin-block: -20px -60px;
+  padding: 20px var(--edge) 60px;
+  scrollbar-width: none;
+  user-select: none;
+}
+
+.about-photos li {
+  position: relative;
+  flex-shrink: 0;
+  width: 457px;
+}
+
+.about-photos .about-frame {
+  rotate: var(--tilt);
+}
+
+/* Says what's going on, below the photo. Touch screens can't hover, so there it's always out. */
+.about-caption {
+  position: absolute;
+  top: calc(100% + 16px);
+  left: 0;
+  width: 100%;
+  font-size: 16px;
+  line-height: 19px;
+  text-align: center;
+}
+
+@media (hover: hover) {
+  .about-caption {
+    opacity: 0;
+    transition: opacity 0.25s ease-out;
+  }
+
+  .about-photos li:hover .about-caption {
+    opacity: 1;
+  }
+}
+
+/* The photo straightens up and comes forward, and its caption slides out from under it */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .about-photos .about-frame {
+    transition: 0.35s cubic-bezier(0.2, 0.8, 0.3, 1.4);
+    transition-property: rotate, scale;
+  }
+
+  .about-photos li:hover .about-frame {
+    rotate: 0deg;
+    scale: 1.03;
+  }
+
+  .about-caption {
+    transform: translateY(-8px);
+    transition:
+      opacity 0.25s ease-out,
+      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .about-photos li:hover .about-caption {
+    transform: none;
+  }
+}
+
+@media (max-width: 899px) {
+  .about {
+    gap: 80px;
+    padding: 110px 0 80px;
+  }
+
+  .about h1,
+  .about h2 {
+    margin-bottom: 20px;
+    font-size: 48px;
+    line-height: 60px;
+  }
+
+  .about-intro {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 40px;
+  }
+
+  .about-portrait {
+    width: min(100%, 375px);
+  }
+
+  /* Just the big one, tucked in beside the name, right below the picture */
+  .about-clouds :nth-child(1) {
+    top: calc((min(100vw - 2 * var(--edge), 375px) - 20px) * 4 / 3 + 30px);
+    right: -70px;
+    width: 230px;
+    height: auto;
+    aspect-ratio: 520.8 / 216.72;
+  }
+
+  .about-clouds :nth-child(n + 2) {
+    display: none;
+  }
+
+  .about-photos li {
+    /* Never so wide that the next one is out of sight */
+    width: min(356px, 84vw);
+  }
+
+  .about-photos {
+    gap: 20px;
+  }
+}
+
+/* The dates go under the roles */
+@media (max-width: 767px) {
+  .about-experience li {
+    flex-direction: column;
+  }
+
+  .about-experience span + span {
+    color: #707070;
   }
 }

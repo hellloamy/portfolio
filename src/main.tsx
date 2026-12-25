@@ -12,6 +12,11 @@ if (window.location.pathname === '/') {
   window.scrollTo(0, 0)
 }
 
+// Plays the load-in in index.css. Only for a fresh load, so moving between pages stays instant.
+const root = document.documentElement
+root.classList.add('is-arriving')
+setTimeout(() => root.classList.remove('is-arriving'), 2000)
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <App />

@@ -103,9 +103,9 @@ function Postcard({ closing, onClose, onClosed }: { closing: boolean; onClose: (
               </div>
             </div>
             <p>
-              a childhood nickname born from how you say my american name, ay-mee. my grandparents took the
-              &ldquo;mee&rdquo; sound at the end and turned it into mandarin. it stuck, and even now my younger cousins
-              call me <span lang="zh-Hans">咪咪姐姐</span>, mimi sister :&rsquo;)
+              a childhood nickname born from how you say my american name, <span className="whitespace-nowrap">ay-mee</span>. my grandparents took the
+              &ldquo;mee&rdquo; sound and translated it into mandarin. it stuck, and even now my younger cousins call
+              me <span lang="zh-Hans">咪咪姐姐</span>, mimi sister :&rsquo;)
             </p>
           </div>
 
