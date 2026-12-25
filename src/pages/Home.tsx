@@ -7,11 +7,11 @@ import WinkingFace from '../components/WinkingFace'
 import ClickCursor from '../components/ClickCursor'
 import scrollChevron from '../assets/icons/scroll-chevron.svg'
 import projectsPGlyph from '../assets/icons/projects-p-glyph.png'
-import thumbXRedesign from '../assets/images/thumb-x-redesign.png'
-import thumbVoiceMemos from '../assets/images/thumb-voice-memos.png'
-import thumbPsiEtaMu from '../assets/images/thumb-psi-eta-mu.png'
-import thumbLostFound from '../assets/images/thumb-lost-found.png'
-import thumbWcsImpact from '../assets/images/thumb-wcs-impact.png'
+import thumbXRedesign from '../assets/images/thumb-x-redesign.webp'
+import thumbVoiceMemos from '../assets/images/thumb-voice-memos.webp'
+import thumbPsiEtaMu from '../assets/images/thumb-psi-eta-mu.webp'
+import thumbLostFound from '../assets/images/thumb-lost-found.webp'
+import thumbWcsImpact from '../assets/images/thumb-wcs-impact.webp'
 
 const projects = [
   { title: 'X Redesign', meta: '2026 · app redesign', image: thumbXRedesign, to: '/projects/x-redesign' },
