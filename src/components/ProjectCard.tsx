@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom'
 export type ProjectCardProps = {
   title: string
   meta: string
-  image: string
+  /** Left out for a placeholder, which gets a plain cover */
+  image?: string
   to?: string
   /** Aspect-ratio class for the artwork, which is cropped to fit */
   shape: string
@@ -13,8 +14,10 @@ export type ProjectCardProps = {
 export default function ProjectCard({ title, meta, image, to, shape, className = '' }: ProjectCardProps) {
   const content = (
     <>
-      <div className={`group relative isolate w-full grow overflow-hidden rounded-md ${shape}`}>
-        <img src={image} alt={title} className="absolute inset-0 size-full object-cover transition-transform duration-500 ease-out group-hover:scale-105" />
+      <div className={`relative isolate w-full grow overflow-hidden rounded-md bg-[#e6ecf0] ${shape}`}>
+        {image && (
+          <img src={image} alt={title} className="absolute inset-0 size-full object-cover" />
+        )}
       </div>
       <div className="mt-3 leading-[1.25]">
         <p className="text-[22px] text-black">{title}</p>

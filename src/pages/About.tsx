@@ -1,5 +1,5 @@
 import Layout from '../components/Layout'
-import photobooth from '../assets/images/about-photobooth.png'
+import photobooth from '../assets/images/about-photobooth.webp'
 
 export default function About() {
   return (

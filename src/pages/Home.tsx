@@ -1,25 +1,25 @@
 import Layout from '../components/Layout'
 import Landing from '../components/Landing'
 import ProjectCard, { type ProjectCardProps } from '../components/ProjectCard'
-import thumbXRedesign from '../assets/images/thumb-x-redesign.png'
-import thumbVoiceMemos from '../assets/images/thumb-voice-memos.png'
-import thumbPsiEtaMu from '../assets/images/thumb-psi-eta-mu.png'
-import thumbLostFound from '../assets/images/thumb-lost-found.png'
-import thumbWcsImpact from '../assets/images/thumb-wcs-impact.png'
+import buildChangeMotion from '../assets/images/build-change-card-motion.svg'
+import veezaMotion from '../assets/images/veeza-card-motion.svg'
 
-// Two staggered columns of mixed heights. `shape` is each tile's crop: the phone shots
-// can go tall, while the website shots need their full width. `order` puts the tiles back
-// in sequence when the columns collapse into one on small screens.
+// Two staggered columns of mixed heights. `shape` is each tile's crop. `order` puts the
+// tiles back in sequence when the columns collapse into one on small screens.
+//
+// Covers without an image are blank for now. To fill one in, give it an `image` and, once it has a case
+// study, a `to`. The five projects that were here before are in git:
+// git show 546bfeb:src/pages/Home.tsx
 const columns: ProjectCardProps[][] = [
   [
-    { title: 'X Redesign', meta: '2026 · app redesign', image: thumbXRedesign, to: '/projects/x-redesign', shape: 'aspect-[8/7]', className: 'order-1' },
-    { title: 'Psi Eta Mu Website', meta: '2026 · web design', image: thumbPsiEtaMu, shape: 'aspect-[492/336]', className: 'order-3' },
-    { title: 'WCS Impact Map & Wrapped', meta: '2026 · web design', image: thumbWcsImpact, shape: 'aspect-[492/336]', className: 'order-5' },
+    { title: 'Build Change', meta: 'Fall 2026', image: buildChangeMotion, shape: 'aspect-[8/7]', className: 'order-1' },
+    { title: 'Roam', meta: 'Fall 2026', shape: 'aspect-[492/336]', className: 'order-3' },
+    { title: 'FindBack', meta: 'Fall 2026', shape: 'aspect-[492/336]', className: 'order-5' },
   ],
   [
-    { title: 'Apple Voice Memos Redesign', meta: '2025 · app redesign', image: thumbVoiceMemos, to: '/projects/voice-memos', shape: 'aspect-[4/5]', className: 'order-2' },
+    { title: 'Veeza', meta: 'Fall 2026', image: veezaMotion, shape: 'aspect-[4/5]', className: 'order-2' },
     // Stretches so both columns finish on the same line
-    { title: 'Lost & Found', meta: '2025 · app design', image: thumbLostFound, shape: 'aspect-square', className: 'order-4 sm:grow' },
+    { title: 'X Redesign', meta: 'Spring 2026', shape: 'aspect-square', className: 'order-4 sm:grow' },
   ],
 ]
 

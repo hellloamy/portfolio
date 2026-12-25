@@ -31,6 +31,12 @@ const LANDED = 0.66
 /** Share of a flight spent easing away from the stem, which is itself swaying */
 const PART = 0.2
 
+/** The first leaf rests on its cover this long, then drifts off and fades, both in ms */
+const REST = 3000
+const LEAVE = 2800
+/** How long it takes to go when it's knocked off instead */
+const PUSHED = 1900
+
 /** What a leaf turns into as it comes forward from the bamboo to the covers */
 const NEAR_COLOR = [134, 174, 162]
 const NEAR_SIZE = 1.3
@@ -107,6 +113,10 @@ export function useBreezeScroll(root: RefObject<HTMLElement | null>) {
     air.append(...flyers.map((leaf) => leaf.twin))
     const rider = flyers[0].twin.cloneNode() as SVGPolygonElement
     rider.setAttribute('fill', `rgb(${NEAR_COLOR.join()})`)
+    // An unseen outline around it, so it's easier to catch with the mouse
+    rider.setAttribute('stroke', 'transparent')
+    rider.setAttribute('stroke-width', '16')
+    rider.style.pointerEvents = 'none'
     landed.append(rider)
 
     const size = { w: 0, h: 1, zoom: 1, art: 1, unit: 1, left: 0, top: 0, x: 0, y: 0, past: 0, below: 0 }
@@ -120,6 +130,9 @@ export function useBreezeScroll(root: RefObject<HTMLElement | null>) {
     // not (a jump to the projects, say), it stays on the bamboo: a leaf already lying on the
     // cover makes no sense to someone who didn't see it fall.
     let witnessed = false
+    let resting = 0 // the timer for the first leaf's rest on its cover
+    let mouse: { x: number; y: number } | null = null // where it last was
+    let leaving = 0 // the frame of its drift off, which runs on time rather than scroll
 
     function measure() {
       const nodes = [...el.querySelectorAll('[data-column]')].map((column) => [...column.children] as HTMLElement[])
@@ -156,7 +169,80 @@ export function useBreezeScroll(root: RefObject<HTMLElement | null>) {
       size.past = lantern.offsetLeft + lantern.offsetWidth * 0.897 + 40 * size.unit
       size.below = lantern.offsetTop + lantern.offsetHeight * 0.985
       hang.style.transformOrigin = `${lantern.offsetLeft + lantern.offsetWidth / 2}px ${-200 * (lantern.offsetWidth / 566)}px`
-      rider.setAttribute('transform', `translate(${size.x} ${size.y}) rotate(${flyers[0].flat}) scale(${NEAR_SIZE * size.art})`)
+      if (!leaving) placeRider(0)
+    }
+
+    /**
+     * Draws the landed leaf, from lying on its cover at 0 to carried off and faded at 1.
+     * push is 0 when the breeze takes it. Otherwise it was knocked off, to the left if it's
+     * below 0 and the right if it's above, and up to 1 either way for how hard.
+     */
+    function placeRider(d: number, push = 0) {
+      const way = push < 0 ? -1 : 1
+      const s = d * d * (3 - 2 * d)
+      // Knocked, it shoots off and slows down in the air. The breeze is slow to lift it.
+      const x = size.x + (push ? out(d) * (0.08 * way + 0.14 * push) : s * 0.3) * size.w
+      // A small lift, then down across the cover, which keeps it clear of the nav
+      const lift = push ? 14 + 16 * Math.abs(push) : 14
+      const y = size.y - Math.sin(Math.min(1, d * 2) * Math.PI) * lift * size.unit + s * 110 * size.unit
+      const turn = flyers[0].flat + way * ((push ? out(d) * 150 : s * 50) + Math.sin(d * 9) * 14 * d)
+      const k = NEAR_SIZE * size.art
+      const flip = 1 - 0.5 * Math.min(1, d * 4) * Math.abs(Math.sin(d * 7))
+      rider.setAttribute('transform', `translate(${x} ${y}) rotate(${turn}) scale(${k} ${k * flip})`)
+      rider.style.opacity = String(1 - seg(d, 0.45, 1))
+    }
+
+    /** The leaf goes, and the next one to land starts from the bamboo again. */
+    function leave(push = 0) {
+      clearTimeout(resting)
+      resting = 0
+      witnessed = false
+      rider.style.pointerEvents = 'none'
+      const began = performance.now()
+      const step = (now: number) => {
+        const d = Math.min(1, Math.max(0, (now - began) / (push ? PUSHED : LEAVE)))
+        if (d < 1) {
+          placeRider(d, push)
+          leaving = requestAnimationFrame(step)
+          return
+        }
+        leaving = 0
+        placeRider(0)
+        draw()
+      }
+      leaving = requestAnimationFrame(step)
+      draw()
+    }
+
+    /** Brushing past the leaf with the mouse knocks it off the way the mouse was going */
+    function brush(e: PointerEvent) {
+      if (e.pointerType !== 'mouse') return
+      const dx = mouse ? e.clientX - mouse.x : 0
+      const dy = mouse ? e.clientY - mouse.y : 0
+      mouse = { x: e.clientX, y: e.clientY }
+      // Only a real move counts, since the page can also scroll the leaf under the mouse
+      if (!resting || !(dx || dy)) return
+      // Looks along the whole move, since a fast one can jump from one side to the other
+      const box = rider.getBoundingClientRect()
+      const near = 6
+      const stops = Math.ceil(Math.hypot(dx, dy) / near)
+      const touched = Array.from({ length: stops }, (_, i) => i / stops).some((back) => {
+        const x = e.clientX - dx * back
+        const y = e.clientY - dy * back
+        return x > box.left - near && x < box.right + near && y > box.top - near && y < box.bottom + near
+      })
+      if (!touched) return
+      leave((Math.sign(dx) || awayFrom(e)) * Math.min(1, 0.3 + Math.abs(dx) / 40))
+    }
+
+    /** Touch screens have no mouse to brush with, so there it's a tap */
+    function tap(e: MouseEvent) {
+      if (resting) leave(awayFrom(e) * 0.5)
+    }
+
+    function awayFrom(e: MouseEvent) {
+      const box = rider.getBoundingClientRect()
+      return e.clientX > box.left + box.width / 2 ? -1 : 1
     }
 
     function show(node: HTMLElement | SVGElement, visible: boolean) {
@@ -174,7 +260,10 @@ export function useBreezeScroll(root: RefObject<HTMLElement | null>) {
       show(scene, gone < 1)
 
       const gust = Math.sin(Math.PI * seg(p, 0, 0.75))
-      const swing = -gust * 4 + Math.sin(p * 13) * 1.6 * gust + angle * 0.8
+      // The sway from scrolling fades out towards the top, so the lantern comes back to it
+      // almost straight however fast the page was scrolled up
+      const sway = angle * 0.8 * mix(0.12, 1, io(seg(p, 0, 0.45)))
+      const swing = -gust * 4 + Math.sin(p * 13) * 1.6 * gust + sway
       hang.style.transform = p || angle ? `translateY(${p * h * -0.04}px) rotate(${swing}deg)` : ''
 
       for (const { node, tilt, dx, start } of cards) {
@@ -208,7 +297,18 @@ export function useBreezeScroll(root: RefObject<HTMLElement | null>) {
         const { node, twin, n } = leaf
         show(node, !active)
         show(twin, active && t < 1)
-        if (n === 0) show(rider, active && t === 1)
+        if (n === 0) {
+          const down = active && t === 1
+          show(rider, down || leaving > 0)
+          if (down && !leaving) {
+            resting ||= window.setTimeout(leave, REST)
+            rider.style.pointerEvents = 'visible'
+          } else if (resting) {
+            clearTimeout(resting)
+            resting = 0
+            rider.style.pointerEvents = 'none'
+          }
+        }
         if (!active || t === 1) continue
 
         // Where it's drawn on the bamboo, plus wherever the wind has the stem right now
@@ -316,11 +416,15 @@ export function useBreezeScroll(root: RefObject<HTMLElement | null>) {
     observer.observe(opening)
     observer.observe(roofs)
     observer.observe(projects)
+    window.addEventListener('pointermove', brush, { passive: true })
+    rider.addEventListener('click', tap)
     window.addEventListener('scroll', wake, { passive: true })
     calm.addEventListener('change', settle)
     phone.addEventListener('change', settle)
     return () => {
       cancelAnimationFrame(frame)
+      cancelAnimationFrame(leaving)
+      clearTimeout(resting)
       // Put the leaves back, which is how they're found again on a remount
       for (const { node } of leaves) {
         node.removeAttribute('transform')
@@ -329,6 +433,7 @@ export function useBreezeScroll(root: RefObject<HTMLElement | null>) {
       air.replaceChildren()
       landed.replaceChildren()
       observer.disconnect()
+      window.removeEventListener('pointermove', brush)
       window.removeEventListener('scroll', wake)
       calm.removeEventListener('change', settle)
       phone.removeEventListener('change', settle)

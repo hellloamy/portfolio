@@ -33,6 +33,11 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Highlighted text: the site cursor's red, at 20% */
+::selection {
+  background: rgb(228 48 31 / 0.2);
+}
+
 #root {
   min-height: 100svh;
   zoom: 66.667%;
@@ -276,6 +281,35 @@ html[data-intro] * {
   font-weight: 700;
 }
 
+/* Nav and footer links: on hover the word rolls up out of its line and a copy follows it
+   in. The copy is the word's own shadow, one line (1lh) down, so it's never read out twice. */
+.roll {
+  display: block;
+  overflow: hidden;
+}
+
+.roll span {
+  display: block;
+  text-shadow: 0 1lh currentColor;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .roll span {
+    transition: transform 0.5s cubic-bezier(0.7, 0, 0.2, 1);
+  }
+
+  a:focus-visible .roll span {
+    transform: translateY(-1lh);
+  }
+}
+
+/* Not on touch screens, where a tap would leave it stuck */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  a:hover .roll span {
+    transform: translateY(-1lh);
+  }
+}
+
 /* The footer on every page. The zoom cancels #root's, so it's in real pixels. */
 .site-footer {
   zoom: 1.5;
@@ -337,6 +371,9 @@ html[data-intro] * {
   position: relative;
   flex: 0 1 466px;
   min-width: 0;
+  /* With the footer's 40px gap, at least 80px from the words on both sides, even when the
+     clouds are at the far ends of their drift (22px past the box on the left, 24 on the right) */
+  margin: 0 64px 0 62px;
   aspect-ratio: 466.16 / 65.47;
 }
 
@@ -351,7 +388,7 @@ html[data-intro] * {
   max-width: none;
   height: 92.1%;
   transform: scaleX(-1);
-  animation: footer-drift 40s -31s ease-in-out infinite alternate;
+  animation: footer-drift 16.8s -13.02s ease-in-out infinite alternate;
 }
 
 .footer-clouds img + img {
@@ -361,8 +398,8 @@ html[data-intro] * {
   width: 32%;
   height: 46.54%;
   transform: none;
-  animation-duration: 34s;
-  animation-delay: -45s;
+  animation-duration: 14.28s;
+  animation-delay: -18.9s;
 }
 
 /* Moves translate rather than transform, which is busy flipping the left cloud */
@@ -387,8 +424,8 @@ html[data-intro] * {
   gap: 40px;
 }
 
-/* No room for the clouds between the words */
-@media (max-width: 1139px) {
+/* Any narrower and the clouds would have to be tiny to keep their 80px, so they go */
+@media (max-width: 1329px) {
   .footer-clouds {
     display: none;
   }
@@ -602,10 +639,91 @@ html[data-intro] * {
    stamp's right edge, and shorter ones sit against the right */
 @media (min-width: 900px) and (min-height: 500px) {
   .landing-intro {
+    container: intro / inline-size;
     gap: 14px;
     text-align: justify;
     text-align-last: right;
     text-wrap: wrap;
+  }
+}
+
+/* "country financial", whose logo pops up on hover, and "uiuc", which spells itself out;
+   see Interning.tsx and Studying.tsx. */
+.landing-logo {
+  display: none;
+}
+
+@media (min-width: 900px) and (min-height: 500px) and (hover: hover) {
+  .landing-line {
+    /* Held to the right, so it grows to the left */
+    align-self: flex-end;
+    white-space: nowrap;
+  }
+
+  .landing-chip {
+    position: relative;
+    isolation: isolate;
+    margin-left: 3px;
+  }
+
+  /* The nav's glass, with its shadows scaled down. It reaches past the letters without
+     taking any room, so they still end at the margin. */
+  .landing-chip::before {
+    position: absolute;
+    z-index: -1;
+    inset: -3px;
+    border-radius: 6px;
+    background: linear-gradient(to bottom, rgb(255 255 255 / 0.45), rgb(240 240 240 / 0.28));
+    -webkit-backdrop-filter: blur(6px) saturate(1.5);
+    backdrop-filter: blur(6px) saturate(1.5);
+    box-shadow:
+      inset 1px 1px 1px -0.5px rgb(255 255 255 / 0.95),
+      inset -1px -1px 1px -0.5px rgb(255 255 255 / 0.8),
+      inset 0 0 5px rgb(255 255 255 / 0.5),
+      0 0 0 0.5px rgb(0 0 0 / 0.1),
+      0 2px 8px rgb(0 0 0 / 0.12);
+    content: '';
+  }
+
+  .landing-logo {
+    position: absolute;
+    bottom: calc(100% + 7px);
+    left: 0;
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    opacity: 0;
+    pointer-events: none;
+    transform-origin: center bottom;
+    transition: opacity 0.16s ease-out;
+  }
+
+  .landing-work:hover .landing-logo {
+    opacity: 1;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .landing-logo {
+    transform: translateY(8px) scale(0.8);
+    transition:
+      opacity 0.16s ease-out,
+      transform 0.25s cubic-bezier(0.2, 0.8, 0.3, 1.4);
+  }
+
+  .landing-work:hover .landing-logo {
+    transform: none;
+  }
+}
+
+/* Typed out, the line is 429px. Where the name and stamp are narrower than that, "uiuc"
+   types on a line of its own. */
+@container intro (max-width: 429px) {
+  .landing-school[data-open] {
+    display: block;
+    width: max-content;
+    margin: 6px 0 0 auto;
   }
 }
 
@@ -629,8 +747,273 @@ html[data-intro] * {
   width: calc(84 * var(--t));
   max-width: none;
   height: calc(140 * var(--t));
+  cursor: pointer;
+}
+
+.landing-stamp img {
+  width: 100%;
+  max-width: none;
+  height: 100%;
   /* Trims the empty margin around the red */
   clip-path: inset(3.5% 7%);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .landing-stamp img {
+    transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.3, 1.4);
+  }
+
+  .landing-stamp:hover img {
+    transform: rotate(-4deg) scale(1.05);
+  }
+}
+
+/* The postcard that explains the stamp; see Seal.tsx. Everything on it is sized from its
+   own width (cqw), so it shrinks as one picture. */
+.seal-overlay {
+  --room: 72px;
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: grid;
+  overflow: auto;
+  padding: var(--room) 20px;
+  background: rgb(20 16 15 / 0.55);
+  place-items: center;
+}
+
+.seal-card {
+  container-type: inline-size;
+  width: min(760px, 100%, (100svh - 2 * var(--room)) * 1.5);
+  outline: none;
+  filter: drop-shadow(0 18px 30px rgb(0 0 0 / 0.3));
+  transform: rotate(-2deg);
+}
+
+/* Cut by hand, like the rest of the landing */
+.seal-paper {
+  position: relative;
+  display: grid;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  grid-template-columns: 1.25fr 1fr;
+  background: #fff;
+  clip-path: polygon(0.6% 1.4%, 34% 0.3%, 71% 1.2%, 99.5% 0, 99% 38%, 100% 72%, 99.2% 99.2%, 62% 100%, 27% 98.9%, 0 99.7%, 0.9% 61%, 0 30%);
+  font-size: 2.35cqw;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+/* The seal beside its name, with the story underneath */
+.seal-story {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 5cqw 0 7cqw;
+}
+
+.seal-name {
+  display: flex;
+  align-items: center;
+  margin-bottom: 4cqw;
+  gap: 3cqw;
+}
+
+/* Lifts the words so the letters themselves, not their line boxes, center on the seal */
+.seal-name > div {
+  position: relative;
+  top: -0.6cqw;
+}
+
+.seal-story h2 {
+  font-family: var(--font-serif);
+  font-size: 9.5cqw;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.seal-meaning {
+  margin-top: 1.2cqw;
+  color: #707070;
+}
+
+.seal-stamp {
+  width: 10.2cqw;
+  max-width: none;
+  height: 17cqw;
+  flex: none;
+  transform: rotate(-3deg);
+  clip-path: inset(3.5% 7%);
+}
+
+.seal-address {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin: 6cqw 0;
+  padding: 0 6cqw 1cqw 5cqw;
+  border-left: 1px solid #c6d2da;
+}
+
+.seal-postage {
+  width: 27cqw;
+  align-self: flex-end;
+}
+
+.seal-address dl {
+  display: grid;
+  gap: 2cqw;
+}
+
+.seal-address dl div {
+  display: flex;
+  align-items: baseline;
+  border-bottom: 1px solid #c6d2da;
+  gap: 1.6cqw;
+}
+
+.seal-address dt {
+  color: #707070;
+}
+
+.seal-address dd {
+  font-family: var(--font-serif);
+  font-size: 4.2cqw;
+  font-style: italic;
+  line-height: 1.2;
+}
+
+.seal-cloud {
+  position: absolute;
+  bottom: 2.5cqw;
+  left: -4cqw;
+  width: 24cqw;
+  max-width: none;
+}
+
+/* A phone on its side has no height to spare */
+@media (max-height: 499px) {
+  .seal-overlay {
+    --room: 16px;
+  }
+}
+
+/* Upright on phones, with the two halves stacked */
+@media (max-width: 599px) {
+  .seal-card {
+    width: min(340px, 100%);
+  }
+
+  .seal-paper {
+    aspect-ratio: auto;
+    padding: 9cqw 8cqw 8cqw;
+    grid-template-columns: 1fr;
+    font-size: 16px;
+  }
+
+  .seal-story {
+    padding: 0;
+  }
+
+  .seal-name {
+    margin-bottom: 6cqw;
+    gap: 5cqw;
+  }
+
+  .seal-name > div {
+    top: -1cqw;
+  }
+
+  .seal-meaning {
+    margin-top: 2cqw;
+  }
+
+  .seal-stamp {
+    width: 18cqw;
+    height: 30cqw;
+  }
+
+  .seal-story h2 {
+    font-size: 17cqw;
+  }
+
+  .seal-address {
+    display: grid;
+    align-items: end;
+    margin: 7cqw 0 0;
+    padding: 7cqw 0 0;
+    border-top: 1px solid #c6d2da;
+    border-left: 0;
+    gap: 6cqw;
+    grid-template-columns: 1fr auto;
+  }
+
+  .seal-postage {
+    width: 46cqw;
+    order: 1;
+  }
+
+  .seal-address dl {
+    gap: 3cqw;
+  }
+
+  .seal-address dd {
+    font-size: 24px;
+  }
+
+  .seal-address > p {
+    grid-column: 1 / -1;
+    order: 2;
+  }
+
+  .seal-cloud {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .seal-overlay {
+    animation: seal-fade 0.25s ease-out;
+  }
+
+  .seal-card {
+    animation: seal-in 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.15);
+  }
+
+  .seal-overlay[data-closing] {
+    animation: seal-fade-out 0.22s ease-in forwards;
+  }
+
+  .seal-overlay[data-closing] .seal-card {
+    animation: seal-out 0.22s ease-in forwards;
+  }
+}
+
+@keyframes seal-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes seal-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes seal-in {
+  from {
+    transform: translateY(70px) rotate(-11deg) scale(0.86);
+  }
+}
+
+@keyframes seal-out {
+  to {
+    transform: translateY(40px) rotate(3deg) scale(0.94);
+  }
 }
 
 /* A cut paper edge along the bottom, so the building doesn't end in a ruler-straight line */
@@ -656,7 +1039,7 @@ html[data-intro] * {
 @media (max-width: 559px), (max-width: 899px) and (max-aspect-ratio: 9/10) {
   .landing {
     --name: clamp(50px, min(17.2vw, 12svh), 104px);
-    --strip: calc(1.46 * var(--name) + 124px);
+    --strip: calc(1.46 * var(--name) + 149px);
     --a: min((100svh - var(--strip)) / 516, 100vw / 390);
     --l: min(0.565 * var(--a), (100svh - var(--strip) - var(--nav)) / 743);
   }
@@ -721,10 +1104,16 @@ html[data-intro] * {
   }
 }
 
-/* The intro wraps onto more lines here */
-@media (max-width: 374px) {
+/* The intro wraps onto more lines here, and more again on the smallest phones */
+@media (max-width: 399px) {
   .landing {
-    --strip: calc(1.46 * var(--name) + 146px);
+    --strip: calc(1.46 * var(--name) + 169px);
+  }
+}
+
+@media (max-width: 339px) {
+  .landing {
+    --strip: calc(1.46 * var(--name) + 188px);
   }
 }
 

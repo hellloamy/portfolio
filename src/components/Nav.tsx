@@ -1,5 +1,6 @@
 import { useLayoutEffect, useState } from 'react'
 import { Link, useLocation, useNavigationType } from 'react-router-dom'
+import Roll from './Roll'
 
 /** Whether Home is scrolled to its projects, which are what "work" links to */
 function useAtWork(pathname: string) {
@@ -47,16 +48,16 @@ export default function Nav() {
         aria-current={pathname === '/' && !atWork ? 'page' : undefined}
         onClick={() => pathname === '/' && window.scrollTo(0, 0)}
       >
-        home
+        <Roll>home</Roll>
       </Link>
       <Link to="/#work" data-label="work" aria-current={atWork ? 'true' : undefined}>
-        work
+        <Roll>work</Roll>
       </Link>
       <Link to="/about" data-label="about" aria-current={pathname === '/about' ? 'page' : undefined}>
-        about
+        <Roll>about</Roll>
       </Link>
       <a href="/amy-wang-resume.pdf" target="_blank" rel="noreferrer" data-label="resume">
-        resume
+        <Roll>resume</Roll>
       </a>
     </nav>
   )

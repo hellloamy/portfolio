@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import Roll from './Roll'
 import cloudLeft from '../assets/images/footer/cloud-left.svg'
 import cloudRight from '../assets/images/footer/cloud-right.svg'
 
@@ -63,12 +64,14 @@ export default function Footer() {
         <img src={cloudRight} alt="" />
       </div>
       <div className="footer-links">
-        <a href="mailto:agwang2@illinois.edu">email</a>
+        <a href="mailto:agwang2@illinois.edu">
+          <Roll>email</Roll>
+        </a>
         <a href="https://www.linkedin.com/in/amywang6" target="_blank" rel="noreferrer">
-          linkedin
+          <Roll>linkedin</Roll>
         </a>
         <a href="/amy-wang-resume.pdf" target="_blank" rel="noreferrer">
-          resume
+          <Roll>resume</Roll>
         </a>
       </div>
     </footer>

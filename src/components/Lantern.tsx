@@ -7,10 +7,12 @@ const TASSEL_KNOT = '320 640'
 
 const MAX_ANGLE = 0.55
 const STEP = 1 / 240
+/** The fastest brushing past can get it going, so doing it over and over doesn't fling it */
+const MAX_BRUSH = 1.1
 
 /**
- * The lantern hangs still until someone plays with it: drag it and let go, or
- * click it for a nudge. It swings like a pendulum with the tassel trailing behind,
+ * The lantern hangs still until someone plays with it: brush past it with the mouse,
+ * drag it and let go, or tap it on a touch screen. It swings like a pendulum with the tassel trailing behind,
  * then settles and the animation loop stops.
  */
 export default function Lantern({ className = '' }: { className?: string }) {
@@ -18,6 +20,7 @@ export default function Lantern({ className = '' }: { className?: string }) {
   // Angles are radians, clockwise positive to match SVG's rotate()
   const sim = useRef({ angle: 0, speed: 0, tassel: 0, tasselSpeed: 0, target: null as number | null, frame: 0, last: 0 })
   const grab = useRef<{ offset: number; x: number; y: number; moved: boolean } | null>(null)
+  const entered = useRef(false)
 
   useEffect(() => {
     const s = sim.current
@@ -78,6 +81,21 @@ export default function Lantern({ className = '' }: { className?: string }) {
     wake()
   }
 
+  /** The mouse pushes it the way it was going as it came in, and harder the faster it was */
+  function brush(e: React.PointerEvent) {
+    // Moving right swings it counterclockwise. Straight up or down pushes from the nearer side.
+    const across = e.nativeEvent.movementX
+    const direction = across ? -Math.sign(across) : pointerAngle(e) > sim.current.angle ? -1 : 1
+    const push = direction * Math.min(0.4 + Math.abs(across) / 60, 0.9)
+    const s = sim.current
+    if (Math.abs(s.speed + push) > MAX_BRUSH && Math.sign(s.speed) === direction) {
+      s.speed = direction * Math.max(MAX_BRUSH, Math.abs(s.speed))
+    } else {
+      s.speed += push
+    }
+    wake()
+  }
+
   /** The angle of the pointer as seen from the hook, which is the top centre of the box. */
   function pointerAngle(e: React.PointerEvent) {
     const box = ref.current!.getBoundingClientRect()
@@ -92,7 +110,14 @@ export default function Lantern({ className = '' }: { className?: string }) {
 
   function onPointerMove(e: React.PointerEvent<HTMLDivElement>) {
     const g = grab.current
-    if (!g) return
+    if (!g) {
+      // Waits for a real move, since the lantern can also swing into a mouse that's still
+      if (entered.current && e.pointerType === 'mouse' && !e.buttons) {
+        entered.current = false
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) brush(e)
+      }
+      return
+    }
     if (!g.moved && Math.hypot(e.clientX - g.x, e.clientY - g.y) < 4) return
     g.moved = true
     sim.current.target = Math.min(Math.max(pointerAngle(e) - g.offset, -MAX_ANGLE), MAX_ANGLE)
@@ -107,8 +132,8 @@ export default function Lantern({ className = '' }: { className?: string }) {
   function onPointerUp(e: React.PointerEvent<HTMLDivElement>) {
     const g = grab.current
     release()
-    // A click pushes it away from the side that was clicked
-    if (g && !g.moved) nudge(pointerAngle(e) > sim.current.angle ? -1 : 1)
+    // There's no hover on a touch screen, so a tap pushes it away from the side that was tapped
+    if (g && !g.moved && e.pointerType !== 'mouse') nudge(pointerAngle(e) > sim.current.angle ? -1 : 1)
   }
 
   return (
@@ -118,8 +143,9 @@ export default function Lantern({ className = '' }: { className?: string }) {
       tabIndex={0}
       aria-label="Swing the lantern"
       data-draggable
-     
       className={`landing-lantern ${className}`}
+      onPointerEnter={() => (entered.current = true)}
+      onPointerLeave={() => (entered.current = false)}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={onPointerUp}

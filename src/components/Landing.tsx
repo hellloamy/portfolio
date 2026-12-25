@@ -1,9 +1,11 @@
 import { useRef, type ReactNode } from 'react'
+import Interning from './Interning'
 import Lantern from './Lantern'
+import Seal from './Seal'
+import Studying from './Studying'
 import { useBreezeScroll } from './useBreezeScroll'
 // Inlined rather than an <img>, so the breeze can reach the leaves
 import roofs from '../assets/images/landing/roofs.svg?raw'
-import stamp from '../assets/images/landing/stamp-mimi.svg'
 import clouds from '../assets/images/landing/clouds.svg'
 
 /** One lasting object: a new one each render would make React replace the leaves mid-breeze */
@@ -38,14 +40,13 @@ export default function Landing({ children }: { children: ReactNode }) {
       <header data-l="opening" className="landing landing-opening">
         <div className="landing-intro">
           <p>
-            <b>product designer</b> passionate about using <b>empathy</b> to create <b>intuitive user interfaces</b>
+            <b>product designer</b> turning <b>complex ideas</b> into <b>intuitive, playful experiences</b>
           </p>
-          <p>
-            currently studying <b>cs&nbsp;+&nbsp;advertising</b> @&nbsp;<b>uiuc</b>
-          </p>
+          <Interning />
+          <Studying />
         </div>
         <h1 className="landing-name">amy wang</h1>
-        <img src={stamp} alt="咪咪" className="landing-stamp" />
+        <Seal />
       </header>
 
       <div data-l="projects" className="landing-projects">
