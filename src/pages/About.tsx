@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
 import Layout from '../components/Layout'
 import Photos, { Framed, type Photo } from '../components/Photos'
+import Rise from '../components/Rise'
 import codeNinjas from '../assets/images/about/code-ninjas.webp'
 import countryFinancial from '../assets/images/landing/country-financial.webp'
 import hack4impact from '../assets/images/about/hack4impact.webp'
@@ -39,30 +39,6 @@ const photos: Photo[] = [
   { src: outside5, caption: 'bid day fall 2026!!', tilt: -1.7, alt: 'A big group of friends under happy bid day balloons', crop: { width: '100%', height: '100%', left: 0, top: 0, objectFit: 'cover' } },
 ]
 
-/** A section that rises in the first time it's scrolled to, like the covers on Home */
-function Rise({ children }: { children: ReactNode }) {
-  const section = useRef<HTMLElement>(null)
-  const [shown, setShown] = useState(false)
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return
-        setShown(true)
-        observer.disconnect()
-      },
-      { threshold: 0.15, rootMargin: '0px 0px -10% 0px' },
-    )
-    observer.observe(section.current!)
-    return () => observer.disconnect()
-  }, [])
-
-  return (
-    <section ref={section} className="about-rise" data-shown={shown || undefined}>
-      {children}
-    </section>
-  )
-}
-
 /** Styled by .about in index.css */
 export default function About() {
   return (
@@ -100,7 +76,7 @@ export default function About() {
           </div>
         </section>
 
-        <Rise>
+        <Rise className="about-rise">
           <h2>experience</h2>
           <ul className="about-experience">
             {experience.map(({ role, company, logo, dates }) => (
@@ -118,7 +94,7 @@ export default function About() {
           </ul>
         </Rise>
 
-        <Rise>
+        <Rise className="about-rise">
           <Photos photos={photos} label="Photos from outside of design" />
         </Rise>
       </div>

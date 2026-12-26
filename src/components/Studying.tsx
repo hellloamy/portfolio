@@ -31,16 +31,16 @@ export default function Studying() {
   return (
     // Closes on leaving the whole line, since the name can move out from under the mouse
     <p className="landing-line" onMouseLeave={() => setOpen(false)}>
-      <b>cs&nbsp;+&nbsp;advertising</b>{' '}
-      <b
+      cs&nbsp;+&nbsp;advertising{' '}
+      <span
         className="landing-chip landing-school"
         data-open={open || count > 0 || undefined}
         onMouseEnter={() => window.matchMedia(ROOMY).matches && setOpen(true)}
       >
-        <span className="font-normal">@&nbsp;</span>
+        @&nbsp;
         <span aria-hidden="true">{typed(count)}</span>
         <span className="sr-only">University of Illinois Urbana-Champaign</span>
-      </b>
+      </span>
     </p>
   )
 }

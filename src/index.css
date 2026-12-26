@@ -802,9 +802,9 @@ html[data-intro] * {
   }
 }
 
-/* Typed out, the line is 429px. Where the name and stamp are narrower than that, "uiuc"
+/* Typed out, the line is 415px. Where the name and stamp are narrower than that, "uiuc"
    types on a line of its own. */
-@container intro (max-width: 429px) {
+@container intro (max-width: 415px) {
   .landing-school[data-open] {
     display: block;
     width: max-content;
@@ -1223,10 +1223,12 @@ html[data-intro] * {
   }
 }
 
-/* The load-in. On a fresh load (.is-arriving, set in main.tsx) the landing's words rise out
-   of a slight blur one after another, the seal pops in, and the nav follows. The covers rise
-   the same way as they're scrolled to. About does the same with its own words and photos. The breeze moves .landing-hang, the scene and the cards
-   themselves, so these only ever animate what's inside them. */
+/* The load-in. Whenever a page is opened (.is-arriving, set in App.tsx) its first words and
+   pictures rise out of a slight blur one after another. On Home the seal pops in too. What's
+   further down rises the same way once it's scrolled to (Rise.tsx), and Home's covers all
+   rise together. The nav is the same on every page, so it only fades in on a fresh load
+   (.is-fresh, set in main.tsx). The breeze moves .landing-hang, the scene and the cards
+   themselves, so on Home these only ever animate what's inside them. */
 @media (prefers-reduced-motion: no-preference) {
   .is-arriving :is(.landing-name, .landing-intro > *) {
     animation: arrive-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
@@ -1280,22 +1282,52 @@ html[data-intro] * {
     animation: arrive-fade 0.8s ease backwards;
   }
 
-  .is-arriving .site-nav {
+  /* The case studies' title, cover and details */
+  .is-arriving .page-opening > :not(section) {
+    animation: arrive-rise 0.7s 0.05s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  .is-arriving .page-opening > :nth-child(2) {
+    animation-delay: 0.17s;
+  }
+
+  .is-arriving .page-opening > :nth-child(3) {
+    animation-delay: 0.29s;
+  }
+
+  .is-arriving .page-opening > :nth-child(4) {
+    animation-delay: 0.41s;
+  }
+
+  .is-arriving .page-opening > :nth-child(n + 5):not(section) {
+    animation-delay: 0.53s;
+  }
+
+  .is-fresh .site-nav {
     animation: arrive-fade 0.6s 0.45s ease backwards;
   }
 
   .project-card > *,
   .about-rise :is(h2, li) {
+  /* Sections further down. Pictures that blend into the page do it themselves, along with
+     their captions, since fading what they're in would show their white corners. */
+  .rise:not(.about-rise) > :not(:has(.mix-blend-multiply)),
+  .rise :is(.mix-blend-multiply, .mix-blend-multiply ~ *) {
+    animation: arrive-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  .rise:not([data-shown], .about-rise) > :not(:has(.mix-blend-multiply)),
+  .rise:not([data-shown]) :is(.mix-blend-multiply, .mix-blend-multiply ~ *) {
+    animation: none;
+    opacity: 0;
+  }
+
     transition: 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--wait, 0s);
     transition-property: opacity, transform, filter;
   }
 
   .project-card > * + * {
     transition-delay: calc(var(--wait, 0s) + 0.06s);
-  }
-
-  [data-column] + [data-column] > .project-card {
-    --wait: 0.08s;
   }
 
   /* About's rows and photos follow one another in */
@@ -1319,7 +1351,7 @@ html[data-intro] * {
     --wait: 0.3s;
   }
 
-  .project-card:not([data-shown]) > *,
+  .project-grid:not([data-shown]) .project-card > *,
   .about-rise:not([data-shown]) :is(h2, li) {
     opacity: 0;
     filter: blur(4px);

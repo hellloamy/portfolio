@@ -1,5 +1,6 @@
 import Layout from '../components/Layout'
 import Landing from '../components/Landing'
+import { useShown } from '../components/useShown'
 import ProjectCard, { type ProjectCardProps } from '../components/ProjectCard'
 import buildChangeMotion from '../assets/images/build-change-card-motion.svg'
 import findbackMotion from '../assets/images/findback-card-motion.svg'
@@ -26,6 +27,9 @@ const columns: ProjectCardProps[][] = [
 ]
 
 export default function Home() {
+  // The covers all rise in together the first time any are scrolled to; see .project-grid in index.css
+  const { ref: grid, shown } = useShown<HTMLDivElement>()
+
   return (
     <Layout
       hero={(projects) => <Landing>{projects}</Landing>}
@@ -33,7 +37,11 @@ export default function Home() {
     >
       <>
         {/* Projects */}
-        <div className="flex flex-col gap-8 pt-4 pb-12 sm:flex-row sm:gap-5">
+        <div
+          ref={grid}
+          data-shown={shown || undefined}
+          className="project-grid flex flex-col gap-8 pt-4 pb-12 sm:flex-row sm:gap-5"
+        >
           {columns.map((column, i) => (
             <div key={i} data-column className="contents sm:flex sm:min-w-0 sm:flex-1 sm:flex-col sm:gap-8">
               {column.map((project) => (
