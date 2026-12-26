@@ -1140,15 +1140,23 @@ html[data-intro] * {
     --c: max(0.565 * var(--a), 100vw / 1240);
   }
 
-  /* A cut sheet of paper that the words sit on */
+  /* A cut sheet of paper that the words sit on. It scrolls up over the town with them, so
+     they're never on top of the picture, and runs on down behind the projects. */
   .landing-sheet {
+    display: none;
+  }
+
+  .landing-opening::before {
     position: absolute;
-    bottom: 0;
+    z-index: -1;
+    top: calc(100svh - var(--strip) - 14px);
     left: 0;
     width: 100%;
-    height: calc(var(--strip) + 14px);
+    height: calc(var(--strip) + 14px + 100svh);
     background: #fff;
     clip-path: polygon(0 9px, 17% 3px, 38% 11px, 61% 2px, 82% 10px, 100% 4px, 100% 100%, 0 100%);
+    content: '';
+    pointer-events: none;
   }
 
   .landing-lantern {
@@ -1625,6 +1633,7 @@ html[data-intro] * {
   }
 
   .about-portrait {
+    align-self: center;
     width: min(100%, 375px);
   }
 
