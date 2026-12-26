@@ -1,4 +1,3 @@
-import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 
 export type ProjectCardProps = {
@@ -15,22 +14,6 @@ export type ProjectCardProps = {
 }
 
 export default function ProjectCard({ title, meta, device, image, to, shape, className = '' }: ProjectCardProps) {
-  // The cover and words rise in the first time they're scrolled to; see .project-card in index.css
-  const card = useRef<HTMLElement | null>(null)
-  const [shown, setShown] = useState(false)
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return
-        setShown(true)
-        observer.disconnect()
-      },
-      { threshold: 0.15, rootMargin: '0px 0px -10% 0px' },
-    )
-    observer.observe(card.current!)
-    return () => observer.disconnect()
-  }, [])
-
   const tags = to ? [device] : ['coming soon', device]
 
   const content = (
@@ -58,13 +41,7 @@ export default function ProjectCard({ title, meta, device, image, to, shape, cla
   )
 
   // Projects without a destination aren't written up yet, so they stay unclickable
-  const cardProps = {
-    ref: (node: HTMLElement | null) => {
-      card.current = node
-    },
-    'data-shown': shown || undefined,
-    className: `project-card flex flex-col ${className}`,
-  }
+  const cardProps = { className: `project-card flex flex-col ${className}` }
 
   if (to) {
     return (

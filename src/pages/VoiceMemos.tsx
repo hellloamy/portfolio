@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import Layout from '../components/Layout'
+import Rise from '../components/Rise'
 import heroArt from '../assets/images/case-study/voice-memos-hero.webp'
 import affinityMapping from '../assets/images/case-study/vm-affinity-mapping.webp'
 import personaInformedIssac from '../assets/images/case-study/persona-informed-issac.webp'
@@ -172,7 +173,7 @@ export default function VoiceMemos() {
 
   return (
     <Layout>
-      <div className="mx-auto w-[1056px] max-w-full">
+      <div className="page-opening mx-auto w-[1056px] max-w-full">
         {/* Hero */}
         <div className="mt-16 h-[400px] w-full overflow-hidden rounded-2xl bg-gray-2/10">
           <img src={heroArt} alt="Apple Voice Memos redesign hero" className="size-full object-cover" />
@@ -199,7 +200,7 @@ export default function VoiceMemos() {
         <div className="mt-5 w-full border-t border-gray-2/20" />
 
         {/* Pain points */}
-        <section className="mt-24">
+        <Rise className="mt-24">
           <p className="mb-[37px] text-[20px] text-gray-2">pain points</p>
           <div className="flex w-full justify-between rounded-3xl bg-white px-10 py-12">
             {painPoints.map((p, i) => (
@@ -221,12 +222,12 @@ export default function VoiceMemos() {
               </div>
             ))}
           </div>
-        </section>
+        </Rise>
 
         {/* Competitor analysis — a feature matrix. Colour is doing all the work in
             the research doc, so it is rebuilt here as filled / half / empty marks
             that survive the site's flat black-on-white palette. */}
-        <section className="mt-24">
+        <Rise className="mt-24">
           <p className="mb-[37px] text-[20px] text-gray-2">competitor analysis</p>
           <div className="w-full overflow-hidden rounded-3xl bg-white px-10 py-9">
             <div className={COMPETITOR_GRID}>
@@ -267,10 +268,10 @@ export default function VoiceMemos() {
               ))}
             </div>
           </div>
-        </section>
+        </Rise>
 
         {/* User interviews & synthesis */}
-        <section className="mt-24">
+        <Rise className="mt-24">
           <div className="flex w-full flex-wrap items-stretch gap-11">
             <div className="flex w-[484px] flex-col">
               <p className="mb-[37px] text-[20px] text-gray-2">user interviews &amp; affinity mapping</p>
@@ -312,10 +313,10 @@ export default function VoiceMemos() {
               </div>
             </div>
           </div>
-        </section>
+        </Rise>
 
         {/* How might we — the framing is set in gray so the question itself carries the weight. */}
-        <section className="mt-24">
+        <Rise className="mt-24">
           <p className="mb-[37px] text-[20px] text-gray-2">how might we</p>
           <div className="w-full rounded-3xl bg-white px-16 py-14">
             <p className="text-[32px] leading-snug">
@@ -323,11 +324,11 @@ export default function VoiceMemos() {
               AI-generated summaries to further simplify and facilitate the usage of Voice Memos?
             </p>
           </div>
-        </section>
+        </Rise>
 
         {/* User personas & journey mapping — one card: who he is, then where the
             current flow loses him, step by step. */}
-        <section className="mt-24">
+        <Rise className="mt-24">
           <p className="mb-[37px] text-[20px] text-gray-2">user personas &amp; journey mapping</p>
 
           <div className="w-full overflow-hidden rounded-3xl bg-white">
@@ -361,10 +362,10 @@ export default function VoiceMemos() {
               ))}
             </div>
           </div>
-        </section>
+        </Rise>
 
         {/* Wireframes — one shot per stage, side by side at a shared height. */}
-        <section className="mt-24">
+        <Rise className="mt-24">
           <div className="flex items-end justify-between">
             <div>
               <p className="mb-[37px] text-[20px] text-gray-2">low-fi</p>
@@ -393,13 +394,13 @@ export default function VoiceMemos() {
               />
             </div>
           </div>
-        </section>
+        </Rise>
 
         {/* Final product — the shipping app beside the redesign, at a shared height
             so the two read as a before/after pair. Like the X redesign, the phones sit
             right on the page: the area outside each phone is white in the files and
             multiply drops it. */}
-        <section className="mb-16 mt-24">
+        <Rise className="mb-16 mt-24">
           <p className="mb-[37px] text-[20px] text-gray-2">final product</p>
           <div className="flex items-start justify-center gap-16">
             <div className="flex flex-col items-center">
@@ -423,7 +424,7 @@ export default function VoiceMemos() {
               <p className="mt-6 text-[24px]">redesign</p>
             </div>
           </div>
-        </section>
+        </Rise>
       </div>
 
       {/* Portalled to <body> so the page's 66.667% zoom doesn't shrink the overlay. */}

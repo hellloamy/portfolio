@@ -49,9 +49,14 @@ const PUSHED = 1900
 const NEAR_COLOR = [134, 174, 162]
 const NEAR_SIZE = 1.3
 
-/** How far scrolling can sway the lantern on top of the gust, in degrees */
-const MAX_SWAY = 12
+/** How far the breeze leans the lantern at this point in the scroll, in degrees */
+const leanAt = (p: number) => -4 * Math.sin(Math.PI * seg(p, 0, 0.75))
+/** Degrees of lean per pixel scrolled in a frame. Gentler going up, as it comes to rest. */
+const SWAY_DOWN = 0.6
+const SWAY_UP = 0.2
 
+/** When the covers start to arrive, all at once */
+const ARRIVE = 0.1
 /** How covers arrive, by column then row: tilt in degrees, sideways offset in px */
 const ARRIVALS = [
   [[-2.5, -26], [-2, -24]],
@@ -128,9 +133,9 @@ export function useBreezeScroll(root: RefObject<HTMLElement | null>) {
     landed.append(rider)
 
     const size = { w: 0, h: 1, zoom: 1, art: 1, unit: 1, left: 0, top: 0, x: 0, y: 0, past: 0, below: 0 }
-    let cards: { node: HTMLElement; tilt: number; dx: number; start: number }[] = []
+    let cards: { node: HTMLElement; tilt: number; dx: number }[] = []
     let y = 0 // the scroll position being drawn, which eases towards the real one
-    let angle = 0
+    let angle = 0 // the lantern's lean, in degrees
     let speed = 0
     let frame = 0
     let last = 0
@@ -166,11 +171,7 @@ export function useBreezeScroll(root: RefObject<HTMLElement | null>) {
       cards = nodes.flatMap((column, c) =>
         column.map((node, row) => {
           const [tilt, dx] = ARRIVALS[c % 2][Math.min(row, 1)]
-          const enters = (node.getBoundingClientRect().top - stage.top) / size.h - 1
-          // Lower ones start just before they come into view, and any that are on screen
-          // when the projects arrive have settled by then
-          const start = row ? (enters < 1 ? Math.min(0.55, enters - 0.25) : enters - 0.25) : 0.1 + c * 0.1
-          return { node, tilt, dx, start }
+          return { node, tilt, dx }
         }),
       )
 
@@ -265,8 +266,7 @@ export function useBreezeScroll(root: RefObject<HTMLElement | null>) {
 
     function draw() {
       const still = calm.matches
-      const q = still ? 0 : y / size.h // runs on past 1 for the covers further down
-      const p = Math.min(1, q)
+      const p = still ? 0 : Math.min(1, y / size.h)
       const { w, h, art, unit } = size
 
       const [from, to] = phone.matches ? PHONE_FADE : FADE
@@ -274,15 +274,10 @@ export function useBreezeScroll(root: RefObject<HTMLElement | null>) {
       scene.style.opacity = String(1 - gone)
       show(scene, gone < 1)
 
-      const gust = Math.sin(Math.PI * seg(p, 0, 0.75))
-      // The sway from scrolling fades out towards the top, so the lantern comes back to it
-      // almost straight however fast the page was scrolled up
-      const sway = angle * 0.8 * mix(0.12, 1, io(seg(p, 0, 0.45)))
-      const swing = -gust * 4 + Math.sin(p * 13) * 1.6 * gust + sway
-      hang.style.transform = p || angle ? `translateY(${p * h * -0.04}px) rotate(${swing}deg)` : ''
+      hang.style.transform = p || angle ? `translateY(${p * h * -0.04}px) rotate(${angle}deg)` : ''
 
-      for (const { node, tilt, dx, start } of cards) {
-        const u = still || phone.matches ? 0 : 1 - out(seg(q, start, start + 0.55))
+      for (const { node, tilt, dx } of cards) {
+        const u = still || phone.matches ? 0 : 1 - out(seg(p, ARRIVE, ARRIVE + 0.55))
         const flap = Math.sin(u * 8) * u
         node.style.transform = u
           ? `translate(${(dx * u) / size.zoom}px, ${(40 * u) / size.zoom}px) rotate(${tilt * u + flap}deg)`
@@ -383,13 +378,18 @@ export function useBreezeScroll(root: RefObject<HTMLElement | null>) {
       last = now
       const from = y
       y += (target - y) * (1 - Math.pow(0.85, step))
-      const push = Math.min(20 * step, Math.max(-20 * step, y - from)) // a long jump shouldn't fling it
-      speed = (speed + push * 0.016 - angle * 0.012 * step) * Math.pow(0.95, step)
-      angle = Math.min(MAX_SWAY, Math.max(-MAX_SWAY, angle + speed * step))
-      const rest = Math.abs(target - y) < 0.3 && Math.abs(angle) < 0.03 && Math.abs(speed) < 0.01
+      // The lantern follows the breeze and the scrolling on one heavily damped spring, so it
+      // leans and eases back without wobbling, however fast the page is scrolled
+      const push = Math.min(20, Math.max(-20, (y - from) / step || 0)) // a long jump shouldn't fling it
+      const lean = leanAt(y / size.h)
+      const goal = lean + push * (push > 0 ? SWAY_DOWN : SWAY_UP)
+      speed = (speed + (goal - angle) * 0.012 * step) * Math.pow(0.8, step)
+      angle += speed * step
+      const rest = Math.abs(target - y) < 0.3 && Math.abs(angle - lean) < 0.03 && Math.abs(speed) < 0.01
       if (rest) {
         y = target
-        angle = speed = 0
+        angle = leanAt(y / size.h)
+        speed = 0
       }
       draw()
       // The bamboo never stops swaying, so leaves held on a stem have to keep up with it
@@ -408,7 +408,8 @@ export function useBreezeScroll(root: RefObject<HTMLElement | null>) {
     function settle() {
       measure()
       y = Math.max(0, window.scrollY)
-      angle = speed = 0
+      angle = calm.matches ? 0 : leanAt(y / size.h)
+      speed = 0
       draw()
       if (!calm.matches) wake()
     }

@@ -40,7 +40,7 @@ export default function Landing({ children }: { children: ReactNode }) {
       <header data-l="opening" className="landing landing-opening">
         <div className="landing-intro">
           <p>
-            <b>product designer</b> turning <b>complex ideas</b> into <b>intuitive, playful experiences</b>
+            product designer turning complex ideas into intuitive, playful experiences
           </p>
           <Interning />
           <Studying />

@@ -12,10 +12,10 @@ if (window.location.pathname === '/') {
   window.scrollTo(0, 0)
 }
 
-// Plays the load-in in index.css. Only for a fresh load, so moving between pages stays instant.
+// Fades the nav in on a fresh load. Pages have their own load-in: see Arrival in App.tsx.
 const root = document.documentElement
-root.classList.add('is-arriving')
-setTimeout(() => root.classList.remove('is-arriving'), 2000)
+root.classList.add('is-fresh')
+setTimeout(() => root.classList.remove('is-fresh'), 2000)
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

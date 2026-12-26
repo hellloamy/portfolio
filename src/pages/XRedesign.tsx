@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import Layout from '../components/Layout'
+import Rise from '../components/Rise'
 import ScrollMorph from '../components/ScrollMorph'
 import MorphingFlowChart from '../components/MorphingFlowChart'
 import { searchBefore, searchAfter, menuBefore, menuAfter } from '../data/architectureFlows'
@@ -168,7 +169,7 @@ export default function XRedesign() {
 
   return (
     <Layout>
-      <div className="mx-auto w-[1056px] max-w-full">
+      <div className="page-opening mx-auto w-[1056px] max-w-full">
         {/* Hero */}
         <div className="mt-16 h-[400px] w-full overflow-hidden rounded-2xl bg-gray-2/10">
           <img src={heroArt} alt="X Redesign hero collage" className="size-full object-cover" />
@@ -195,7 +196,7 @@ export default function XRedesign() {
         <div className="mt-5 w-full border-t border-gray-2/20" />
 
         {/* Pain points */}
-        <section className="mt-24">
+        <Rise className="mt-24">
           <p className="mb-[37px] text-[20px] text-gray-2">pain points</p>
           <div className="flex w-full justify-between rounded-3xl bg-white px-10 py-12">
             {painPoints.map((p, i) => (
@@ -217,10 +218,10 @@ export default function XRedesign() {
               </div>
             ))}
           </div>
-        </section>
+        </Rise>
 
         {/* Competitor analysis */}
-        <section className="mt-24">
+        <Rise className="mt-24">
           <p className="mb-[37px] text-[20px] text-gray-2">competitor analysis</p>
           <div className="flex w-full items-stretch overflow-hidden rounded-3xl bg-white">
             {/* Left half: stat + logos above the rule, strengths/weaknesses below */}
@@ -283,10 +284,10 @@ export default function XRedesign() {
               </figure>
             </div>
           </div>
-        </section>
+        </Rise>
 
         {/* User interviews & synthesis */}
-        <section className="mt-24">
+        <Rise className="mt-24">
           <div className="flex w-full flex-wrap items-stretch gap-11">
             <div className="flex w-[484px] flex-col">
               <p className="mb-[37px] text-[20px] text-gray-2">user interviews &amp; affinity mapping</p>
@@ -330,14 +331,14 @@ export default function XRedesign() {
               </div>
             </div>
           </div>
-        </section>
+        </Rise>
 
         {/* Redesigned info architecture — both flows render at the same px-per-unit
             scale so their boxes read as the same size, then are cascaded within one
             shared card the way the original design lays them out. Scrolling through
             this section pins the card and crossfades each flow from its cluttered
             "before" state into the simplified redesign. */}
-        <section className="mt-24">
+        <Rise className="mt-24">
           <ScrollMorph>
             {(progress) => (
               <>
@@ -361,11 +362,11 @@ export default function XRedesign() {
               </>
             )}
           </ScrollMorph>
-        </section>
+        </Rise>
 
         {/* User personas & journey mapping — one card: who he is, then where the
             current flow loses him, step by step. */}
-        <section className="mt-24">
+        <Rise className="mt-24">
           <p className="mb-[37px] text-[20px] text-gray-2">user personas &amp; journey mapping</p>
 
           <div className="w-full overflow-hidden rounded-3xl bg-white">
@@ -399,10 +400,10 @@ export default function XRedesign() {
               ))}
             </div>
           </div>
-        </section>
+        </Rise>
 
         {/* Paper sketches / wireframes */}
-        <section className="mt-24">
+        <Rise className="mt-24">
           <div className="relative h-[1120px] w-full">
             <div className="absolute left-0 top-0 w-[504px]">
               <p className="text-[20px] text-gray-2">paper sketches</p>
@@ -450,10 +451,10 @@ export default function XRedesign() {
               </div>
             </div>
           </div>
-        </section>
+        </Rise>
 
         {/* A/B testing */}
-        <section className="mt-24">
+        <Rise className="mt-24">
           <p className="mb-[37px] text-[20px] text-gray-2">a/b testing</p>
           <div className="relative h-[690px] w-full rounded-3xl bg-white">
             <div className="absolute left-1/2 top-0 h-[600px] -translate-x-1/2 border-l border-gray-2/20" />
@@ -491,10 +492,10 @@ export default function XRedesign() {
               After conducting more user interviews, we went with option 1!
             </p>
           </div>
-        </section>
+        </Rise>
 
         {/* Final product */}
-        <section className="mb-16 mt-24">
+        <Rise className="mb-16 mt-24">
           <p className="mb-[37px] text-[20px] text-gray-2">final product</p>
           <div className="flex w-full gap-6">
             {finalProduct.map((item, i) => (
@@ -517,7 +518,7 @@ export default function XRedesign() {
               </div>
             ))}
           </div>
-        </section>
+        </Rise>
       </div>
 
       {/* Portalled to <body> so the page's 66.667% zoom doesn't shrink the overlay. */}
