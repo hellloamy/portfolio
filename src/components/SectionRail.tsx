@@ -3,7 +3,7 @@ import arrow from '../assets/images/case-study/back-to-top.svg'
 
 /** The case study's sections down the left side of the window. Each one's bar is as long as its
     section is, next to the others, and fills in as it's read. It waits for the cover to scroll
-    out from behind it before it shows. A way back to the top sits under them. Styled by .case-rail in index.css. */
+    out from behind it before it shows. A way back to the top sits in the window's bottom right corner. Styled by .case-rail in index.css. */
 export default function SectionRail({
   sections,
   cover,
@@ -32,6 +32,9 @@ export default function SectionRail({
         links[i].style.flexGrow = String(height)
         links[i].style.setProperty('--read', String(Math.min(Math.max((line - top) / height, 0), 1)))
       })
+      // How much of the footer is in view, for the button to stay above
+      const footer = document.querySelector('.site-footer')!.getBoundingClientRect().top
+      rail.current!.style.setProperty('--footer', `${Math.max(view - footer, 0)}px`)
       setActive(current)
       setShown(cover.current!.getBoundingClientRect().bottom < rail.current!.getBoundingClientRect().top)
     }

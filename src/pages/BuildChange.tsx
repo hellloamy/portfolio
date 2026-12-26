@@ -1,9 +1,8 @@
 import CaseStudy, { type CaseSection } from '../components/CaseStudy'
-import BuildChangeDashboard from '../components/BuildChangeDashboard'
+import BuildChangeIssues from '../components/BuildChangeIssues'
 import BuildChangeSystem from '../components/BuildChangeSystem'
 import Photos, { type Photo } from '../components/Photos'
 import cover from '../assets/images/case-study/build-change-hero.svg'
-import processScripts from '../assets/images/case-study/build-change/process-scripts.webp'
 import teamPhoto from '../assets/images/case-study/build-change/team.webp'
 import conesPhoto from '../assets/images/case-study/build-change/cones.webp'
 import phoneCover from '../assets/images/build-change-card-motion.svg'
@@ -35,23 +34,6 @@ const teamPhotos: Photo[] = [
     tilt: 1.5,
     alt: 'Six people dressed as orange traffic cones',
     crop: { width: '107.59%', height: '104.75%', left: '-7.6%', top: '-4.75%' },
-  },
-]
-
-/** Screens from along the way, each with a note on what was wrong with it */
-const earlyScreens = [
-  { title: 'Dashboard', screen: <BuildChangeDashboard /> },
-  {
-    title: 'Postprocessing scripts',
-    screen: (
-      <img
-        src={processScripts}
-        alt="Early scripts page with a grid of script cards for brick wall and another for rebar"
-        width={1720}
-        height={1223}
-        loading="lazy"
-      />
-    ),
   },
 ]
 
@@ -161,34 +143,30 @@ const sections: CaseSection[] = [
     id: 'process',
     label: 'process',
     heading: 'Early versions',
-    body: (
+    body: (titles) => (
       <div className="case-screens">
-        {earlyScreens.map(({ title, screen }) => (
-          <div key={title}>
-            <div>
-              <h3>{title}</h3>
-              <ToAdd>what was wrong with this screen</ToAdd>
-            </div>
-            {screen}
-          </div>
-        ))}
+        <BuildChangeIssues titles={titles} />
       </div>
     ),
   },
   {
-    id: 'design-system',
-    label: 'design system',
-    body: <BuildChangeSystem />,
-  },
-  {
     id: 'design',
     label: 'final design',
-    heading: 'Final design',
+    heading: 'Design system',
     body: (
       <>
+        <BuildChangeSystem />
+        <h2>Authentication</h2>
+        <ToAdd>authentication</ToAdd>
+        <h2>Dashboard</h2>
         <ToAdd>the real-time dashboard</ToAdd>
         <ToAdd>a finished photo, with its result, confidence and mask</ToAdd>
-        <ToAdd>validation runs and scripts</ToAdd>
+        <h2>Validation runs</h2>
+        <ToAdd>validation runs</ToAdd>
+        <h2>Postprocessing scripts</h2>
+        <ToAdd>postprocessing scripts</ToAdd>
+        <h2>Image sort</h2>
+        <ToAdd>image sort</ToAdd>
       </>
     ),
   },
@@ -198,7 +176,29 @@ const sections: CaseSection[] = [
     heading: 'Reflection',
     body: (
       <>
-        <ToAdd>what you learned, and what&apos;s next</ToAdd>
+        <ul>
+          <li>
+            <h3>Start with the brand</h3>
+            <p>
+              Matching the client&apos;s colors changed a lot of our early dashboard. Next time, I&apos;d ask about them
+              before the first screen.
+            </p>
+          </li>
+          <li>
+            <h3>Bring in developers early</h3>
+            <p>
+              Our first frame size didn&apos;t translate well to development. I&apos;d agree on one together before
+              designing anything.
+            </p>
+          </li>
+          <li>
+            <h3>Say it in words</h3>
+            <p>
+              An icon that made sense to us didn&apos;t always say what it did. Adding a word next to it made the
+              buttons clearer.
+            </p>
+          </li>
+        </ul>
         <Photos photos={teamPhotos} label="Photos of the team" />
       </>
     ),

@@ -46,6 +46,8 @@
   .case-cover img,
   .case-to-add,
   .case-screens > div > img,
+  .issues-screen,
+  .issues li,
   .bc-screen,
   .bc-board > div,
   .bc-colors i,
@@ -1307,8 +1309,6 @@ html[data-intro] * {
     animation: arrive-fade 0.6s 0.45s ease backwards;
   }
 
-  .project-card > *,
-  .about-rise :is(h2, li) {
   /* Sections further down. Pictures that blend into the page do it themselves, along with
      their captions, since fading what they're in would show their white corners. */
   .rise:not(.about-rise) > :not(:has(.mix-blend-multiply)),
@@ -1322,6 +1322,8 @@ html[data-intro] * {
     opacity: 0;
   }
 
+  .project-card > *,
+  .about-rise :is(h2, li) {
     transition: 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--wait, 0s);
     transition-property: opacity, transform, filter;
   }
@@ -1780,6 +1782,15 @@ html[data-intro] * {
   text-wrap: balance;
 }
 
+/* A title further down a section */
+.case-section > :not(.case-label) + h2 {
+  margin-top: 72px;
+}
+
+.case-section > h2 + .case-to-add {
+  margin-top: 0;
+}
+
 .case-section > p:not(.case-label, .case-to-add) {
   max-width: 680px;
 }
@@ -1862,10 +1873,147 @@ html[data-intro] * {
 }
 
 .case-screens > div > img,
+.issues-screen,
 .bc-screen {
   align-self: start;
   border: 1px solid rgb(118 118 118 / 0.2);
   border-radius: calc(12px * var(--smooth));
+}
+
+/* The early dashboard and its issues, from BuildChangeIssues.tsx. The stage sticks while its track
+   scrolls by, a step for each issue and one for the whole screen. */
+.case-screens > .issues {
+  display: block;
+  height: calc(var(--steps) * 45svh + 100svh);
+}
+
+.issues-stage {
+  position: sticky;
+  top: 96px; /* clears the nav */
+}
+
+.issues-view {
+  position: relative;
+  /* Small enough to fit the window, under the titles */
+  width: min(100%, (100svh - 212px) * 2880 / 2352);
+  margin-inline: auto;
+}
+
+/* Beside the heading */
+.issues-count {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 20px);
+  color: #707070;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.case-section .issues li h3 {
+  margin: 0;
+  font-weight: 400;
+}
+
+.issues-screen {
+  position: relative;
+  overflow: hidden;
+}
+
+.issues-screen img {
+  display: block;
+  transform-origin: 0 0;
+}
+
+.issues-mark {
+  position: absolute;
+  display: grid;
+  width: 28px;
+  height: 28px;
+  margin: -14px 0 0 -14px;
+  place-items: center;
+  border-radius: 50%;
+  background: #000;
+  box-shadow: 0 0 0 2px #fff;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  opacity: 0;
+}
+
+.issues-mark[data-on] {
+  opacity: 1;
+}
+
+/* Lies over the screen, whose bottom it shares */
+.issues ol {
+  position: absolute;
+  inset: auto 0 0;
+  aspect-ratio: 2880 / 2352;
+  pointer-events: none;
+}
+
+.case-section .issues li {
+  position: absolute;
+  top: calc(var(--y) + 24px);
+  left: max(var(--x) - 14px, 14px);
+  width: 300px;
+  padding: 16px 18px;
+  border: 0;
+  border-radius: calc(12px * var(--smooth));
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.06),
+    0 10px 30px rgb(0 0 0 / 0.18);
+  opacity: 0;
+}
+
+.case-section .issues li[data-side="right"] {
+  right: max(100% - var(--x) - 14px, 14px);
+  left: auto;
+}
+
+.case-section .issues li[data-above] {
+  top: auto;
+  bottom: calc(100% - var(--y) + 24px);
+}
+
+.case-section .issues li[data-on] {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .issues-screen img {
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .issues-mark {
+    scale: 0.4;
+    transition:
+      left 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+      top 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.15s,
+      scale 0.3s cubic-bezier(0.2, 0.8, 0.3, 1.5);
+  }
+
+  .issues-mark[data-on] {
+    scale: 1;
+    transition-delay: 0s, 0s, 0.1s, 0.1s;
+  }
+
+  .issues li {
+    transform: translateY(10px) scale(0.94);
+    transition:
+      opacity 0.15s,
+      transform 0.15s;
+  }
+
+  .issues li[data-on] {
+    transform: none;
+    transition:
+      opacity 0.2s 0.25s,
+      transform 0.35s 0.25s cubic-bezier(0.2, 0.8, 0.3, 1.4);
+  }
 }
 
 /* The early dashboard, from BuildChangeDashboard.tsx. The second screen is drawn twice, under its
@@ -1982,7 +2130,6 @@ html[data-intro] * {
   /* The last fits a file at its size in Figma, 416px */
   grid-template-columns: 337px 1fr 450px;
   gap: 12px;
-  margin-top: 16px;
   color: #022b25;
   font-family: "Noto Sans", var(--font-sans);
 }
@@ -1990,7 +2137,7 @@ html[data-intro] * {
 .bc-board > div {
   grid-column: span 2;
   padding: 16px;
-  border: 1px solid #d3dfde;
+  border: 1px solid rgb(118 118 118 / 0.2);
   border-radius: calc(14px * var(--smooth));
 }
 
@@ -2225,7 +2372,8 @@ html[data-intro] * {
 .case-rail {
   position: fixed;
   z-index: 10;
-  top: 50%;
+  top: 0;
+  bottom: 0;
   left: var(--edge);
   display: none;
   flex-direction: column;
@@ -2233,7 +2381,7 @@ html[data-intro] * {
   height: min(480px, 100svh - 240px);
   font-size: 14px;
   line-height: 17px;
-  transform: translateY(-50%);
+  margin-block: auto; /* a transform would keep the button from reaching the corner */
   opacity: 0;
   visibility: hidden;
   transition:
@@ -2263,9 +2411,9 @@ html[data-intro] * {
 }
 
 .case-rail button {
-  position: absolute;
-  top: calc(100% + 20px);
-  left: 14px; /* in line with the names */
+  position: fixed;
+  right: var(--edge);
+  bottom: calc(var(--edge) + var(--footer, 0px)); /* rides up on the footer, from SectionRail */
   display: flex;
   gap: 2px;
   align-items: center;
@@ -2371,6 +2519,37 @@ html[data-intro] * {
   .case-screens > div {
     grid-template-columns: 1fr;
     gap: 16px;
+  }
+
+  /* The note goes under the screen, which is too small to hold it */
+  .issues-stage {
+    top: max(96px, (100svh - 504px) / 2);
+  }
+
+  .issues-view {
+    padding-bottom: 150px;
+  }
+
+  .issues-mark {
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+    font-size: 11px;
+  }
+
+  .issues ol {
+    height: 134px;
+    aspect-ratio: auto;
+  }
+
+  .case-section .issues li,
+  .case-section .issues li[data-side],
+  .case-section .issues li[data-above] {
+    inset: 0 0 auto;
+    width: auto;
+    padding: 0;
+    background: none;
+    box-shadow: none;
   }
 
   .bc-board {
