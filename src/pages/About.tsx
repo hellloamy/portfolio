@@ -82,18 +82,16 @@ export default function About() {
               alt="Amy sitting on the Brooklyn Bridge with the Manhattan skyline behind"
               crop={{ width: '144.14%', height: '144.14%', left: '-3.79%', top: '-29.12%' }}
             />
-            <p className="about-caption">nyc larp never ends</p>
           </div>
           <div className="about-words">
             <h1>hi! i’m amy</h1>
             <p>
-              I&apos;m a Product Designer from New Jersey studying Computer Science and Advertising at the University
-              of Illinois Urbana-Champaign. I fell in love with art and design painting with acrylics in elementary
-              school. I loved that I could freely play with color, shape, and form, and that there was never a right
-              or wrong answer. In high school, I started combining my art with new interests like psychology and
-              technology. Product design gave me a way to stay close to my creative roots while understanding how
-              people think and interact with technology. As a result, I take a client-centered approach to design,
-              using my attention to detail to create optimal user experiences.
+              I&apos;m a Product Designer born and raised in Northern New Jersey, currently studying Computer Science
+              and Advertising at the University of Illinois Urbana-Champaign. Growing up, I&apos;ve always been drawn
+              to anything creative, from sketching and painting to ceramics. In high school, I started exploring new
+              interests, psychology and technology, and how they could complement my creative background. Product
+              design gave me a way to stay close to my creative roots while understanding how people think, interact,
+              and connect with technology.
             </p>
             <p>
               Outside of design, you&apos;ll usually find me playing badminton, doodling on my iPad, watching college

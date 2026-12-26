@@ -1483,7 +1483,6 @@ html[data-intro] * {
 }
 
 .about-portrait {
-  position: relative;
   flex-shrink: 0;
   width: 375px;
 }
@@ -1586,7 +1585,6 @@ html[data-intro] * {
     transition: opacity 0.25s ease-out;
   }
 
-  .about-portrait:hover .about-caption,
   .about-photos li:hover .about-caption {
     opacity: 1;
   }
@@ -1611,7 +1609,6 @@ html[data-intro] * {
       transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .about-portrait:hover .about-caption,
   .about-photos li:hover .about-caption {
     transform: none;
   }
@@ -1660,13 +1657,6 @@ html[data-intro] * {
 
   .about-photos {
     gap: 20px;
-  }
-}
-
-/* Room for the portrait's caption, which is always out on touch screens */
-@media (max-width: 899px) and (hover: none) {
-  .about-portrait {
-    margin-bottom: 30px;
   }
 }
 
