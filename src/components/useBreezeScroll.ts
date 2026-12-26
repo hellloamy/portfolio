@@ -25,6 +25,14 @@ const FLYERS = [
 /** Places in that list that also fly on phones: one from each branch */
 const PHONE_FLYERS = [0, 1, 3, 6, 9, 10, 11, 12]
 
+/**
+ * When the town starts and finishes fading. On phones the words' paper scrolls straight up
+ * over it, so it clears out sooner, and the leaves let go sooner to leave while it's there.
+ */
+const FADE = [0.22, 0.72]
+const PHONE_FADE = [0.04, 0.36]
+const PHONE_HURRY = 0.6
+
 /** How long a leaf is in the air, and when the first one lands */
 const FLIGHT = 0.56
 const LANDED = 0.66
@@ -246,6 +254,11 @@ export function useBreezeScroll(root: RefObject<HTMLElement | null>) {
       return e.clientX > box.left + box.width / 2 ? -1 : 1
     }
 
+    /** When a leaf lets go of its stem */
+    function goOf(leaf: { go: number }) {
+      return phone.matches ? leaf.go * PHONE_HURRY : leaf.go
+    }
+
     function show(node: HTMLElement | SVGElement, visible: boolean) {
       node.style.visibility = visible ? '' : 'hidden'
     }
@@ -256,7 +269,8 @@ export function useBreezeScroll(root: RefObject<HTMLElement | null>) {
       const p = Math.min(1, q)
       const { w, h, art, unit } = size
 
-      const gone = seg(p, 0.22, 0.72)
+      const [from, to] = phone.matches ? PHONE_FADE : FADE
+      const gone = seg(p, from, to)
       scene.style.opacity = String(1 - gone)
       show(scene, gone < 1)
 
@@ -287,10 +301,11 @@ export function useBreezeScroll(root: RefObject<HTMLElement | null>) {
 
       // From the first bit of scroll the flyers are drawn in their own layer, still on their
       // stems. It's above the words and covers but below the lantern, so they pass behind it.
-      if (p < flyers[0].go) witnessed = true
+      if (p < goOf(flyers[0])) witnessed = true
       const flying = flyers.map((leaf) => {
         const active = p > 0 && (leaf.n > 0 || witnessed) && (!phone.matches || PHONE_FLYERS.includes(leaf.n))
-        const t = seg(p, leaf.go, leaf.n ? leaf.go + FLIGHT : LANDED)
+        const go = goOf(leaf)
+        const t = seg(p, go, leaf.n ? go + FLIGHT : LANDED)
         return { leaf, active, t, stem: active && t < PART ? stemOf(leaf) : null }
       })
 
@@ -379,7 +394,7 @@ export function useBreezeScroll(root: RefObject<HTMLElement | null>) {
       draw()
       // The bamboo never stops swaying, so leaves held on a stem have to keep up with it
       const p = y / size.h
-      const onStem = p > 0 && p < Math.max(...flyers.map((leaf) => leaf.go)) + FLIGHT * PART
+      const onStem = p > 0 && p < Math.max(...flyers.map(goOf)) + FLIGHT * PART
       if (!rest || onStem) frame = requestAnimationFrame(tick)
     }
 
