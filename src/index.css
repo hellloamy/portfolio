@@ -20,6 +20,33 @@
   box-sizing: border-box;
 }
 
+/* Corner smoothing: the same curve as 60% in Figma, which is iOS's. The curve starts sooner than
+   a plain one, so its radius is --smooth times bigger to look the same size. Browsers without
+   corner-shape keep plain corners. A new rounded corner needs `* var(--smooth)` on its radius and
+   a place in this list, unless it's Tailwind's. Circles and pills stay as they are. */
+:root {
+  --smooth: 1;
+}
+
+@supports (corner-shape: superellipse(1.3)) {
+  :root {
+    --smooth: 1.18;
+    --radius-md: calc(0.375rem * var(--smooth));
+    --radius-lg: calc(0.5rem * var(--smooth));
+    --radius-xl: calc(0.75rem * var(--smooth));
+    --radius-2xl: calc(1rem * var(--smooth));
+    --radius-3xl: calc(1.5rem * var(--smooth));
+  }
+
+  [class*="rounded"]:not(.rounded-full),
+  .landing-chip::before,
+  .about-chip::before,
+  .about-frame,
+  .about-photo {
+    corner-shape: superellipse(1.3);
+  }
+}
+
 html,
 body {
   margin: 0;
@@ -693,7 +720,7 @@ html[data-intro] * {
     position: absolute;
     z-index: -1;
     inset: -3px;
-    border-radius: 6px;
+    border-radius: calc(6px * var(--smooth));
     background: linear-gradient(to bottom, rgb(255 255 255 / 0.45), rgb(240 240 240 / 0.28));
     -webkit-backdrop-filter: blur(6px) saturate(1.5);
     backdrop-filter: blur(6px) saturate(1.5);
@@ -1424,7 +1451,7 @@ html[data-intro] * {
 .about-frame {
   flex-shrink: 0;
   padding: 10px;
-  border-radius: 28px;
+  border-radius: calc(28px * var(--smooth));
   background: linear-gradient(to bottom, rgb(0 0 0 / 0.045), rgb(0 0 0 / 0.08));
   box-shadow:
     inset 0 0 0 0.5px rgb(0 0 0 / 0.18),
@@ -1437,7 +1464,7 @@ html[data-intro] * {
   position: relative;
   overflow: hidden;
   aspect-ratio: 364 / 273;
-  border-radius: 18px;
+  border-radius: calc(18px * var(--smooth));
 }
 
 /* Sized and placed inline, to match each one's crop in Figma */
@@ -1447,6 +1474,8 @@ html[data-intro] * {
 }
 
 .about-portrait {
+  position: relative;
+  flex-shrink: 0;
   width: 375px;
 }
 
@@ -1474,8 +1503,34 @@ html[data-intro] * {
   border-top: 1px solid rgb(118 118 118 / 0.2);
 }
 
-.about-experience span + span {
+/* The dates, in the footer's gray */
+.about-experience li > span + span {
   flex-shrink: 0;
+  color: #707070;
+}
+
+/* Pointing at one fades the others. It's their words that fade, since the rows' own opacity is
+   busy with the load-in. */
+@media (hover: hover) {
+  .about-experience li {
+    position: relative;
+  }
+
+  /* Covers the gap below, so nothing flickers on the way to the next one */
+  .about-experience li::after {
+    position: absolute;
+    inset: 100% 0 auto;
+    height: 16px;
+    content: "";
+  }
+
+  .about-experience li > span {
+    transition: opacity 0.2s;
+  }
+
+  .about-experience:has(li:hover) li:not(:hover) > span {
+    opacity: 0.5;
+  }
 }
 
 /* The photos start in line with the nav and footer instead */
@@ -1522,6 +1577,7 @@ html[data-intro] * {
     transition: opacity 0.25s ease-out;
   }
 
+  .about-portrait:hover .about-caption,
   .about-photos li:hover .about-caption {
     opacity: 1;
   }
@@ -1546,6 +1602,7 @@ html[data-intro] * {
       transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
+  .about-portrait:hover .about-caption,
   .about-photos li:hover .about-caption {
     transform: none;
   }
@@ -1597,13 +1654,16 @@ html[data-intro] * {
   }
 }
 
+/* Room for the portrait's caption, which is always out on touch screens */
+@media (max-width: 899px) and (hover: none) {
+  .about-portrait {
+    margin-bottom: 30px;
+  }
+}
+
 /* The dates go under the roles */
 @media (max-width: 767px) {
   .about-experience li {
     flex-direction: column;
-  }
-
-  .about-experience span + span {
-    color: #707070;
   }
 }

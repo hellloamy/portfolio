@@ -40,13 +40,13 @@ export default function ProjectCard({ title, meta, device, image, to, shape, cla
           <img src={image} alt={title} className="absolute inset-0 size-full object-cover" />
         )}
       </div>
-      {/* 15px, 14px and 13px tags on screen, since #root is zoomed to two thirds */}
+      {/* 15px, 14px and 14px tags on screen, since #root is zoomed to two thirds */}
       <div className="mt-3 flex items-start justify-between gap-4 leading-[1.25]">
         <div>
           <p className="text-[22.5px] text-black">{title}</p>
           <p className="text-[21px] text-[#707070]">{meta}</p>
         </div>
-        <ul className="flex shrink-0 gap-1.5 text-[19.5px] text-[#707070]">
+        <ul className="flex shrink-0 gap-1.5 text-[21px] text-[#707070]">
           {tags.map((tag) => (
             <li key={tag} className="rounded-md bg-black/5 px-3 py-[3px]">
               {tag}

@@ -245,7 +245,7 @@ export default function VoiceMemos() {
                   <img
                     src={row.logo}
                     alt=""
-                    className="size-10 shrink-0 rounded-[10px] object-cover shadow-[0_1px_4px_0_rgba(0,0,0,0.18)]"
+                    className="size-10 shrink-0 rounded-[calc(10px*var(--smooth))] object-cover shadow-[0_1px_4px_0_rgba(0,0,0,0.18)]"
                   />
                   <p className="text-[24px] leading-tight">{row.name}</p>
                 </div>

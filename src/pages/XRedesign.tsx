@@ -265,7 +265,7 @@ export default function XRedesign() {
                 <img
                   src={competitorScreenshot1}
                   alt="Competitor screenshot showing organized subsections"
-                  className="w-full rounded-[4px] border-8 border-white object-cover shadow-[0_20px_35px_-12px_rgba(0,0,0,0.25)]"
+                  className="w-full rounded-[calc(4px*var(--smooth))] border-8 border-white object-cover shadow-[0_20px_35px_-12px_rgba(0,0,0,0.25)]"
                 />
                 <figcaption className="mt-5 text-[20px]">
                   Subsections are more organized and curated for the user specifically
@@ -275,7 +275,7 @@ export default function XRedesign() {
                 <img
                   src={competitorScreenshot2}
                   alt="Competitor screenshot showing overcrowded UI"
-                  className="w-full rounded-[4px] border-8 border-white object-cover shadow-[0_20px_35px_-12px_rgba(0,0,0,0.25)]"
+                  className="w-full rounded-[calc(4px*var(--smooth))] border-8 border-white object-cover shadow-[0_20px_35px_-12px_rgba(0,0,0,0.25)]"
                 />
                 <figcaption className="mt-5 text-[20px]">
                   However, screens can get overcrowded with icons and text
