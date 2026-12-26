@@ -1,0 +1,19 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="32" height="32" fill="#383838"/>
+<g id="Desktop Buttons">
+<path d="M-156 -486C-156 -501.464 -143.464 -514 -128 -514H2520C2535.46 -514 2548 -501.464 2548 -486V4489C2548 4504.46 2535.46 4517 2520 4517H-128C-143.464 4517 -156 4504.46 -156 4489V-486Z" fill="white"/>
+<path d="M-128 -514V-513H2520V-514V-515H-128V-514ZM2548 -486H2547V4489H2548H2549V-486H2548ZM2520 4517V4516H-128V4517V4518H2520V4517ZM-156 4489H-155V-486H-156H-157V4489H-156ZM-128 4517V4516C-142.912 4516 -155 4503.91 -155 4489H-156H-157C-157 4505.02 -144.016 4518 -128 4518V4517ZM2548 4489H2547C2547 4503.91 2534.91 4516 2520 4516V4517V4518C2536.02 4518 2549 4505.02 2549 4489H2548ZM2520 -514V-513C2534.91 -513 2547 -500.912 2547 -486H2548H2549C2549 -502.016 2536.02 -515 2520 -515V-514ZM-128 -514V-515C-144.016 -515 -157 -502.016 -157 -486H-156H-155C-155 -500.912 -142.912 -513 -128 -513V-514Z" fill="black" fill-opacity="0.1"/>
+<g id="Group 6">
+<rect x="-22.5" y="-22.5" width="77" height="193" rx="4.5" stroke="#9747FF" stroke-dasharray="10 5"/>
+<g id="Property 1=Default">
+<circle id="Ellipse 11" cx="16" cy="16" r="15.5" fill="white" stroke="#D3DFDE"/>
+<g id="maximize-2 7">
+<path id="Vector" d="M18 10H22V14" stroke-width="0.842105" stroke-linecap="round" stroke-linejoin="round" stroke="#022B25"/>
+<path id="Vector_2" d="M22 10L17.3334 14.6667" stroke-linecap="round" stroke-linejoin="round" stroke="#022B25"/>
+<path id="Vector_3" d="M10 22L14.6667 17.3333" stroke-linecap="round" stroke-linejoin="round" stroke="#022B25"/>
+<path id="Vector_4" d="M14 22H10V18" stroke-linecap="round" stroke-linejoin="round" stroke="#022B25"/>
+</g>
+</g>
+</g>
+</g>
+</svg>

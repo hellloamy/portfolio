@@ -42,7 +42,16 @@
   .landing-chip::before,
   .about-chip::before,
   .about-frame,
-  .about-photo {
+  .about-photo,
+  .case-cover img,
+  .case-to-add,
+  .case-screens > div > img,
+  .bc-screen,
+  .bc-board > div,
+  .bc-colors i,
+  .bc-tag > span,
+  .bc-button,
+  .bc-file {
     corner-shape: superellipse(1.3);
   }
 }
@@ -1665,5 +1674,693 @@ html[data-intro] * {
 @media (max-width: 767px) {
   .about-experience li {
     flex-direction: column;
+  }
+}
+
+/* Case studies, from CaseStudy.tsx. The zoom cancels #root's, so it's in real pixels. */
+.case {
+  --side: max(var(--edge), (100% - 860px) / 2);
+  zoom: 1.5;
+  padding-bottom: 125px;
+  font-size: 16px;
+  line-height: 26px;
+}
+
+/* Framed at the width of the words, where its photo stays sharp */
+.case-cover img {
+  width: 100%;
+  height: auto;
+  margin-top: 36px;
+  aspect-ratio: 7 / 3;
+  border-radius: calc(16px * var(--smooth));
+}
+
+.case-head,
+.case-section {
+  margin-inline: var(--side);
+}
+
+.case-head {
+  padding-top: 130px; /* clears the nav */
+}
+
+.case-head h1 {
+  font-family: var(--font-serif);
+  font-size: 64px;
+  font-style: italic;
+  line-height: 72px;
+}
+
+.case-head > p {
+  max-width: 620px;
+  margin-top: 12px;
+  color: #707070;
+  font-size: 20px;
+  line-height: 30px;
+}
+
+.case-head dl {
+  display: grid;
+  /* As wide as their words, with the last one ending where the cover does */
+  grid-template-columns: repeat(4, auto);
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 28px;
+  line-height: 22px;
+}
+
+.case-head dt,
+.case-label {
+  color: #707070;
+}
+
+.case-head dd {
+  margin-top: 4px;
+}
+
+.case-section {
+  padding-top: 110px;
+}
+
+.case-section h2 {
+  margin: 4px 0 20px;
+  font-size: 28px;
+  line-height: 36px;
+  text-wrap: balance;
+}
+
+.case-section > p:not(.case-label, .case-to-add) {
+  max-width: 680px;
+}
+
+.case-section > p + p:not(.case-to-add) {
+  margin-top: 20px;
+}
+
+.case-section ul {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.case-section > p + ul {
+  margin-top: 30px;
+}
+
+.case-section li {
+  padding-top: 16px;
+  border-top: 1px solid rgb(118 118 118 / 0.2);
+}
+
+.case-section h3 {
+  margin-bottom: 4px;
+  font-weight: 700;
+}
+
+.case-section li p {
+  color: #707070;
+}
+
+/* The photos from About, side by side in the column. On phones they scroll off the screen. */
+.case-section .about-photos {
+  display: flex;
+  gap: 40px;
+  margin-block: 40px 0;
+  padding: 0;
+  overflow: visible;
+}
+
+.case-section .about-photos li {
+  flex: 1;
+  padding: 0;
+  border: 0;
+}
+
+.case-section .about-caption {
+  color: inherit;
+  text-wrap: balance;
+}
+
+.case-to-add {
+  display: grid;
+  place-items: center;
+  min-height: 320px;
+  margin-top: 30px;
+  padding: 20px;
+  border: 1px dashed rgb(118 118 118 / 0.5);
+  border-radius: calc(12px * var(--smooth));
+  color: #707070;
+  text-align: center;
+}
+
+/* A note beside each screen */
+.case-screens {
+  display: grid;
+  gap: 48px;
+}
+
+.case-screens > div {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 30px;
+}
+
+.case-screens img {
+  width: 100%;
+  height: auto;
+}
+
+.case-screens > div > img,
+.bc-screen {
+  align-self: start;
+  border: 1px solid rgb(118 118 118 / 0.2);
+  border-radius: calc(12px * var(--smooth));
+}
+
+/* The early dashboard, from BuildChangeDashboard.tsx. The second screen is drawn twice, under its
+   header: its rows fade in while its calendar slides in. */
+.bc-screen {
+  position: relative;
+  overflow: hidden;
+}
+
+.bc-screen-rows,
+.bc-screen-calendar,
+.bc-screen-cursor {
+  position: absolute;
+  inset: 0;
+  animation: 9s ease-in-out infinite;
+}
+
+.bc-screen-rows {
+  clip-path: inset(8.3% 19.4% 0 0);
+  animation-name: bc-rows;
+}
+
+.bc-screen-calendar,
+.bc-screen-cursor {
+  z-index: 1;
+}
+
+/* Clears the first screen's buttons from where the calendar will be */
+.bc-screen::after {
+  position: absolute;
+  inset: 8.3% 0 0 80.5%;
+  background: #f3f5f9;
+  animation: bc-rows 9s ease-in-out infinite;
+  content: "";
+}
+
+.bc-screen-calendar {
+  clip-path: inset(8.3% 0 0 80.6%);
+  animation-name: bc-calendar;
+}
+
+.bc-screen-calendar svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  font-family: "Noto Sans", var(--font-sans);
+  animation: bc-save 9s linear infinite;
+}
+
+/* As big as the screen, so its percentages are places on it */
+.bc-screen-cursor {
+  animation-name: bc-cursor;
+}
+
+.bc-screen-cursor svg {
+  transform-origin: 3px 2px;
+  animation: bc-click 9s ease-in-out infinite;
+}
+
+.bc-screen:hover *,
+.bc-screen:hover::after {
+  animation-play-state: paused;
+}
+
+@keyframes bc-rows {
+  0%, 21%, 70%, 100% { opacity: 0; }
+  26%, 65% { opacity: 1; }
+}
+
+@keyframes bc-calendar {
+  0%, 21%, 71%, 100% { transform: translateX(19.4%); }
+  28%, 64% { transform: none; }
+}
+
+@keyframes bc-cursor {
+  0%, 5%, 85%, 100% { transform: translate(60%, 55%); }
+  17%, 40% { transform: translate(74.5%, 12.8%); }
+  52%, 71% { transform: translate(84.5%, 33.8%); }
+}
+
+@keyframes bc-save {
+  0%, 58%, 73%, 100% { opacity: 0; }
+  59%, 72% { opacity: 1; }
+}
+
+@keyframes bc-click {
+  0%, 18%, 22%, 57%, 61%, 100% { transform: none; }
+  20%, 59% { transform: scale(0.75); }
+}
+
+/* Just the calendar, open */
+@media (prefers-reduced-motion: reduce) {
+  .bc-screen *,
+  .bc-screen::after {
+    animation: none;
+  }
+
+  .bc-screen-cursor,
+  .bc-screen-calendar svg {
+    display: none;
+  }
+}
+
+.case-screens .case-to-add {
+  min-height: 120px;
+  margin-top: 8px;
+  padding: 16px;
+}
+
+/* Build Change's design system, from BuildChangeSystem.tsx. Sizes and colors are Figma's. */
+.bc-board {
+  display: grid;
+  /* The last fits a file at its size in Figma, 416px */
+  grid-template-columns: 337px 1fr 450px;
+  gap: 12px;
+  margin-top: 16px;
+  color: #022b25;
+  font-family: "Noto Sans", var(--font-sans);
+}
+
+.bc-board > div {
+  grid-column: span 2;
+  padding: 16px;
+  border: 1px solid #d3dfde;
+  border-radius: calc(14px * var(--smooth));
+}
+
+.bc-board h3 {
+  margin-bottom: 10px;
+  color: #2d5851;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+/* Takes off the space above the letters, so the top margin looks the same as the others */
+.bc-board > div > h3,
+.bc-colors > div:first-child h3 {
+  margin-top: -4px;
+}
+
+.bc-board > .bc-type {
+  grid-column: auto;
+}
+
+.bc-board > .bc-files {
+  grid-row: span 2;
+  grid-column: auto;
+}
+
+.bc-board > .bc-type {
+  display: flex;
+  flex-direction: column;
+  border-color: #022b25;
+  background: #022b25;
+  color: #fff;
+}
+
+.bc-type h3,
+.bc-type p {
+  color: #d3dfde;
+}
+
+.bc-type p {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 10px;
+  font-size: 12px;
+  line-height: 1.36;
+}
+
+.bc-type p > span {
+  color: #fff;
+}
+
+.bc-type .bc-aa {
+  justify-content: flex-start;
+  gap: 14px;
+  margin: 0 0 auto;
+  color: #7ba190;
+  font-size: 72px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.bc-aa > span {
+  font-size: 20px;
+}
+
+.bc-colors {
+  display: grid;
+  gap: 12px;
+}
+
+.bc-colors h3 {
+  margin-bottom: 6px;
+}
+
+/* Each group is one strip, cut into its colors */
+.bc-colors ol {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.bc-colors li {
+  padding: 0;
+  border: 0;
+}
+
+.bc-colors i {
+  display: block;
+  height: 32px;
+  margin-bottom: 6px;
+  box-shadow: inset 0 1px #d3dfde, inset 0 -1px #d3dfde;
+}
+
+.bc-colors li:first-child i {
+  border-radius: calc(10px * var(--smooth)) 0 0 calc(10px * var(--smooth));
+  box-shadow: inset 1px 0 #d3dfde, inset 0 1px #d3dfde, inset 0 -1px #d3dfde;
+}
+
+.bc-colors li:last-child i {
+  border-radius: 0 calc(10px * var(--smooth)) calc(10px * var(--smooth)) 0;
+}
+
+.bc-colors span {
+  display: block;
+  color: #707070;
+}
+
+.bc-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.bc-row + .bc-row {
+  margin-top: 12px;
+}
+
+.bc-tag {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bc-tag > span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: calc(10px * var(--smooth));
+  background: rgb(from currentColor r g b / 0.2);
+}
+
+.bc-tag > span::before {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: currentColor;
+  content: "";
+}
+
+.bc-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid #d3dfde;
+  border-radius: calc(8px * var(--smooth));
+  background: #fff;
+}
+
+.bc-button.is-hover {
+  border-color: #7ba190;
+}
+
+.bc-button.is-pressed {
+  border-color: #022b25;
+  background: #022b25;
+  color: #fff;
+}
+
+.bc-button.is-muted {
+  border-color: #7ba190;
+  background: #7ba190;
+  color: #fff;
+}
+
+.bc-download {
+  border-radius: calc(10px * var(--smooth));
+}
+
+.bc-file {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 416px;
+  height: 54px;
+  padding: 0 12px;
+  border: 1px solid #d3dfde;
+  border-radius: calc(10px * var(--smooth));
+}
+
+.bc-file + .bc-file {
+  margin-top: 9px;
+}
+
+.bc-file p {
+  margin: 0 auto 0 8px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+}
+
+.bc-file span {
+  display: block;
+  margin-top: 2px;
+  font-size: 10px;
+  line-height: 14px;
+}
+
+@media (max-width: 959px) {
+  .bc-board {
+    grid-template-columns: 1fr;
+  }
+
+  .bc-board > div,
+  .bc-board > .bc-files {
+    grid-row: auto;
+    grid-column: auto;
+  }
+
+  .bc-type .bc-aa {
+    margin-bottom: 12px;
+  }
+
+  .bc-row {
+    justify-content: flex-start;
+  }
+}
+
+/* Only where there's room for it beside the words */
+.case-rail {
+  position: fixed;
+  z-index: 10;
+  top: 50%;
+  left: var(--edge);
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  height: min(480px, 100svh - 240px);
+  font-size: 14px;
+  line-height: 17px;
+  transform: translateY(-50%);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.3s ease-out,
+    visibility 0.3s;
+}
+
+.case-rail[data-shown] {
+  opacity: 1;
+  visibility: visible;
+}
+
+@media (min-width: 1240px) {
+  .case-rail {
+    display: flex;
+  }
+}
+
+/* flex-grow is the section's height and --read how much of it has been read, from SectionRail */
+.case-rail a {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 24px;
+  padding-left: 14px;
+  color: #707070;
+  transition: color 0.15s ease-out;
+}
+
+.case-rail button {
+  position: absolute;
+  top: calc(100% + 20px);
+  left: 14px; /* in line with the names */
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  color: #707070;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.15s ease-out;
+}
+
+/* The arrow, cut out of the button's own color */
+.case-rail button span {
+  width: 14px;
+  height: 14px;
+  background: currentColor;
+  mask: center / contain no-repeat;
+}
+
+.case-rail button:hover,
+.case-rail a:hover,
+.case-rail a[aria-current] {
+  color: #000;
+}
+
+.case-rail a::before,
+.case-rail a::after {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  border-radius: 2px;
+  background: #d0d0d0;
+  content: "";
+}
+
+.case-rail a::after {
+  background: #000;
+  clip-path: inset(0 0 calc(100% - var(--read, 0) * 100%) 0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.case) {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (max-width: 767px) {
+  .case {
+    padding-bottom: 60px;
+  }
+
+  .case-cover img {
+    margin-top: 24px;
+    aspect-ratio: 8 / 7;
+  }
+
+  .case-head {
+    padding-top: 100px;
+  }
+
+  .case-head h1 {
+    font-size: 48px;
+    line-height: 56px;
+  }
+
+  .case-head > p {
+    font-size: 18px;
+    line-height: 27px;
+  }
+
+  .case-head dl {
+    grid-template-columns: repeat(2, 1fr);
+    justify-content: normal;
+  }
+
+  .case-section {
+    padding-top: 72px;
+  }
+
+  .case-section h2 {
+    font-size: 24px;
+    line-height: 31px;
+  }
+
+  .case-section ul {
+    grid-template-columns: 1fr;
+  }
+
+  .case-section .about-photos {
+    gap: 20px;
+    /* Room for a caption of three lines */
+    margin: 12px calc(-1 * var(--edge)) -30px;
+    padding: 20px var(--edge) 90px;
+    overflow-x: auto;
+  }
+
+  .case-section .about-photos li {
+    flex: none;
+  }
+
+  .case-to-add {
+    min-height: 200px;
+  }
+
+  .case-screens > div {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .bc-board {
+    gap: 10px;
+  }
+
+  .bc-board > .bc-colors {
+    padding: 16px 12px;
+  }
+
+  /* Columns as wide as their names need, with a gap the strip runs through */
+  .bc-colors ol {
+    grid-auto-columns: auto;
+    font-size: 10px;
+  }
+
+  .bc-colors li:not(:last-child) {
+    padding-right: 6px;
+  }
+
+  .bc-colors li:not(:last-child) i {
+    margin-right: -6px;
   }
 }

@@ -16,7 +16,7 @@ import xMotion from '../assets/images/x-card-motion.svg'
 // git show 546bfeb:src/pages/Home.tsx
 const columns: ProjectCardProps[][] = [
   [
-    { title: 'Build Change', meta: 'Fall 2026', device: 'desktop', image: buildChangeMotion, shape: 'aspect-[8/7]', className: 'order-1' },
+    { title: 'Build Change', meta: 'Fall 2026', device: 'desktop', image: buildChangeMotion, to: '/projects/build-change', shape: 'aspect-[8/7]', className: 'order-1' },
     { title: 'X Redesign', meta: 'Spring 2026', device: 'mobile', image: xMotion, shape: 'aspect-[4/5]', className: 'order-3' },
   ],
   [

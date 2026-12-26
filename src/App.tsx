@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import Cursor from './components/Cursor'
 import Home from './pages/Home'
 import About from './pages/About'
+import BuildChange from './pages/BuildChange'
 import XRedesign from './pages/XRedesign'
 import VoiceMemos from './pages/VoiceMemos'
 // Guestbook is hidden for now (its Supabase project is paused). The code is kept in
@@ -18,6 +19,7 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
         {/* <Route path="/guestbook" element={<Guestbook />} /> */}
+        <Route path="/projects/build-change" element={<BuildChange />} />
         <Route path="/projects/x-redesign" element={<XRedesign />} />
         <Route path="/projects/voice-memos" element={<VoiceMemos />} />
       </Routes>
