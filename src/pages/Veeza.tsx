@@ -98,7 +98,7 @@ const tests = [
 const teamPhotos: Photo[] = [
   {
     src: presentation,
-    caption: 'our final presentation!',
+    caption: 'our final presentation!!',
     tilt: -1.8,
     alt: 'Five people standing in front of a slide that says Veeza Team, Know if you can go and exactly what to bring',
     // Trimmed on the left, so the five people are centered
@@ -106,7 +106,7 @@ const teamPhotos: Photo[] = [
   },
   {
     src: teamPhoto,
-    caption: 'the veeza team!!',
+    caption: 'crepe social 😋',
     tilt: 1.5,
     alt: 'Five people around a cafe table with crepes and drinks',
     crop: { width: '100%', height: '100%', left: 0, top: 0, objectFit: 'cover' },
