@@ -2035,21 +2035,35 @@ html[data-intro] * {
   top: 96px; /* clears the nav */
 }
 
-.issues-view {
-  position: relative;
-  /* Small enough to fit the window, under the titles */
-  width: min(100%, (100svh - 212px) * 2880 / 2352);
-  margin-inline: auto;
+/* The section after it, which has to be the last, comes up over the empty track to sit right under the
+   stage, and sticks and lets go along with it. The page keeps the track's length at its end instead. */
+.case-section:has(.issues:not([data-skipped])) + .case-section {
+  position: sticky;
+  top: var(--stage-bottom);
+  margin-top: calc(-1 * var(--stage-travel));
 }
 
-/* Beside the heading */
-.issues-count {
-  position: absolute;
-  right: 0;
-  bottom: calc(100% + 20px);
-  color: #707070;
+.case:has(.issues:not([data-skipped]))::after {
+  display: block;
+  height: var(--stage-travel);
+  content: "";
+}
+
+/* A card like the final designs'. Small enough to fit the window, under the titles. */
+.case-screens .issues-view {
+  width: min(100%, (100svh - 256px) * 1280 / 847 + 42px);
+  max-width: none;
+  margin: 0 auto;
+}
+
+.issues-view .case-label {
   font-variant-numeric: tabular-nums;
-  text-align: right;
+}
+
+.case-screens .issues-frame {
+  position: relative;
+  max-width: none;
+  margin-top: 16px;
 }
 
 .case-section .issues li h3 {
@@ -2057,8 +2071,10 @@ html[data-intro] * {
   font-weight: 400;
 }
 
+/* The final dashboard's shape, from BuildChangePrototype.tsx */
 .issues-screen {
   position: relative;
+  aspect-ratio: 1280 / 847;
   overflow: hidden;
 }
 
@@ -2092,7 +2108,7 @@ html[data-intro] * {
 .issues ol {
   position: absolute;
   inset: auto 0 0;
-  aspect-ratio: 2880 / 2352;
+  aspect-ratio: 1280 / 847;
   pointer-events: none;
 }
 
@@ -4018,7 +4034,7 @@ html[data-intro] * {
     top: max(96px, (100svh - 504px) / 2);
   }
 
-  .issues-view {
+  .issues-frame {
     padding-bottom: 150px;
   }
 

@@ -51,11 +51,22 @@ const PHONE = '(max-width: 767px)'
 const HOLD = 900
 const SCROLL_KEYS = [' ', 'PageDown', 'ArrowDown']
 
-/** Zoomed in on a spot, without showing past the screen's edges. Offsets are in percent of the frame. */
+/** How much of the screen's height shows at once: the frame is the final dashboard's shape, and the early
+    one was taller. Matches .issues-screen in index.css. */
+const VISIBLE = (2880 / 2352) * (847 / 1280)
+
+/** Zoomed in on a spot, without showing past the screen's edges. `x` and `y` move the screen, and `left`
+    and `top` are where the spot ends up, all in percent of the frame. */
 function viewOf(zoom: number, issue?: (typeof issues)[number]) {
   const scale = !issue || issue.whole ? 1 : zoom
-  const [x, y] = (issue?.at ?? [0, 0]).map((spot) => Math.min(0, Math.max(100 - 100 * scale, 50 - scale * spot)))
-  return { scale, x, y }
+  const place = (spot: number, size: number) => {
+    const offset = Math.min(0, Math.max(100 - size, 50 - (size * spot) / 100))
+    return [offset, offset + (size * spot) / 100]
+  }
+  const [across, down] = issue?.at ?? [0, 0]
+  const [x, left] = place(across, 100 * scale)
+  const [y, top] = place(down, (100 * scale) / VISIBLE)
+  return { scale, x, y, left, top }
 }
 
 /** The early dashboard, which stays put while the page scrolls through what was wrong with it: each
@@ -129,57 +140,78 @@ export default function BuildChangeIssues({ titles }: { titles: ReactNode }) {
     }
   }, [])
 
+  // Lets the next section stay put right under the stage while it's stuck, in index.css
+  useEffect(() => {
+    const page = track.current!.closest<HTMLElement>('.case')!
+    const measure = () => {
+      if ('skipped' in track.current!.dataset) return
+      const { height } = stage.current!.getBoundingClientRect()
+      const top = parseFloat(getComputedStyle(stage.current!).top)
+      page.style.setProperty('--stage-bottom', `${top + height}px`)
+      page.style.setProperty('--stage-travel', `${track.current!.getBoundingClientRect().height - height}px`)
+    }
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(track.current!)
+    observer.observe(stage.current!)
+    window.addEventListener('resize', measure)
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('resize', measure)
+    }
+  }, [])
+
   const { scale, x, y } = viewOf(zoom, issues[active])
 
   return (
     <div ref={track} className="issues" data-skippable style={{ '--steps': issues.length + 1 } as CSSProperties}>
       <div ref={stage} className="issues-stage">
         {titles}
-        <div className="issues-view">
-          <p className="issues-count" aria-hidden="true">
+        <div className="case-feature issues-view">
+          <p className="case-label" aria-hidden="true">
             {active < 0 ? `${issues.length} issues` : `${active + 1} / ${issues.length}`}
           </p>
-          <div className="issues-screen">
-            <img
-              src={dashboard}
-              alt="Early dashboard with rows of photos on pink, blue and green for in queue, processing and done, and blue outlined buttons"
-              width={2880}
-              height={2352}
-              loading="lazy"
-              style={{ transform: `translate(${x}%, ${y}%) scale(${scale})` }}
-            />
-            {issues.map(({ at, title }, i) => (
-              <span
-                key={title}
-                aria-hidden="true"
-                className="issues-mark"
-                data-on={i === active || undefined}
-                style={{ left: `${x + scale * at[0]}%`, top: `${y + scale * at[1]}%` }}
-              >
-                {i + 1}
-              </span>
-            ))}
-          </div>
-          {/* Every note stays in the page for screen readers. Only the current one is seen. */}
-          <ol>
-            {issues.map((issue, i) => {
-              const view = viewOf(zoom, issue)
-              const left = view.x + view.scale * issue.at[0]
-              const top = view.y + view.scale * issue.at[1]
-              return (
-                <li
-                  key={issue.title}
+          <div className="issues-frame">
+            <div className="issues-screen">
+              <img
+                src={dashboard}
+                alt="Early dashboard with rows of photos on pink, blue and green for in queue, processing and done, and blue outlined buttons"
+                width={2880}
+                height={2352}
+                loading="lazy"
+                style={{ transform: `translate(${x}%, ${y * VISIBLE}%) scale(${scale})` }}
+              />
+              {issues.map(({ at, title }, i) => (
+                <span
+                  key={title}
+                  aria-hidden="true"
+                  className="issues-mark"
                   data-on={i === active || undefined}
-                  data-side={left > 50 ? 'right' : 'left'}
-                  data-above={top > 45 || undefined}
-                  style={{ '--x': `${left}%`, '--y': `${top}%` } as CSSProperties}
+                  style={{ left: `${x + scale * at[0]}%`, top: `${y + (scale * at[1]) / VISIBLE}%` }}
                 >
-                  <h3>{issue.title}</h3>
-                  <p>{issue.note}</p>
-                </li>
-              )
-            })}
-          </ol>
+                  {i + 1}
+                </span>
+              ))}
+            </div>
+            {/* Every note stays in the page for screen readers. Only the current one is seen. */}
+            <ol>
+              {issues.map((issue, i) => {
+                const { left, top } = viewOf(zoom, issue)
+                return (
+                  <li
+                    key={issue.title}
+                    data-on={i === active || undefined}
+                    data-side={left > 50 ? 'right' : 'left'}
+                    data-above={top > 45 || undefined}
+                    style={{ '--x': `${left}%`, '--y': `${top}%` } as CSSProperties}
+                  >
+                    <h3>{issue.title}</h3>
+                    <p>{issue.note}</p>
+                  </li>
+                )
+              })}
+            </ol>
+          </div>
         </div>
       </div>
     </div>

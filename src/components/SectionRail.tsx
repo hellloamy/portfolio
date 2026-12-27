@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type RefObject } from 'react'
+import { useEffect, useRef, useState, type MouseEvent, type RefObject } from 'react'
 import arrow from '../assets/images/case-study/back-to-top.svg'
 
 /** What would mean the reader has taken over the scroll */
@@ -49,6 +49,16 @@ function backToTop() {
   let frame = requestAnimationFrame(watch)
   takeovers.forEach((type) => window.addEventListener(type, unfold, { passive: true }))
   window.scrollTo({ top: 0 }) // glides where motion is welcome: see scroll-behavior in index.css
+}
+
+/** A link to a section that's stuck to the window, such as the one after the early dashboard, would go to
+    where it is now. This goes to where it lets go: the end of the section before it. */
+function goToStuck(e: MouseEvent, id: string) {
+  const section = document.getElementById(id)!
+  if (getComputedStyle(section).position !== 'sticky' || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+  e.preventDefault()
+  history.pushState(history.state, '', `#${id}`)
+  window.scrollTo({ top: window.scrollY + section.previousElementSibling!.getBoundingClientRect().bottom })
 }
 
 /** The case study's sections down the left side of the window. Each one's bar is as long as its
@@ -106,7 +116,12 @@ export default function SectionRail({
   return (
     <nav ref={rail} aria-label="Case study sections" className="case-rail" data-shown={shown || undefined}>
       {sections.map(({ id, label }, i) => (
-        <a key={id} href={`#${id}`} aria-current={i === active ? 'location' : undefined}>
+        <a
+          key={id}
+          href={`#${id}`}
+          aria-current={i === active ? 'location' : undefined}
+          onClick={(e) => goToStuck(e, id)}
+        >
           {label}
         </a>
       ))}
