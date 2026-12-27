@@ -39,9 +39,9 @@ const picks = photos.flatMap(({ material }, i) => (material === 'Rebar' ? [i] : 
 type Scene = {
   /** Whether Rebar is on, so photos can be checked */
   selecting: boolean
-  /** How many of the picks are in Rebar */
+  /** How many of the picks are checked */
   count: number
-  /** Whether the picks have left the grid */
+  /** Whether the picks have been sent, and left the grid */
   sorted: boolean
 }
 
@@ -51,13 +51,12 @@ const steps: Step<Scene>[] = [
   { to: 'rebar', set: { selecting: true }, hold: 700 },
   ...picks.map((photo, i) => ({ to: `photo-${photo}`, set: { count: i + 1 }, hold: 120, quick: i > 0 })),
   { set: {}, hold: 500 },
-  { to: 'rebar', set: { selecting: false, sorted: true }, hold: 1800 },
-  { to: 'send', set: { count: 0 }, hold: 1500 },
+  { to: 'send', set: { selecting: false, count: 0, sorted: true }, hold: 2000 },
   { set: START, hold: 1200 },
 ]
 
-/** Build Change's image sort, playing by itself: a cursor picks Rebar, checks the rebar photos, which
-    leave the grid, and sends them. From the screens in Figma, with
+/** Build Change's image sort, playing by itself: a cursor picks Rebar, checks the rebar photos, and
+    sends them, which takes them out of the grid. From the screens in Figma, with
     the dashboard's cards. Styled by .bci- and .bcp-card in index.css. */
 export default function BuildChangeSort() {
   return (
@@ -67,7 +66,7 @@ export default function BuildChangeSort() {
       active={3}
       start={START}
       steps={steps}
-      label="Animation of the BCtap image sort page. Categories are on the left, and photos waiting to be sorted are on the right with how long they've waited. A cursor picks the rebar category, checks eight rebar photos, which change from unsorted to rebar and leave the grid, and sends them."
+      label="Animation of the BCtap image sort page. Categories are on the left, and photos waiting to be sorted are on the right with how long they've waited. A cursor picks the rebar category, checks eight rebar photos, which change from unsorted to rebar, and sends them, which takes them out of the grid."
     >
       {({ selecting, count, sorted }) => (
         <div className="bci">
@@ -84,7 +83,6 @@ export default function BuildChangeSort() {
                 >
                   <img src={isOn ? radioSelected : radio} alt="" />
                   {name}
-                  <span>{i === REBAR ? count : 0}</span>
                 </div>
               )
             })}
@@ -97,7 +95,7 @@ export default function BuildChangeSort() {
             {photos.map(({ src, material, wait }, i) => {
               const isPick = material === 'Rebar'
               // Stays labeled as it leaves the grid
-              const isLabeled = isPick && picks.indexOf(i) < count
+              const isLabeled = isPick && (sorted || picks.indexOf(i) < count)
               const isChecked = selecting && isLabeled
               // The photos that stay close the gaps
               const place = sorted && !isPick ? i - picks.filter((pick) => pick < i).length : i

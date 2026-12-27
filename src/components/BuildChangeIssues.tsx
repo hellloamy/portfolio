@@ -48,7 +48,7 @@ const ZOOM = 1.6
 const PHONE_ZOOM = 2.4
 const PHONE = '(max-width: 767px)'
 /** The least time a note stays up the first time through, in ms, however fast the scroll */
-const HOLD = 900
+const HOLD = 550
 const SCROLL_KEYS = [' ', 'PageDown', 'ArrowDown']
 
 /** How much of the screen's height shows at once: the frame is the final dashboard's shape, and the early

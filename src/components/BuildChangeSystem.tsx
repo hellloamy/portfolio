@@ -21,8 +21,7 @@ const colors = [
   {
     group: 'Neutral',
     swatches: [
-      ['White', '#FFFFFF'],
-      ['Background', '#F3F5F9'],
+      ['Background', '#FFFFFF'],
       ['Background 2', '#FAFCFF'],
       ['Gray', '#9F9F9F'],
     ],

@@ -60,7 +60,7 @@ function Feature({
 const teamPhotos: Photo[] = [
   {
     src: teamPhoto,
-    caption: 'the team!!',
+    caption: 'the wonderful team!!',
     tilt: -1.8,
     alt: 'Eight people posing together indoors, one in a Santa hat',
     crop: { width: '100%', height: '100%', left: 0, top: 0, objectFit: 'cover' },
@@ -215,7 +215,7 @@ const sections: CaseSection[] = [
           </li>
         </ul>
         <div className="case-screens">
-          <BuildChangeIssues titles={<h2>Early versions</h2>} />
+          <BuildChangeIssues titles={<h2>Early version</h2>} />
         </div>
       </>
     ),
