@@ -134,7 +134,7 @@ export const posts: XPost[] = [
     time: '1h',
     avatar: james,
     badge: 'blue',
-    text: 'Micheal Jackson will be Burnley’s interim manager until the end of the season, club statement confirms.',
+    text: 'Michael Jackson will be Burnley’s interim manager until the end of the season, club statement confirms.',
     comments: 60,
     reposts: 42,
     likes: 320,
