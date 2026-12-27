@@ -1,544 +1,470 @@
-import { useEffect, useState } from 'react'
-import { createPortal } from 'react-dom'
-import Layout from '../components/Layout'
-import Rise from '../components/Rise'
-import ScrollMorph from '../components/ScrollMorph'
-import MorphingFlowChart from '../components/MorphingFlowChart'
+import type { ReactNode } from 'react'
+import CaseStudy, { type CaseSection } from '../components/CaseStudy'
+import DrawnArrow from '../components/DrawnArrow'
+import Expandable from '../components/Expandable'
+import Photos, { type Photo } from '../components/Photos'
+import XFlow from '../components/XFlow'
+import XPhone from '../components/XPhone'
 import { searchBefore, searchAfter, menuBefore, menuAfter } from '../data/architectureFlows'
-import heroArt from '../assets/images/case-study/hero-art.webp'
-import competitorLogos from '../assets/images/case-study/competitor-logos.png'
-import competitorScreenshot1 from '../assets/images/case-study/competitor-screenshot-1.webp'
-import competitorScreenshot2 from '../assets/images/case-study/competitor-screenshot-2.webp'
-import affinityMapping from '../assets/images/case-study/affinity-mapping.webp'
-import personaInformedIssac from '../assets/images/case-study/persona-informed-issac.webp'
-import sketch1 from '../assets/images/case-study/sketch-1.webp'
-import sketch2 from '../assets/images/case-study/sketch-2.webp'
-import lowfiSidenav from '../assets/images/case-study/lowfi-sidenav.png'
+import { searchFlow, trendingFlow, type XPhoneFlow } from '../data/xPrototype'
+import cover from '../assets/images/case-study/x-hero-motion.svg'
+import phoneCover from '../assets/images/x-card-motion.svg'
+import discord from '../assets/images/case-study/competitors/discord.webp'
+import reddit from '../assets/images/case-study/competitors/reddit.webp'
+import threads from '../assets/images/case-study/competitors/threads.webp'
+import bluesky from '../assets/images/case-study/competitors/bluesky.webp'
+import mastodon from '../assets/images/case-study/competitors/mastodon.webp'
+import competitorOrganized from '../assets/images/case-study/competitor-screenshot-1.webp'
+import competitorCrowded from '../assets/images/case-study/competitor-screenshot-2.webp'
+import affinityMap from '../assets/images/case-study/affinity-mapping.webp'
+import issac from '../assets/images/case-study/x-redesign/persona-issac.webp'
+import nora from '../assets/images/case-study/x-redesign/persona-nora.webp'
+import sketchSideNav from '../assets/images/case-study/sketch-1.webp'
+import sketchSearch from '../assets/images/case-study/sketch-2.webp'
+import lowfiSideNav from '../assets/images/case-study/lowfi-sidenav.png'
 import lowfiForYou from '../assets/images/case-study/lowfi-foryou.png'
-import midfiSidenav from '../assets/images/case-study/midfi-sidenav.png'
+import midfiSideNav from '../assets/images/case-study/midfi-sidenav.png'
 import midfiTrending from '../assets/images/case-study/midfi-trending.png'
-import version1 from '../assets/images/case-study/version-1.webp'
-import version2 from '../assets/images/case-study/version-2.webp'
-import finalProductNews from '../assets/images/case-study/final-product-news.mp4'
-import finalProductPosts from '../assets/images/case-study/final-product-posts.mp4'
-import finalProductTagsSearch from '../assets/images/case-study/final-product-tags-search.mp4'
+import versionArrows from '../assets/images/case-study/version-1.webp'
+import versionScroll from '../assets/images/case-study/version-2.webp'
+import teamPhoto from '../assets/images/case-study/x-redesign/team.webp'
 
-const CARD_SHADOW = 'shadow-[0_20px_35px_-12px_rgba(0,0,0,0.25)]'
-
-const metaItems = [
-  { label: 'timeline', value: 'January - May 2026' },
-  { label: 'team', value: '1 Lead, 4 Designers' },
-  { label: 'role', value: 'Designer' },
-  { label: 'skills', value: 'Figma' },
+/** `place` is each logo's spot on the panel, measured from its nearest side. Phones line them up in a row instead. */
+const competitors = [
+  { name: 'Discord', icon: discord, place: { left: 56, top: 56 } },
+  { name: 'Reddit', icon: reddit, place: { right: 72, top: 44 } },
+  { name: 'Threads', icon: threads, place: { right: 40, top: 172 } },
+  { name: 'Bluesky', icon: bluesky, place: { left: 88, top: 212 } },
+  { name: 'Mastodon', icon: mastodon, place: { right: 96, top: 284 } },
 ]
 
-const painPoints = [
-  { text: 'Lists and Communities overlap — combine and rename', iconFirst: false },
-  { text: 'Buttons throughout the UI sit too close together and read too small', iconFirst: true },
-  { text: 'Side nav and low nav bar needed a clearer information architecture', iconFirst: false },
-  { text: 'Many different nav bars and tab sections made searching confusing', iconFirst: true },
+const details = [
+  { label: 'timeline', value: 'Jan 2026 - May 2026' },
+  { label: 'role', value: 'Product Designer' },
+  { label: 'team', value: '1 lead, 4 designers' },
+  { label: 'tools', value: 'Figma' },
 ]
 
-const insights = [
-  { n: '1', text: 'Combine Lists and Communities; change the naming' },
-  { n: '2', text: 'Combine Quote and Repost into one option, letting users add a comment or repost without one.' },
-  { n: '3', text: 'Reduce clutter and button density by removing unnecessary icons (Ex. views icon)' },
-  { n: '4', text: 'Restructure side and low nav bars; move notifications to corner' },
-]
-
-const finalProduct = [
-  {
-    video: finalProductNews,
-    lines: ['Side nav simplified from 13 to 8 buttons', 'Trending moved from under search bar to side nav'],
-  },
-  {
-    video: finalProductPosts,
-    lines: ['Posts over 3 hidden under the view more arrow', 'Post interactions simplified from 6 to 4 core buttons'],
-  },
-  {
-    video: finalProductTagsSearch,
-    lines: ['Tags over 3 are hidden under the view more arrow', 'Search simplified to recent history with no tabs'],
-  },
-]
-
-const persona = {
-  meta: '42 · software engineer · new york',
-  needs: ['verified-only filtering', 'clear parody + satire labels', 'a cleaner homepage'],
+/** One part of the solution: a phone playing its flow, with what changed underneath */
+function Feature({
+  label,
+  flow,
+  title,
+  children,
+}: {
+  label: string
+  flow: XPhoneFlow
+  title: string
+  children: ReactNode
+}) {
+  return (
+    <section className="case-feature">
+      <p className="case-label">{label}</p>
+      <XPhone flow={flow} />
+      <div>
+        <h3>{title}</h3>
+        <p>{children}</p>
+      </div>
+    </section>
+  )
 }
 
-const journey = [
-  { step: 'Opens app for tech news', pain: 'Three separate nav bars to parse', mood: 2 },
-  { step: 'Finds the news tab', pain: 'Buried inside search', mood: 4 },
-  { step: 'Only 5 topics, none tech', pain: 'Too few niches covered', mood: 1 },
-  { step: 'Searches, filters to verified', pain: 'Too many taps to get there', mood: 2 },
-  { step: 'Half the results are paid checkmarks', pain: 'Credible and paid look identical', mood: 2 },
+/** `mood` is from 0, the worst, to 4 */
+const personas: {
+  name: string
+  photo: string
+  about: string
+  needs: string
+  journey: { step: string; pain: string; mood: number }[]
+}[] = [
+  {
+    name: 'Informed Issac',
+    photo: issac,
+    about: '42, software engineer in New York, uses X occasionally',
+    needs: 'Verified-only filtering, clear parody and satire labels, and a cleaner homepage',
+    journey: [
+      { step: 'Opens the app for tech news', pain: 'Three separate nav bars to parse', mood: 2 },
+      { step: 'Finds the news tab', pain: 'Buried inside search', mood: 4 },
+      { step: 'Sees only 5 topics, none of them tech', pain: 'Too few niches covered', mood: 1 },
+      { step: 'Searches, then filters to verified', pain: 'Too many taps to get there', mood: 2 },
+      { step: 'Half the results are paid checkmarks', pain: 'Credible and paid look identical', mood: 2 },
+    ],
+  },
+  {
+    name: 'Normal Nora',
+    photo: nora,
+    about: '30, market analyst in Stockholm, uses X to be social',
+    needs: 'A feed she can customize, search filters for time and popularity, and a friends tab',
+    journey: [
+      { step: 'Looks for the app’s settings', pain: 'Too many places to check for a simple task', mood: 0 },
+      { step: 'Tries to open her profile', pain: 'Not in the bottom bar, so it takes two taps', mood: 2 },
+      { step: 'Writes a post', pain: 'Easy, but the plus button is small and unclear', mood: 4 },
+      { step: 'Searches for a post from 2023', pain: 'Can’t filter by account or date', mood: 1 },
+      { step: 'Tries to customize her feed', pain: 'Lists are hard to find, so she gives up', mood: 1 },
+    ],
+  },
 ]
 
-/** Five-step mood scale, drawn to match the site's flat black-on-white line work. */
-function MoodFace({ mood, className }: { mood: number; className?: string }) {
-  const mouth = ['M 6 14 Q 10 9 14 14', 'M 6 13.5 Q 10 11 14 13.5', 'M 6 12.5 L 14 12.5', 'M 6 12 Q 10 15 14 12', 'M 6 11.5 Q 10 17 14 11.5'][mood]
+const moods = [
+  { name: 'Frustrated', mouth: 'M 6 14 Q 10 9 14 14' },
+  { name: 'Annoyed', mouth: 'M 6 13.5 Q 10 11 14 13.5' },
+  { name: 'Neutral', mouth: 'M 6 12.5 L 14 12.5' },
+  { name: 'Pleased', mouth: 'M 6 12 Q 10 15 14 12' },
+  { name: 'Happy', mouth: 'M 6 11.5 Q 10 17 14 11.5' },
+]
+
+function MoodFace({ mood }: { mood: number }) {
+  const { name, mouth } = moods[mood]
   return (
-    <svg viewBox="0 0 20 20" className={className} fill="none" stroke="black" strokeWidth="1.1" aria-hidden="true">
+    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.1" role="img" aria-label={name}>
       <circle cx="10" cy="10" r="8.5" />
-      <circle cx="7" cy="8" r="0.9" fill="black" stroke="none" />
-      <circle cx="13" cy="8" r="0.9" fill="black" stroke="none" />
+      <circle cx="7" cy="8" r="0.9" fill="currentColor" stroke="none" />
+      <circle cx="13" cy="8" r="0.9" fill="currentColor" stroke="none" />
       <path d={mouth} strokeLinecap="round" />
     </svg>
   )
 }
 
-function SparkleIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 77 77" className={className} fill="black" aria-hidden="true">
-      <rect x="35" y="0" width="7" height="14" />
-      <rect x="35" y="63" width="7" height="14" />
-      <rect x="28" y="14" width="7" height="14" />
-      <rect x="28" y="49" width="7" height="14" />
-      <rect x="42" y="14" width="7" height="14" />
-      <rect x="42" y="49" width="7" height="14" />
-      <rect x="14" y="28" width="14" height="7" />
-      <rect x="49" y="28" width="14" height="7" />
-      <rect x="0" y="35" width="14" height="7" />
-      <rect x="63" y="35" width="14" height="7" />
-      <rect x="14" y="42" width="14" height="7" />
-      <rect x="49" y="42" width="14" height="7" />
-    </svg>
-  )
-}
+/** A round of drawings: what they are on the left, two of them on the right */
+const rounds = [
+  {
+    stage: 'first',
+    title: 'Paper sketches',
+    note: 'Different ways to group the side nav, and to split search into For You and Trending tabs.',
+    pictures: [
+      { src: sketchSideNav, alt: 'Four pen sketches of the side nav, one of them crossed out' },
+      { src: sketchSearch, alt: 'Three pen sketches of the tabs under search, For You and Trending' },
+    ],
+  },
+  {
+    stage: 'second',
+    title: 'Low-fi wireframes',
+    note: 'A shorter side nav with Trending in it, and tabs under the search bar.',
+    pictures: [
+      { src: lowfiSideNav, alt: 'Wireframe of the side nav: Bookmarks, Communities, Trending, Video and Grok' },
+      { src: lowfiForYou, alt: 'Wireframe of the For You tab, with suggested posts under the search bar' },
+    ],
+  },
+  {
+    stage: 'third',
+    title: 'Mid-fi wireframes',
+    note: 'Trending gets a page of its own, with topics, then tags, then posts.',
+    pictures: [
+      { src: midfiSideNav, alt: 'Wireframe of the side nav, with Trending second and Download Grok at the bottom' },
+      { src: midfiTrending, alt: 'Wireframe of the Trending page, with topic cards, trending tags and posts' },
+    ],
+  },
+]
 
-function Stat({ value, label }: { value: string; label: string }) {
-  return (
-    <div className="flex flex-col items-center text-center">
-      <p className="mb-3 text-[80px] leading-none">{value}</p>
-      <p className="text-[24px] whitespace-nowrap">{label}</p>
-    </div>
-  )
-}
+const versions = [
+  {
+    src: versionArrows,
+    alt: 'Trending page with an arrow beside each heading, circled in red',
+    title: 'View more arrows',
+    pro: 'Keeps people in control and prevents mindless scrolling.',
+    con: 'Adds a click, and interrupts the flow of reading.',
+  },
+  {
+    src: versionScroll,
+    alt: 'The same Trending page without the arrows',
+    title: 'Endless scroll',
+    pro: 'Keeps people in the feed, with nothing to interrupt browsing.',
+    con: 'Makes posts harder to find again, and can overload a device’s memory.',
+  },
+]
 
-function InsightCell({ insight, className }: { insight: { n: string; text: string }; className?: string }) {
-  return (
-    <div className={`flex flex-1 flex-col items-center px-6 py-10 text-center ${className ?? ''}`}>
-      <p className="mb-3 text-[80px] leading-none">{insight.n}</p>
-      <p className="text-[24px]">{insight.text}</p>
-    </div>
-  )
-}
+/** Under the reflection, like Build Change's */
+const teamPhotos: Photo[] = [
+  {
+    src: teamPhoto,
+    caption: 'our first checkpoint presentation!',
+    tilt: -1.8,
+    alt: 'Five people standing around a screen that says X Team, Checkpoint 1',
+    crop: { width: '100%', height: '100%', left: 0, top: 0, objectFit: 'cover' },
+  },
+]
 
-function PairedVersionCard({
-  number,
-  title,
-  pros,
-  cons,
-}: {
-  number: string
-  title: string
-  pros: string
-  cons: string
-}) {
-  return (
-    <div className="flex flex-col items-center gap-12">
-      <Stat value={number} label={title} />
-      <div className="text-[24px]">
+const sections: CaseSection[] = [
+  {
+    id: 'overview',
+    label: 'overview',
+    heading: 'Making X easier to find your way around',
+    body: (
+      <>
         <p>
-          <span className="text-[20px] text-gray-2">pros</span> {pros}
+          X packs a lot into one app: several nav bars, tabs inside of search, and a row of small buttons under every
+          post. Our team of five redesigned it to be simpler and more intuitive.
         </p>
-        <p className="mt-4">
-          <span className="text-[20px] text-gray-2">cons</span> {cons}
-        </p>
+        <p>My work focused on Trending, the side navigation and search.</p>
+      </>
+    ),
+  },
+  {
+    id: 'problem',
+    label: 'problem',
+    heading: 'Too many buttons, and too many places to look',
+    body: (
+      <ul className="x-pairs">
+        <li>
+          <h3>Features that overlap</h3>
+          <p>Lists and Communities do similar things under different names.</p>
+        </li>
+        <li>
+          <h3>Small, crowded buttons</h3>
+          <p>Buttons throughout the app sit too close together and read too small.</p>
+        </li>
+        <li>
+          <h3>Unclear navigation</h3>
+          <p>The side nav and bottom nav bar needed a clearer structure.</p>
+        </li>
+        <li>
+          <h3>Confusing search</h3>
+          <p>Searching meant getting through many different nav bars and tabs.</p>
+        </li>
+      </ul>
+    ),
+  },
+  {
+    id: 'goals',
+    label: 'goals',
+    // The heading goes in the box, so only the label sits above it
+    body: (
+      <div className="case-goals">
+        <h2>How might we make X simpler without losing what people use?</h2>
+        <ul>
+          <li>
+            <h3>Cut the clutter</h3>
+            <p>So there are fewer buttons to read past, and the ones left are easier to tap.</p>
+          </li>
+          <li>
+            <h3>Clear up the navigation</h3>
+            <p>So Trending, search and the side nav each have one clear place.</p>
+          </li>
+        </ul>
       </div>
-    </div>
-  )
-}
-
-export default function XRedesign() {
-  const [mapOpen, setMapOpen] = useState(false)
-
-  useEffect(() => {
-    if (!mapOpen) return
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setMapOpen(false)
-    }
-    window.addEventListener('keydown', onKey)
-    const prev = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    return () => {
-      window.removeEventListener('keydown', onKey)
-      document.body.style.overflow = prev
-    }
-  }, [mapOpen])
-
-  return (
-    <Layout>
-      <div className="page-opening mx-auto w-[1056px] max-w-full">
-        {/* Hero */}
-        <div className="mt-16 h-[400px] w-full overflow-hidden rounded-2xl bg-gray-2/10">
-          <img src={heroArt} alt="X Redesign hero collage" className="size-full object-cover" />
-        </div>
-
-        <div className="mb-6 mt-14">
-          <span className="text-[80px] leading-none">X Redesign</span>
-        </div>
-
-        <p className="text-[24px]">
-          Simplifying X for a more intuitive experience, with my work focused on Trending, side navigation, and
-          search.
-        </p>
-
-        <div className="mt-12 w-full border-t border-gray-2/20" />
-        <div className="mt-5 grid w-full grid-cols-2 gap-y-8 sm:flex sm:items-center sm:justify-between">
-          {metaItems.map((m) => (
-            <div key={m.label} className="flex flex-col items-start gap-4">
-              <p className="text-[20px] text-gray-2">{m.label}</p>
-              <p className="text-[24px] text-black">{m.value}</p>
-            </div>
-          ))}
-        </div>
-        <div className="mt-5 w-full border-t border-gray-2/20" />
-
-        {/* Pain points */}
-        <Rise className="mt-24">
-          <p className="mb-[37px] text-[20px] text-gray-2">pain points</p>
-          <div className="flex w-full justify-between rounded-3xl bg-white px-10 py-12">
-            {painPoints.map((p, i) => (
-              <div
-                key={p.text}
-                className={`flex w-[234px] flex-col items-center gap-10 text-center ${i % 2 === 1 ? 'translate-y-3' : ''}`}
-              >
-                {p.iconFirst ? (
-                  <>
-                    <SparkleIcon className="size-[77px]" />
-                    <p className="text-[24px]">{p.text}</p>
-                  </>
-                ) : (
-                  <>
-                    <p className="text-[24px]">{p.text}</p>
-                    <SparkleIcon className="size-[77px]" />
-                  </>
-                )}
-              </div>
+    ),
+  },
+  {
+    id: 'design',
+    label: 'solution',
+    heading: 'Main changes',
+    body: (
+      <>
+        <Feature label="01 trending" flow={trendingFlow} title="Trending gets its own place">
+          It moved from under the search bar to the side nav, which went from 13 buttons to 8. Only the top 3 tags and 2
+          posts show at first, with the rest behind a view more arrow. Each post has 4 core buttons instead of 6.
+        </Feature>
+        <Feature label="02 search" flow={searchFlow} title="Search is just search">
+          It opens to recent history, with no tabs.
+        </Feature>
+      </>
+    ),
+  },
+  {
+    id: 'research',
+    label: 'research',
+    heading: 'Competitor analysis',
+    body: (
+      <>
+        <p>We compared X with five competitors: Discord, Reddit, Threads, Bluesky and Mastodon.</p>
+        <div className="x-competitors">
+          <div className="x-competitor-logos">
+            {competitors.map(({ name, icon, place }) => (
+              <span key={name} style={place}>
+                <img src={icon} alt={name} />
+              </span>
             ))}
           </div>
-        </Rise>
-
-        {/* Competitor analysis */}
-        <Rise className="mt-24">
-          <p className="mb-[37px] text-[20px] text-gray-2">competitor analysis</p>
-          <div className="flex w-full items-stretch overflow-hidden rounded-3xl bg-white">
-            {/* Left half: stat + logos above the rule, strengths/weaknesses below */}
-            <div className="flex w-1/2 flex-col">
-              <div className="flex items-stretch">
-                <div className="flex w-[42%] items-center justify-center py-10">
-                  <Stat value="5" label="Competitors" />
-                </div>
-                <div className="flex flex-1 items-center justify-center border-l border-gray-2/20 py-10">
-                  <img
-                    src={competitorLogos}
-                    alt="Competitor app logos"
-                    className="h-[144px] w-[223px] object-contain"
-                  />
-                </div>
-              </div>
-
-              <div className="flex flex-1 flex-col justify-center gap-12 border-t border-gray-2/20 px-10 py-12">
-                <div className="flex gap-10">
-                  <p className="w-[170px] shrink-0 text-[24px] text-gray-2">Strengths</p>
-                  <div className="text-[24px]">
-                    <p>Strong community features</p>
-                    <p>Customizable feeds</p>
-                    <p>Better content controls</p>
-                  </div>
-                </div>
-                <div className="flex gap-10">
-                  <p className="w-[170px] shrink-0 text-[24px] text-gray-2">Weaknesses</p>
-                  <div className="text-[24px]">
-                    <p>Crowded UI</p>
-                    <p>Confusing icons</p>
-                    <p>Large ads</p>
-                    <p>Feed learning curve</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Right half: the two competitor screenshots */}
-            <div className="flex w-1/2 items-center gap-8 border-l border-gray-2/20 px-10 py-10">
-              <figure className="flex-1">
-                <img
-                  src={competitorScreenshot1}
-                  alt="Competitor screenshot showing organized subsections"
-                  className="w-full rounded-[calc(4px*var(--smooth))] border-8 border-white object-cover shadow-[0_20px_35px_-12px_rgba(0,0,0,0.25)]"
-                />
-                <figcaption className="mt-5 text-[20px]">
-                  Subsections are more organized and curated for the user specifically
-                </figcaption>
-              </figure>
-              <figure className="flex-1">
-                <img
-                  src={competitorScreenshot2}
-                  alt="Competitor screenshot showing overcrowded UI"
-                  className="w-full rounded-[calc(4px*var(--smooth))] border-8 border-white object-cover shadow-[0_20px_35px_-12px_rgba(0,0,0,0.25)]"
-                />
-                <figcaption className="mt-5 text-[20px]">
-                  However, screens can get overcrowded with icons and text
-                </figcaption>
-              </figure>
-            </div>
+          <div className="x-competitor-phones">
+            <img src={competitorOrganized} alt="Reddit's Communities page, with topics to explore and communities to join" />
+            <img src={competitorCrowded} alt="A Mastodon profile, with rows of icons at the top and bottom" />
           </div>
-        </Rise>
-
-        {/* User interviews & synthesis */}
-        <Rise className="mt-24">
-          <div className="flex w-full flex-wrap items-stretch gap-11">
-            <div className="flex w-[484px] flex-col">
-              <p className="mb-[37px] text-[20px] text-gray-2">user interviews &amp; affinity mapping</p>
-              <div className="flex w-full flex-1 flex-col justify-center gap-20 rounded-3xl bg-white px-10 py-10">
-                <div className="flex items-center gap-8">
-                  <Stat value="10" label="Interviewees" />
-                  <p className="flex-1 text-[24px]">
-                    We asked peers with &amp; without X experience to test three user flows, documenting their
-                    frustrations and critiques.
-                  </p>
-                </div>
-                {/* The board is far too dense to read at card width, so it opens full-screen. */}
-                <button
-                  type="button"
-                  onClick={() => setMapOpen(true)}
-                  className="group relative block w-full overflow-hidden rounded-xl"
-                  aria-label="Expand the affinity map"
-                >
-                  <img src={affinityMapping} alt="Affinity mapping of interview notes" className="block w-full" />
-                  <span className="absolute inset-0 flex items-center justify-center bg-black/0 transition-colors duration-200 group-hover:bg-black/40">
-                    <span className="text-[20px] text-white opacity-0 transition-opacity duration-200 group-hover:opacity-100">
-                      click to expand
-                    </span>
-                  </span>
-                </button>
-              </div>
-            </div>
-            <div className="flex w-[525px] flex-col">
-              <p className="mb-[37px] text-[20px] text-gray-2">synthesis — what should be done?</p>
-              {/* Two independent columns so each cell's rule sits directly below its own
-                  content — giving every number + description the same padding. */}
-              <div className="flex w-full items-stretch overflow-hidden rounded-3xl bg-white">
-                <div className="flex flex-1 flex-col">
-                  <InsightCell insight={insights[0]} />
-                  <InsightCell insight={insights[2]} className="border-t border-gray-2/20" />
-                </div>
-                <div className="flex flex-1 flex-col border-l border-gray-2/20">
-                  <InsightCell insight={insights[1]} />
-                  <InsightCell insight={insights[3]} className="border-t border-gray-2/20" />
-                </div>
-              </div>
-            </div>
+        </div>
+        <div className="x-competitor-notes">
+          <div>
+            <h3>Strengths</h3>
+            <p>Strong community features, customizable feeds and better content controls.</p>
           </div>
-        </Rise>
+          <div>
+            <h3>Weaknesses</h3>
+            <p>Crowded UI, confusing icons, large ads and feeds that take time to learn.</p>
+          </div>
+        </div>
 
-        {/* Redesigned info architecture — both flows render at the same px-per-unit
-            scale so their boxes read as the same size, then are cascaded within one
-            shared card the way the original design lays them out. Scrolling through
-            this section pins the card and crossfades each flow from its cluttered
-            "before" state into the simplified redesign. */}
-        <Rise className="mt-24">
-          <ScrollMorph>
-            {(progress) => (
-              <>
-                <p className="mb-[37px] text-[20px] text-gray-2">
-                  {progress < 0.5 ? 'original info architecture' : 'redesigned info architecture'}
-                </p>
-                <div className="relative h-[930px] w-full rounded-3xl bg-white">
-                  <p className="absolute left-10 top-[41.5px] text-[20px] text-gray-2">
-                    tabs under search &amp; trending
-                  </p>
-                  <div className="absolute left-[170px] top-[81.5px]">
-                    <MorphingFlowChart before={searchBefore} after={searchAfter} scale={0.65} progress={progress} />
-                  </div>
-                  <div className="absolute left-10 top-[393.5px]">
-                    <MorphingFlowChart before={menuBefore} after={menuAfter} scale={0.65} progress={progress} />
-                  </div>
-                  <p className="absolute right-10 top-[858.5px] text-[20px] text-gray-2">
-                    side navigation
-                  </p>
-                </div>
-              </>
-            )}
-          </ScrollMorph>
-        </Rise>
+        <h2>Affinity mapping</h2>
+        <p>
+          We asked 10 peers, with and without X experience, to test three user flows. Then we grouped their frustrations
+          and critiques into an affinity map.
+        </p>
+        <Expandable
+          src={affinityMap}
+          name="Affinity map"
+          alt="Affinity map of interview notes, grouped into home feed, navigation, notifications, visual UI design, lists and Grok"
+        />
+        <p>That gave us four things to do.</p>
+        <ul className="x-pairs">
+          <li>
+            <h3>Combine Lists and Communities</h3>
+            <p>And change the naming, so it&apos;s clear what they&apos;re for.</p>
+          </li>
+          <li>
+            <h3>Combine Quote and Repost</h3>
+            <p>One option, where adding a comment is up to you.</p>
+          </li>
+          <li>
+            <h3>Remove unnecessary icons</h3>
+            <p>Such as views, so there are fewer buttons in less space.</p>
+          </li>
+          <li>
+            <h3>Restructure the nav bars</h3>
+            <p>Both the side and bottom ones, with notifications moved to the corner.</p>
+          </li>
+        </ul>
 
-        {/* User personas & journey mapping — one card: who he is, then where the
-            current flow loses him, step by step. */}
-        <Rise className="mt-24">
-          <p className="mb-[37px] text-[20px] text-gray-2">user personas &amp; journey mapping</p>
-
-          <div className="w-full overflow-hidden rounded-3xl bg-white">
-            <div className="flex items-center gap-8 px-10 py-9">
-              <img
-                src={personaInformedIssac}
-                alt="Illustrated portrait of Informed Issac"
-                className="size-[104px] shrink-0 rounded-2xl object-cover"
-              />
+        <h2>User personas</h2>
+        {personas.map(({ name, photo, about, needs, journey }) => (
+          <div key={name} className="case-feature x-persona">
+            <div className="x-persona-head">
+              <img src={photo} alt={`Illustrated portrait of ${name}`} />
               <div>
-                <p className="text-[32px] leading-none">Informed Issac</p>
-                <p className="mt-3 text-[20px] text-gray-2">occasional user · {persona.meta}</p>
+                <h3>{name}</h3>
+                <p>{about}</p>
               </div>
-              <div className="ml-auto flex flex-col items-end gap-1">
-                <p className="text-[20px] text-gray-2">needs</p>
-                {persona.needs.map((n) => (
-                  <p key={n} className="text-[20px]">
-                    {n}
-                  </p>
+              <div>
+                <h3>Needs</h3>
+                <p>{needs}</p>
+              </div>
+            </div>
+            <ol>
+              {journey.map(({ step, pain, mood }) => (
+                <li key={step}>
+                  <MoodFace mood={mood} />
+                  <h3>{step}</h3>
+                  <p>{pain}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        ))}
+      </>
+    ),
+  },
+  {
+    id: 'process',
+    label: 'process',
+    heading: 'Information architecture',
+    body: (
+      <>
+        <p>We mapped every path through the parts I worked on, then cut and regrouped them.</p>
+        <div className="x-flows">
+          <XFlow
+            label="search and trending"
+            before={searchBefore}
+            after={searchAfter}
+            title="Five tabs became two"
+          >
+            News and Sports moved under Trending, instead of sitting beside it.
+          </XFlow>
+          <XFlow label="side navigation" before={menuBefore} after={menuAfter} title="Less to scan in the menu">
+            Lists, Spaces and Creator Studio came out, and Trending went in.
+          </XFlow>
+        </div>
+
+        <h2>From paper to wireframes</h2>
+        <ul className="case-rows x-rounds">
+          {rounds.map(({ stage, title, note, pictures }, i) => (
+            <li key={title}>
+              <div>
+                <h3>
+                  <span>{stage}</span>
+                  {title}
+                </h3>
+                <p>{note}</p>
+              </div>
+              <div>
+                {pictures.map(({ src, alt }) => (
+                  <img key={src} src={src} alt={alt} />
                 ))}
               </div>
-            </div>
+              {i < rounds.length - 1 && <DrawnArrow towards={i % 2 ? 'right' : 'left'} />}
+            </li>
+          ))}
+        </ul>
 
-            <div className="grid grid-cols-5 border-t border-gray-2/20">
-              {journey.map((cell, i) => (
-                <div key={i} className={`flex flex-col gap-4 px-6 py-9 ${i > 0 ? 'border-l border-gray-2/20' : ''}`}>
-                  <MoodFace mood={cell.mood} className="size-6" />
-                  <p className="text-[20px] leading-snug">{cell.step}</p>
-                  <p className="text-[20px] leading-snug text-gray-2">{cell.pain}</p>
+        <h2>A/B testing</h2>
+        <p>
+          We tested two ways to show a long list of posts. After more user interviews, we went with the view more arrows.
+        </p>
+        <div className="x-versions">
+          {versions.map(({ src, alt, title, pro, con }, i) => (
+            <section key={title} className="case-feature">
+              <img src={src} alt={alt} />
+              <div>
+                <div>
+                  <div className="x-version-label">
+                    <p className="case-label">version {i + 1}</p>
+                    {i === 0 && <span>Our pick</span>}
+                  </div>
+                  <h3>{title}</h3>
                 </div>
-              ))}
-            </div>
-          </div>
-        </Rise>
-
-        {/* Paper sketches / wireframes */}
-        <Rise className="mt-24">
-          <div className="relative h-[1120px] w-full">
-            <div className="absolute left-0 top-0 w-[504px]">
-              <p className="text-[20px] text-gray-2">paper sketches</p>
-              <div className="mt-[37px] flex gap-6">
-                <img
-                  src={sketch1}
-                  alt="Paper sketch: tabs under search"
-                  className={`w-[240px] rounded-2xl ${CARD_SHADOW}`}
-                />
-                <img
-                  src={sketch2}
-                  alt="Paper sketch: side navigation options"
-                  className={`w-[240px] rounded-2xl ${CARD_SHADOW}`}
-                />
-              </div>
-            </div>
-            <div className="absolute left-0 top-[540px] w-[504px]">
-              <p className="text-[20px] text-gray-2">mid-fi wireframes</p>
-              <div className="mt-[37px] flex gap-6">
-                <img
-                  src={midfiSidenav}
-                  alt="Mid-fidelity side navigation"
-                  className={`w-[240px] rounded-2xl ${CARD_SHADOW}`}
-                />
-                <img
-                  src={midfiTrending}
-                  alt="Mid-fidelity trending page"
-                  className={`w-[240px] rounded-2xl ${CARD_SHADOW}`}
-                />
-              </div>
-            </div>
-            <div className="absolute left-[552px] top-[270px] w-[504px]">
-              <p className="text-[20px] text-gray-2">low-fi wireframes</p>
-              <div className="mt-[37px] flex gap-6">
-                <img
-                  src={lowfiSidenav}
-                  alt="Low-fidelity side navigation"
-                  className={`w-[240px] rounded-2xl ${CARD_SHADOW}`}
-                />
-                <img
-                  src={lowfiForYou}
-                  alt="Low-fidelity for you feed"
-                  className={`w-[240px] rounded-2xl ${CARD_SHADOW}`}
-                />
-              </div>
-            </div>
-          </div>
-        </Rise>
-
-        {/* A/B testing */}
-        <Rise className="mt-24">
-          <p className="mb-[37px] text-[20px] text-gray-2">a/b testing</p>
-          <div className="relative h-[690px] w-full rounded-3xl bg-white">
-            <div className="absolute left-1/2 top-0 h-[600px] -translate-x-1/2 border-l border-gray-2/20" />
-            <div className="absolute inset-x-0 top-[600px] border-t border-gray-2/20" />
-
-            <img
-              src={version1}
-              alt="Version 1 mockup: view more arrows"
-              className={`absolute left-10 top-[68px] w-[214px] rounded-2xl ${CARD_SHADOW}`}
-            />
-            <div className="absolute left-[291px] top-7 w-[197px]">
-              <PairedVersionCard
-                number="1"
-                title="View More Arrows"
-                pros="Keeps users in control and prevents mindless scrolling"
-                cons="Adds click friction and interrupts the visual reading flow"
-              />
-            </div>
-
-            <img
-              src={version2}
-              alt="Version 2 mockup: endless scroll"
-              className={`absolute left-[568px] top-[68px] w-[214px] rounded-2xl ${CARD_SHADOW}`}
-            />
-            <div className="absolute left-[819px] top-[31px] w-[197px]">
-              <PairedVersionCard
-                number="2"
-                title="Endless Scroll"
-                pros="Maximizes feed immersion with uninterrupted browsing"
-                cons="Harder to relocate posts and can cause overload device memory"
-              />
-            </div>
-
-            <p className="absolute inset-x-0 top-[625px] text-center text-[24px]">
-              After conducting more user interviews, we went with option 1!
-            </p>
-          </div>
-        </Rise>
-
-        {/* Final product */}
-        <Rise className="mb-16 mt-24">
-          <p className="mb-[37px] text-[20px] text-gray-2">final product</p>
-          <div className="flex w-full gap-6">
-            {finalProduct.map((item, i) => (
-              <div key={i} className="min-w-0 flex-1">
-                {/* The clips are cropped tight to the phone; multiply drops the white
-                    left in its rounded corners so the phone sits right on the page */}
-                <video
-                  src={item.video}
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  style={{ aspectRatio: 524 / 1062 }}
-                  className="w-full object-contain mix-blend-multiply"
-                />
-                <div className="mt-5 text-[24px]">
-                  <p>{item.lines[0]}</p>
-                  <p className="mt-4">{item.lines[1]}</p>
+                <div>
+                  <h4>Pros</h4>
+                  <p>{pro}</p>
+                </div>
+                <div>
+                  <h4>Cons</h4>
+                  <p>{con}</p>
                 </div>
               </div>
-            ))}
-          </div>
-        </Rise>
-      </div>
+            </section>
+          ))}
+        </div>
+      </>
+    ),
+  },
+  {
+    id: 'reflection',
+    label: 'reflection',
+    heading: 'What I learned',
+    body: (
+      <>
+        <ul className="case-bullets">
+          <li>
+            <strong>Cutting is designing.</strong> Taking things out, like going from five search tabs to two, did more to
+            make X clear than adding anything new.
+          </li>
+          <li>
+            <strong>Test when unsure.</strong> This was my first time A/B testing. View more arrows and endless scroll both
+            had good arguments, so we tested them against each other with users.
+          </li>
+          <li>
+            <strong>Ask people who don&apos;t use it.</strong> Interviewing peers with and without X experience showed
+            which parts only made sense out of habit.
+          </li>
+        </ul>
+        <Photos photos={teamPhotos} label="Photo of the team" />
+      </>
+    ),
+  },
+]
 
-      {/* Portalled to <body> so the page's 66.667% zoom doesn't shrink the overlay. */}
-      {mapOpen &&
-        createPortal(
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-label="Affinity map"
-            onClick={() => setMapOpen(false)}
-            className="fixed inset-0 z-50 flex cursor-zoom-out items-center justify-center bg-black/80 p-8"
-          >
-            <img
-              src={affinityMapping}
-              alt="Affinity mapping of interview notes"
-              className="max-h-full max-w-full rounded-lg object-contain"
-            />
-          </div>,
-          document.body,
-        )}
-    </Layout>
+export default function XRedesign() {
+  return (
+    <>
+      {/* The typeface of the prototype's screens */}
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      />
+      <CaseStudy
+        title="X Redesign"
+        summary="A simpler, more intuitive X, with my work focused on Trending, side navigation and search."
+        details={details}
+        cover={cover}
+        phoneCover={phoneCover}
+        coverAlt="X logo beside a tilted phone, its new Trending screen scrolling"
+        sections={sections}
+      />
+    </>
   )
 }

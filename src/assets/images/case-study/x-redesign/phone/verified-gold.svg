@@ -1,0 +1,20 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="14.6233" height="14.6233" viewBox="0 0 14.6233 14.6233" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Verified Badge">
+<path id="Outline" d="M8.85625 2.55771L7.3115 1.06348L5.76675 2.55771L3.63907 2.2566L3.26751 4.37299L1.36914 5.38066L2.31301 7.31159L1.36914 9.24187L3.26751 10.2495L3.63907 12.3659L5.76675 12.0655L7.3115 13.5597L8.85625 12.0655L10.9839 12.3659L11.3555 10.2495L13.2539 9.24187L12.31 7.31159L13.2539 5.38066L11.3555 4.37299L10.9839 2.2566L8.85625 2.55771ZM4.14357 7.59276L6.42214 9.87133L10.1996 5.74624L9.30425 4.91737L6.3796 8.10457L5.00236 6.72733L4.14357 7.59276Z" fill-rule="evenodd" clip-rule="evenodd" fill="url(#paint0_linear_0_85)"/>
+<path id="Background" d="M8.70814 3.01343L7.31161 1.66211L5.91509 3.01343L3.99081 2.74091L3.65514 4.65522L1.93823 5.56585L2.7917 7.312L1.93823 9.05815L3.65514 9.96878L3.99081 11.8831L5.91509 11.6106L7.31161 12.9619L8.70814 11.6106L10.6324 11.8831L10.9681 9.96878L12.685 9.05815L11.8315 7.312L12.685 5.56585L10.9681 4.65522L10.6324 2.74091L8.70814 3.01343ZM4.14302 7.59317L6.42226 9.87174L10.1997 5.74665L9.30437 4.91778L6.37971 8.10498L5.00247 6.72774L4.14302 7.59317Z" fill-rule="evenodd" clip-rule="evenodd" fill="url(#paint1_linear_0_85)"/>
+<path id="Checkmark Shadow" d="M4.14286 7.59306L6.4221 9.87163L10.1776 5.77047L10.2029 5.74854L10.1996 6.67778L6.4221 10.8029L4.14286 8.52363L4.14087 7.58974L4.14419 7.59173L4.14286 7.59306Z" fill-rule="evenodd" clip-rule="evenodd" fill="#D18800"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_85" x1="2.93184" y1="1.65838" x2="12.0195" y2="14.2962" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F4E72A"/>
+<stop offset="0.539" stop-color="#CD8105"/>
+<stop offset="0.68" stop-color="#CB7B00"/>
+<stop offset="1" stop-color="#F4E72A"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_85" x1="3.55942" y1="2.25701" x2="10.875" y2="12.718" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F9E87F"/>
+<stop offset="0.406" stop-color="#E2B719"/>
+<stop offset="0.989" stop-color="#E2B719"/>
+</linearGradient>
+</defs>
+</svg>

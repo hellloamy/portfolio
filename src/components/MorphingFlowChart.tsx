@@ -1,6 +1,8 @@
 import type { FlowData } from '../data/architectureFlows'
 
 const BOX_H = 52
+/** The widest chart's, which fills the frame */
+const FULL_WIDTH = 1232
 
 type Box = {
   id: string
@@ -37,15 +39,11 @@ function edgePath(a: Box, b: Box) {
 export default function MorphingFlowChart({
   before,
   after,
-  scale,
   progress,
-  className,
 }: {
   before: FlowData
   after: FlowData
-  scale: number
   progress: number
-  className?: string
 }) {
   const t = easeInOut(clamp01(progress))
 
@@ -129,16 +127,20 @@ export default function MorphingFlowChart({
     (e, i, arr) => arr.findIndex((o) => key(o) === key(e)) === i,
   )
 
-  const width = Math.max(before.width, after.width)
-  const height = Math.max(before.height, after.height)
+  // Just the boxes, with room for their outlines, so both charts can fill their frames
+  const nodes = [...before.nodes, ...after.nodes]
+  const left = Math.min(...nodes.map((n) => n.x)) - 1
+  const top = Math.min(...nodes.map((n) => n.y)) - 1
+  const width = Math.max(...nodes.map((n) => n.x + (n.w ?? 180))) + 1 - left
+  const height = Math.max(...nodes.map((n) => n.y + BOX_H)) + 1 - top
 
   return (
     <svg
-      viewBox={`0 0 ${width} ${height}`}
-      className={`block ${className ?? ''}`}
-      style={{ width: width * scale, height: height * scale }}
+      viewBox={`${left} ${top} ${width} ${height}`}
+      // One scale for every chart, so their boxes are the same size
+      style={{ width: `calc(var(--full, 100%) * ${width / FULL_WIDTH})` }}
     >
-      <g fill="none" stroke="#fb923c" strokeWidth="1.5">
+      <g fill="none" stroke="#b9c4ca" strokeWidth="1.5">
         {allEdges.map((e) => {
           const a = boxes[e.from]
           const b = boxes[e.to]
@@ -168,9 +170,9 @@ export default function MorphingFlowChart({
               y={b.y}
               width={b.w}
               height={BOX_H}
-              rx={8}
-              fill={b.isStart ? '#dcfce7' : '#ffedd5'}
-              stroke={b.isStart ? '#4ade80' : '#fb923c'}
+              rx={10}
+              fill={b.isStart ? '#000' : '#fff'}
+              stroke={b.isStart ? '#000' : '#b9c4ca'}
               strokeWidth={1.5}
             />
             {sameLabel ? (
@@ -179,8 +181,8 @@ export default function MorphingFlowChart({
                 y={cy}
                 textAnchor="middle"
                 dominantBaseline="central"
-                fontSize={16}
-                fill="#111"
+                fontSize={18}
+                fill={b.isStart ? '#fff' : '#000'}
                 fontFamily="var(--font-sans)"
               >
                 {b.labelBefore}
@@ -192,8 +194,8 @@ export default function MorphingFlowChart({
                   y={cy}
                   textAnchor="middle"
                   dominantBaseline="central"
-                  fontSize={16}
-                  fill="#111"
+                  fontSize={18}
+                  fill={b.isStart ? '#fff' : '#000'}
                   fontFamily="var(--font-sans)"
                   opacity={1 - t}
                 >
@@ -204,8 +206,8 @@ export default function MorphingFlowChart({
                   y={cy}
                   textAnchor="middle"
                   dominantBaseline="central"
-                  fontSize={16}
-                  fill="#111"
+                  fontSize={18}
+                  fill={b.isStart ? '#fff' : '#000'}
                   fontFamily="var(--font-sans)"
                   opacity={t}
                 >

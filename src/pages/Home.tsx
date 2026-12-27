@@ -18,7 +18,7 @@ import xMotion from '../assets/images/x-card-motion.svg'
 const columns: ProjectCardProps[][] = [
   [
     { title: 'Build Change', meta: 'Fall 2026', device: 'desktop', image: buildChangeMotion, to: '/projects/build-change', shape: 'aspect-[8/7]', className: 'order-1' },
-    { title: 'X Redesign', meta: 'Spring 2026', device: 'mobile', image: xMotion, shape: 'aspect-[4/5]', className: 'order-3' },
+    { title: 'X Redesign', meta: 'Spring 2026', device: 'mobile', image: xMotion, to: '/projects/x-redesign', shape: 'aspect-[4/5]', className: 'order-3' },
   ],
   [
     { title: 'Veeza', meta: 'Fall 2026', device: 'mobile', image: veezaMotion, shape: 'aspect-[4/5]', className: 'order-2' },
