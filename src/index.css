@@ -53,7 +53,37 @@
   .bc-colors i,
   .bc-tag > span,
   .bc-button,
-  .bc-file {
+  .bc-file,
+  .bcp,
+  .bcp-nav [data-active],
+  .bcp-upload,
+  .bcp-drop,
+  .bcp-files,
+  .bcp-runs,
+  .bcp-panel,
+  .bcp-card,
+  .bcp-card > i,
+  .bci-category,
+  .bci-send,
+  .bcp-calendar,
+  .bcp-materials,
+  .bcp-materials i,
+  .bcp-calendar-head span,
+  .bcp-open,
+  .bcp-open-photo > img,
+  .bcp-open-photo > span,
+  .bcp-masks > *,
+  .bcs-table,
+  .bcs-table::after,
+  .bcs-drop,
+  .bcs-script,
+  .bcs-dialog,
+  .bcs-folder,
+  .bca-card,
+  .bca-notice,
+  .bca-google,
+  .bca-field,
+  .bca-submit {
     corner-shape: superellipse(1.3);
   }
 }
@@ -1823,6 +1853,80 @@ html[data-intro] * {
   color: #707070;
 }
 
+/* A plain bulleted list, in place of the columns */
+.case-section .case-bullets {
+  display: block;
+  max-width: 680px;
+  padding-left: 20px;
+  color: #707070;
+  list-style: disc;
+}
+
+.case-section .case-bullets li {
+  padding: 0 0 0 4px;
+  border: 0;
+}
+
+.case-section .case-bullets li + li {
+  margin-top: 12px;
+}
+
+.case-bullets strong {
+  color: #000;
+  font-weight: 700;
+}
+
+.case-section .case-goals {
+  color: #000;
+}
+
+/* A list in rows: the title on the left, what it means on the right */
+.case-section .case-rows {
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+
+.case-section .case-rows li {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 30px;
+  padding-block: 20px;
+}
+
+.case-section .case-rows li:last-child {
+  padding-bottom: 0;
+}
+
+.case-rows h3 span {
+  display: block;
+  color: #707070;
+  font-weight: 400;
+}
+
+/* A part of the solution, framed with its words underneath */
+.case-feature {
+  padding: 20px;
+  border: 1px solid rgb(118 118 118 / 0.2);
+  border-radius: calc(16px * var(--smooth));
+}
+
+.case-feature + .case-feature {
+  margin-top: 30px;
+}
+
+.case-feature .case-to-add {
+  margin-top: 16px;
+}
+
+.case-feature > div {
+  max-width: 680px;
+  margin-top: 20px;
+}
+
+.case-feature > div p {
+  color: #707070;
+}
+
 /* The photos from About, side by side in the column. On phones they scroll off the screen. */
 .case-section .about-photos {
   display: flex;
@@ -1880,11 +1984,21 @@ html[data-intro] * {
   border-radius: calc(12px * var(--smooth));
 }
 
+/* Further down a section, spaced like a title there */
+.case-section > ul + .case-screens {
+  margin-top: 72px;
+}
+
 /* The early dashboard and its issues, from BuildChangeIssues.tsx. The stage sticks while its track
    scrolls by, a step for each issue and one for the whole screen. */
 .case-screens > .issues {
   display: block;
   height: calc(var(--steps) * 45svh + 100svh);
+}
+
+/* Folded by "back to top", in SectionRail.tsx */
+.case-screens > .issues[data-skipped] {
+  height: auto;
 }
 
 .issues-stage {
@@ -2008,11 +2122,12 @@ html[data-intro] * {
       transform 0.15s;
   }
 
+  /* Comes up together with its number */
   .issues li[data-on] {
     transform: none;
     transition:
-      opacity 0.2s 0.25s,
-      transform 0.35s 0.25s cubic-bezier(0.2, 0.8, 0.3, 1.4);
+      opacity 0.15s 0.1s,
+      transform 0.3s 0.1s cubic-bezier(0.2, 0.8, 0.3, 1.4);
   }
 }
 
@@ -2122,6 +2237,1343 @@ html[data-intro] * {
   min-height: 120px;
   margin-top: 8px;
   padding: 16px;
+}
+
+/* Build Change's screens playing by themselves, from BuildChangeScreen.tsx. Sizes and colors are
+   Figma's: the screen is laid out at 1280px, then scaled to its frame. */
+.bcp {
+  height: calc(var(--height) * var(--scale) + 2px);
+  margin-top: 16px;
+  overflow: hidden;
+  border: 1px solid rgb(118 118 118 / 0.2);
+  border-radius: calc(12px * var(--smooth));
+}
+
+.bcp-screen {
+  position: relative;
+  width: 1280px;
+  height: var(--height);
+  background: #fff;
+  color: #022b25;
+  font-family: "Noto Sans", var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  white-space: nowrap;
+  transform: translateX(var(--pan)) scale(var(--scale));
+  transform-origin: 0 0;
+  transition: transform 0.7s cubic-bezier(0.45, 0, 0.2, 1);
+  /* It's only to watch: scrolling over it scrolls the page */
+  pointer-events: none;
+  user-select: none;
+}
+
+.bcp-screen img {
+  flex: none;
+  max-width: none;
+}
+
+.bcp-flip {
+  transform: scaleX(-1);
+}
+
+.bcp-nav {
+  position: absolute;
+  inset: 0 auto 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 48px;
+  width: 70px;
+  padding: 32px 0 24px;
+  background: #022b25;
+}
+
+/* The page that's open */
+.bcp-nav [data-active] {
+  width: 36px;
+  height: 36px;
+  margin: -8px;
+  padding: 8px;
+  border-radius: calc(8.8px * var(--smooth));
+  background: #2d5851;
+}
+
+.bcp-nav .bcp-avatar {
+  width: 36px;
+  height: 36px;
+  margin-top: auto;
+}
+
+.bcp-top {
+  position: absolute;
+  inset: 0 0 auto 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 70px;
+  padding: 0 24px;
+  background: #fafcff;
+  box-shadow: 0 4px 10px rgb(0 0 0 / 0.1);
+}
+
+.bcp-top p {
+  font-size: 24px;
+  line-height: 33px;
+}
+
+.bcp-queues {
+  position: absolute;
+  top: 94px;
+  left: 94px;
+  display: grid;
+  grid-template-columns: 100%;
+  gap: 24px;
+  width: 1162px;
+}
+
+.bcp-queue-head,
+.bcp-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bcp-queue-head {
+  height: 32px;
+  margin-bottom: 12px;
+}
+
+.bcp-controls {
+  margin-left: auto;
+}
+
+.bcp-screen .bc-button {
+  transition:
+    border-color 0.15s,
+    background-color 0.15s;
+}
+
+.bcp-expand {
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+}
+
+[data-expanded] .bcp-expand {
+  width: 32px;
+  height: 32px;
+}
+
+/* What opens under a button */
+.bcp-menu {
+  position: relative;
+}
+
+.bcp-calendar,
+.bcp-materials {
+  position: absolute;
+  z-index: 2;
+  top: 38px;
+  border: 1px solid #d3dfde;
+  border-radius: calc(10px * var(--smooth));
+  background: #fff;
+  box-shadow: 2px 2px 10px rgb(0 0 0 / 0.15);
+  animation: bcp-in 0.15s ease-out;
+}
+
+.bcp-calendar {
+  right: 0;
+  width: 208px;
+  /* Ends exactly at the bottom of the row's box */
+  height: 189px;
+  padding: 10px;
+}
+
+.bcp-calendar-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 22.5px;
+  padding-left: 6px;
+  font-size: 9.5px;
+  line-height: 13px;
+}
+
+.bcp-calendar-head span {
+  padding: 3.75px 7.5px;
+  border: 1px solid #d3dfde;
+  border-radius: calc(9.5px * var(--smooth));
+}
+
+.bcp-calendar-head [data-at="save"] {
+  margin: 0 -2px 0 auto;
+  border-color: #022b25;
+}
+
+.bcp-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  row-gap: 4.5px;
+  margin-top: 8px;
+  color: #000;
+  font-size: 8px;
+  line-height: 19px;
+  text-align: center;
+}
+
+.bcp-days > b {
+  color: #868685;
+  font-weight: inherit;
+}
+
+.bcp-days span span {
+  display: block;
+  width: 19px;
+  height: 19px;
+  margin-inline: auto;
+  border-radius: 50%;
+}
+
+.bcp-days [data-future] {
+  color: #9f9f9f;
+}
+
+.bcp-days [data-range="in"] {
+  background: #d3dfde;
+}
+
+.bcp-days [data-range="from"] {
+  background: linear-gradient(to right, transparent 50%, #d3dfde 50%);
+}
+
+.bcp-days [data-range="to"] {
+  background: linear-gradient(to right, #d3dfde 50%, transparent 50%);
+}
+
+.bcp-days [data-picked] span {
+  background: #022b25;
+  color: #fff;
+}
+
+.bcp-material,
+.bcp-materials {
+  width: 102px;
+}
+
+.bcp-materials {
+  left: 0;
+  height: 63px;
+}
+
+.bcp-materials span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 9px;
+}
+
+.bcp-materials i {
+  width: 13px;
+  height: 13px;
+  border: 1px solid #000;
+  border-radius: calc(2.6px * var(--smooth));
+}
+
+/* The photos */
+.bcp-panel {
+  position: relative;
+  border: 1px solid #d3dfde;
+  border-radius: calc(10px * var(--smooth));
+  background: #fff;
+}
+
+.bcp-photos {
+  display: flex;
+  gap: 16px;
+  height: 149px;
+  margin: 16px;
+  overflow: hidden;
+}
+
+[data-expanded] .bcp-photos {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  align-content: start;
+  gap: 24px 16px;
+  height: 668px;
+  margin: 0;
+  padding: 16px;
+}
+
+.bcp-card {
+  position: relative;
+  flex: none;
+  width: 195px;
+  height: 149px;
+  overflow: hidden;
+  border: 1px solid #d3dfde;
+  border-radius: calc(10px * var(--smooth));
+  font-weight: 400;
+  transition:
+    border-color 0.15s,
+    translate 0.7s cubic-bezier(0.45, 0, 0.2, 1);
+}
+
+[data-scrolled] .bcp-card {
+  translate: var(--row-end);
+}
+
+[data-expanded] .bcp-card {
+  width: auto;
+  transition: transform 0.9s cubic-bezier(0.45, 0, 0.2, 1);
+}
+
+/* The grid is --grid px tall in a 668px panel. The bar keeps to the same share of its 636px track. */
+[data-down] .bcp-card {
+  transform: translateY(calc((668 - var(--grid)) * 1px));
+}
+
+.bcp-thumb {
+  position: absolute;
+  top: 16px;
+  right: 5px;
+  width: 5px;
+  height: calc(636px * 668 / var(--grid));
+  border-radius: 3px;
+  background: #d9d9d9;
+  transition: transform 0.9s cubic-bezier(0.45, 0, 0.2, 1);
+}
+
+[data-down] .bcp-thumb {
+  transform: translateY(calc(636px * (1 - 668 / var(--grid))));
+}
+
+.bcp-card > img {
+  width: 100%;
+  height: 115px;
+  object-fit: cover;
+}
+
+.bcp-card > span {
+  display: flex;
+  align-items: center;
+  gap: 4.5px;
+  height: 32px;
+  padding: 0 10px;
+}
+
+.bcp-card > span .bcp-avatar {
+  width: 18px;
+  height: 18px;
+  margin-left: auto;
+}
+
+/* The checkbox */
+.bcp-card > i {
+  position: absolute;
+  top: 9px;
+  left: 9px;
+  width: 25px;
+  height: 25px;
+  border: 1.5px solid #022b25;
+  border-radius: calc(5px * var(--smooth));
+  background: #fff;
+}
+
+.bcp-card > i img {
+  margin: -1.5px;
+}
+
+.bcp-card[data-selected] {
+  border-color: #000;
+}
+
+/* Over the photo, to make the border 1.5px */
+.bcp-card[data-selected]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 0.5px #000;
+}
+
+.bcp-scroll {
+  position: absolute;
+  top: calc(50% - 12px);
+  right: -5px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+}
+
+.bcp-scroll.is-left {
+  right: auto;
+  left: -5px;
+}
+
+/* The picture has room for its shadow around the circle */
+.bcp-scroll img {
+  margin: -4px;
+}
+
+.bcp-scroll .bcp-flip {
+  margin-left: -6px;
+}
+
+/* An open photo */
+.bcp-overlay {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 100px;
+  background: rgb(0 0 0 / 0.45);
+  backdrop-filter: blur(2px);
+  animation: bcp-in 0.2s ease-out;
+}
+
+/* Phones pan the screen, and the blur would cut the overlay short on the way */
+@media (max-width: 767px) {
+  .bcp-overlay {
+    backdrop-filter: none;
+  }
+}
+
+.bcp-step {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+}
+
+.bcp-step .bcp-flip {
+  margin-left: -4px;
+}
+
+.bcp-open {
+  width: 804px;
+  padding: 16px;
+  border-radius: calc(20px * var(--smooth));
+  background: #fff;
+}
+
+.bcp-open-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.bcp-open-photo {
+  position: relative;
+  margin-block: 16px;
+}
+
+.bcp-open-photo > img {
+  width: 100%;
+  height: 450px;
+  border-radius: calc(15.5px * var(--smooth));
+  object-fit: cover;
+}
+
+.bcp-open-photo > span {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  padding: 7px 10px;
+  border-radius: calc(10px * var(--smooth));
+  background: #fff;
+  color: #000;
+}
+
+.bcp-open-photo > i {
+  position: absolute;
+  right: 16px;
+  bottom: 18px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.bcp-masks {
+  display: flex;
+  gap: 23px;
+  margin-bottom: 4px;
+  padding-bottom: 9px;
+  overflow: scroll hidden;
+}
+
+.bcp-masks::-webkit-scrollbar {
+  height: 3px;
+}
+
+.bcp-masks::-webkit-scrollbar-thumb {
+  border-radius: 2px;
+  background: #d9d9d9;
+}
+
+.bcp-masks > * {
+  flex: none;
+  width: 142px;
+  height: 100px;
+  border-radius: calc(10px * var(--smooth));
+  background: #d9d9d9;
+}
+
+.bcp-masks > img {
+  border: 2px solid #5f5fbc;
+  object-fit: cover;
+}
+
+.bcp-open-foot {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.bcp-open-foot > .bcp-avatar {
+  width: 16px;
+  height: 16px;
+}
+
+.bcp-open-foot p {
+  color: #585858;
+}
+
+.bcp-open-foot > span:not(.bc-button) {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 25px;
+  padding: 0 2px;
+  margin: 0 11px 0 auto;
+  border-bottom: 1px solid #022b25;
+}
+
+/* Validation runs, from BuildChangeRuns.tsx: uploads on the left, the queues on the right */
+.bcp-upload,
+.bcp-runs {
+  position: absolute;
+  top: 94px;
+  height: 714px;
+  padding: 15px;
+  border: 1px solid #d3dfde;
+  border-radius: calc(20px * var(--smooth));
+}
+
+.bcp-upload {
+  left: 94px;
+  width: 480px;
+  color: #9f9f9f;
+  font-size: 16px;
+  line-height: 22px;
+}
+
+.bcp-drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 322px;
+  border: 2px dashed #d3dfde;
+  border-radius: calc(10px * var(--smooth));
+}
+
+.bcp-drop b {
+  margin-block: 10px;
+  color: #022b25;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 27px;
+}
+
+/* Makes room for the message under it */
+.bcp-drop[data-over] {
+  height: 302px;
+}
+
+.bcp-upload > p {
+  margin: 10px 0 -6px;
+  color: #7a1c1a;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.bcp-files {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+  height: 296px;
+  margin-block: 16px;
+  padding: 15px;
+  border: 1px solid #d3dfde;
+  border-radius: calc(10px * var(--smooth));
+}
+
+.bcp-files:not(:has(.bc-file)) {
+  place-content: center;
+}
+
+.bcp-files .bc-file + .bc-file {
+  margin: 0;
+}
+
+.bcp-files .bc-file {
+  color: #022b25;
+  animation: bcp-in 0.2s ease-out;
+}
+
+.bcp-screen [data-spins] {
+  animation: bcp-spin 1s linear infinite;
+}
+
+.bcp-upload-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 16px;
+}
+
+.bcp-upload-buttons .bc-button {
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.bcp-upload-buttons .bc-button:not(.is-pressed) {
+  color: #000;
+}
+
+.bcp-runs {
+  left: 590px;
+  width: 668px;
+}
+
+/* The dashboard's queues without their panels, so all three fit */
+.bcp-runs > div {
+  display: grid;
+  grid-template-columns: 100%;
+  align-content: space-between;
+  height: 100%;
+}
+
+.bcp-runs .bcp-panel {
+  border: 0;
+}
+
+.bcp-runs .bcp-photos {
+  margin: 0;
+}
+
+/* On the edge of the panel around all three */
+.bcp-runs .bcp-scroll {
+  right: -20px;
+}
+
+.bcp-runs .bcp-card {
+  animation: bcp-in 0.4s ease-out;
+}
+
+.bcp-cursor {
+  position: absolute;
+  z-index: 4;
+  top: 0;
+  left: 0;
+  /* The arrow's tip is on the spot */
+  margin: -2px 0 0 -2px;
+  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.3));
+  transition: translate 0.7s cubic-bezier(0.45, 0, 0.2, 1);
+}
+
+.bcp-cursor[data-quick] {
+  transition-duration: 0.35s;
+}
+
+.bcp-cursor svg {
+  transform-origin: 2px 2px;
+}
+
+.bcp-cursor[data-clicked] svg {
+  animation: bcp-click 0.25s ease-out;
+}
+
+@keyframes bcp-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes bcp-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes bcp-click {
+  from {
+    transform: scale(0.8);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bcp-cursor {
+    display: none;
+  }
+}
+
+/* The postprocessing scripts, from BuildChangeScripts.tsx */
+.bcs {
+  position: absolute;
+  inset: 0 0 0 70px;
+  overflow: hidden;
+  background: #fff;
+}
+
+/* The page scrolls under it */
+.bcp-top:has(+ .bcs) {
+  z-index: 1;
+}
+
+.bcs-categories {
+  position: absolute;
+  top: 94px;
+  left: 24px;
+  display: grid;
+  gap: 24px;
+  width: 1162px;
+  transition:
+    width 0.45s cubic-bezier(0.45, 0, 0.2, 1),
+    transform 0.8s cubic-bezier(0.45, 0, 0.2, 1);
+}
+
+/* Beside the panel */
+.bcs-categories[data-narrow] {
+  width: 802px;
+}
+
+/* The two more scripts are 90px */
+.bcs-categories[data-down] {
+  transform: translateY(-90px);
+}
+
+.bcs-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 32px;
+  margin-bottom: 12px;
+}
+
+.bcs-head p {
+  margin-right: 10px;
+  font-size: 16px;
+  line-height: 22px;
+}
+
+.bcs-expand {
+  margin-left: auto;
+  rotate: -90deg;
+  transition: rotate 0.3s ease-out;
+}
+
+.bcs-expand[data-open] {
+  rotate: 0deg;
+}
+
+/* The heading and six rows, less the last one's line */
+.bcs-table {
+  position: relative;
+  height: 309px;
+  overflow: hidden;
+  border-radius: calc(10px * var(--smooth));
+  background: #fff;
+  transition: height 0.45s cubic-bezier(0.45, 0, 0.2, 1);
+}
+
+.bcs-table[data-expanded] {
+  height: 399px;
+}
+
+/* Outlines the white part, under the 40px heading. It's drawn over the rows, so they don't move. */
+.bcs-table::after {
+  content: "";
+  position: absolute;
+  inset: 40px 0 0;
+  border: 1px solid #d3dfde;
+  border-top: 0;
+  border-radius: 0 0 calc(10px * var(--smooth)) calc(10px * var(--smooth));
+}
+
+.bcs-row {
+  display: grid;
+  grid-template-columns: 65px 1fr 83px 113px 22px;
+  align-items: center;
+  height: 45px;
+  padding: 0 18px;
+  border-bottom: 1px solid #d3dfde;
+  transition: background-color 0.2s;
+}
+
+.bcs-row:first-child {
+  height: 40px;
+  border: 0;
+  background: #022b25;
+  color: #fff;
+}
+
+.bcs-row[data-editing] {
+  background: #e9edef;
+}
+
+.bcs-row:not(:first-child) > * {
+  animation: bcp-in 0.4s ease-out;
+}
+
+.bcs-row > span {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.bcs-row > img:last-child {
+  margin-left: 6px;
+}
+
+.bcs-panel {
+  position: absolute;
+  inset: 70px 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 360px;
+  padding: 24px 24px 24px 23px;
+  border-left: 1px solid #d3dfde;
+  background: #fff;
+  visibility: hidden;
+  transform: translateX(100%);
+  transition:
+    transform 0.45s cubic-bezier(0.45, 0, 0.2, 1),
+    visibility 0.45s;
+}
+
+.bcs-panel[data-open] {
+  visibility: visible;
+  transform: none;
+}
+
+.bcs-drop {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  height: 240px;
+  padding-top: 71px;
+  border: 2px dashed #d3dfde;
+  border-radius: calc(10px * var(--smooth));
+}
+
+.bcs-drop p {
+  margin: 4px 0;
+  font-size: 16px;
+  line-height: 22px;
+}
+
+.bcs-drop span,
+.bcs-script {
+  color: #9f9f9f;
+}
+
+/* The panel's gap spaces them, not .bc-file's margin */
+.bcs-panel > .bc-file.bc-file {
+  flex: none;
+  gap: 10px;
+  height: 56px;
+  margin: 0;
+  animation: bcp-in 0.2s ease-out;
+}
+
+.bcs-panel .bc-file p {
+  margin-left: 10px;
+}
+
+.bcs-panel .bc-file span {
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.bcs-script {
+  flex: 1;
+  padding: 10px;
+  border: 2px solid #d3dfde;
+  border-radius: calc(10px * var(--smooth));
+}
+
+.bcs-script span {
+  display: inline-block;
+  color: #022b25;
+}
+
+.bcs-script [data-typing] {
+  animation: bcs-type 1.2s steps(41);
+}
+
+@keyframes bcs-type {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+.bcs-buttons {
+  display: flex;
+  flex: none;
+  justify-content: flex-end;
+  gap: 16px;
+}
+
+.bcs-buttons .bc-button {
+  height: 38px;
+  border-radius: calc(10px * var(--smooth));
+  font-size: 16px;
+  line-height: 22px;
+}
+
+/* Lighter than an open photo's */
+.bcs-overlay {
+  background: rgb(0 0 0 / 0.1);
+}
+
+.bcs-dialog {
+  width: 418.7px;
+  padding: 24px;
+  border: 0.83px solid #d3dfde;
+  border-radius: calc(16.6px * var(--smooth));
+  background: #fff;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 19px;
+}
+
+.bcs-dialog p {
+  font-weight: 500;
+}
+
+.bcs-dialog > p {
+  margin-bottom: 4px;
+  font-size: 16px;
+  line-height: 22px;
+}
+
+.bcs-dialog span:not(.bc-button) {
+  display: block;
+  color: #9f9f9f;
+}
+
+.bcs-folder {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 72px;
+  margin: 16px 0;
+  padding: 0 14px;
+  border: 1px solid #022b25;
+  border-radius: calc(10px * var(--smooth));
+}
+
+.bcs-folder p {
+  margin-bottom: 4px;
+}
+
+.bcs-dialog > div:last-child {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.bcs-dialog .bc-button {
+  gap: 8.3px;
+  height: 34.7px;
+  border-width: 0.83px;
+  border-radius: calc(10px * var(--smooth));
+  font-weight: 500;
+}
+
+.bcs-dialog .bc-button[data-kind] {
+  height: 33px;
+  border: 0;
+  background: #0a5e2e;
+}
+
+.bcs-dialog .bc-button[data-kind='delete'] {
+  background: #7a1c1a;
+}
+
+/* Where the cursor waits, over nothing it could click */
+.bcs > i {
+  position: absolute;
+  top: 470px;
+  left: 605px;
+}
+
+/* Logging in, from BuildChangeAuth.tsx: a card over the rice terraces */
+.bca {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.bca-terraces {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1280px;
+  height: 879px;
+  object-fit: cover;
+}
+
+.bca::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: rgb(0 0 0 / 0.27);
+}
+
+.bca-card {
+  position: relative;
+  z-index: 1;
+  padding: 50px;
+  border-radius: calc(20px * var(--smooth));
+  background: #fff;
+  text-align: center;
+  white-space: normal;
+  animation: bcp-in 0.25s ease-out;
+}
+
+.bca-title {
+  color: #000;
+  font-size: 24px;
+  line-height: 33px;
+}
+
+.bca-lead {
+  font-size: 20px;
+  line-height: 27px;
+}
+
+.bca-small {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 19px;
+}
+
+.bca-login {
+  width: 588px;
+}
+
+.bca-login > img {
+  width: 167.4px;
+  height: 65.3px;
+  margin: 0 auto;
+}
+
+.bca-login > .bca-lead {
+  height: 26px;
+  margin-bottom: 24px;
+}
+
+.bca-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid #d9870c;
+  border-radius: calc(10px * var(--smooth));
+  background: #fbefd2;
+  color: #d9870c;
+  font-size: 16px;
+  line-height: 22px;
+  text-align: left;
+}
+
+.bca-notice b {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 700;
+}
+
+/* The error pushes the card open */
+.bca-failed {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.3s cubic-bezier(0.45, 0, 0.2, 1),
+    opacity 0.3s;
+}
+
+.bca-failed[data-open] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.bca-failed > div {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.bca-failed .bca-notice {
+  margin-top: 16px;
+  border-color: #7a1c1a;
+  background: rgb(233 108 105 / 0.2);
+  color: #7a1c1a;
+}
+
+.bca-google {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15.3px;
+  height: 63.8px;
+  margin: 24px 0 16px;
+  border: 0.9px solid #a8a8a8;
+  border-radius: calc(10px * var(--smooth));
+  font-size: 20px;
+  line-height: 27px;
+}
+
+.bca-google img {
+  width: 30px;
+  height: 30px;
+}
+
+.bca-google span {
+  width: 203.4px;
+}
+
+.bca-small + .bca-small {
+  margin-top: 10px;
+}
+
+.bca-small span {
+  color: #0043ff;
+}
+
+.bca-request {
+  width: 623px;
+  border: 0.84px solid #d3dfde;
+  text-align: left;
+}
+
+/* A little below the middle, as in Figma */
+.bca-submitted {
+  width: 572px;
+  height: 208px;
+  padding: 56px 50px;
+  border: 1px solid #d3dfde;
+  translate: 0 23px;
+}
+
+.bca-title + .bca-small {
+  margin-top: 16px;
+  color: #9f9f9f;
+}
+
+.bca-submitted > .bca-small {
+  margin-top: 23px;
+}
+
+.bca-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 20.2px;
+  margin: 40px 0;
+  color: #9f9f9f;
+}
+
+.bca-fields > div:last-child {
+  grid-column: 1 / -1;
+}
+
+.bca-fields b {
+  color: #7a1c1a;
+  font-weight: 500;
+}
+
+.bca-field {
+  display: flex;
+  align-items: center;
+  height: 35.3px;
+  margin-top: 8.4px;
+  padding: 0 10px;
+  border: 0.84px solid #d6d6d6;
+  border-radius: calc(8.4px * var(--smooth));
+  color: #022b25;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 19px;
+}
+
+.bca-field span {
+  animation: bcs-type 0.5s;
+}
+
+.bca-submit {
+  display: block;
+  width: max-content;
+  padding: 7px 10px;
+  border-radius: calc(10px * var(--smooth));
+  background: #022b25;
+  box-shadow: 3.4px 3.4px 4.2px rgb(0 0 0 / 0.1);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 19px;
+}
+
+.bca-checking {
+  width: 440px;
+}
+
+.bca-checking > .bca-title {
+  color: #3e3e3e;
+}
+
+.bca-checking > .bca-lead {
+  margin: 10px 0 30px;
+  color: #9f9f9f;
+}
+
+.bca-checking > img {
+  margin: 0 auto;
+  animation: bcp-spin 1s linear infinite;
+}
+
+.bca-back {
+  position: absolute;
+  z-index: 1;
+  top: 36px;
+  left: 36px;
+  width: 36px;
+  height: 36px;
+}
+
+/* Image sort, from BuildChangeSort.tsx: categories on the left, photos on the right */
+.bci {
+  position: absolute;
+  inset: 70px 0 0 70px;
+}
+
+.bcp-top:has(+ .bci) {
+  z-index: 1;
+}
+
+.bci-panel {
+  position: absolute;
+  inset: 0 auto 0 0;
+  display: flex;
+  flex-direction: column;
+  width: 334px;
+  padding: 24px;
+  border-right: 1px solid #d3dfde;
+  background: #fff;
+}
+
+.bci-heading {
+  color: #000;
+  font-size: 20px;
+  line-height: 27px;
+}
+
+.bci-panel .bci-heading {
+  margin-bottom: 16px;
+}
+
+.bci > .bci-heading {
+  position: absolute;
+  top: 24px;
+  left: 358px;
+}
+
+.bci-category {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: calc(10px * var(--smooth));
+  transition: background-color 0.15s;
+}
+
+.bci-category > span {
+  margin-left: auto;
+  color: #9f9f9f;
+}
+
+.bci-category[data-on] {
+  background: #e9edef;
+}
+
+.bci-category[data-on] > span {
+  color: inherit;
+}
+
+.bci-send {
+  margin-top: auto;
+  padding: 10px;
+  border-radius: calc(10px * var(--smooth));
+  background: #022b25;
+  color: #fff;
+  text-align: center;
+}
+
+.bci-photos {
+  position: absolute;
+  top: 67px;
+  left: 358px;
+}
+
+.bci-photos .bcp-card {
+  position: absolute;
+  background: #fff;
+  transition:
+    border-color 0.15s,
+    opacity 0.3s,
+    translate 0.7s cubic-bezier(0.45, 0, 0.2, 1) 0.15s;
+}
+
+.bci-photos [data-gone] {
+  opacity: 0;
+}
+
+.bci-photos [data-unsorted] {
+  color: #5f6e6b;
+}
+
+/* How long a photo has waited, with a dot that's redder the longer it's been */
+.bci-wait {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: auto;
+  color: #022b25;
+}
+
+.bci-wait::before {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--wait);
+  content: "";
 }
 
 /* Build Change's design system, from BuildChangeSystem.tsx. Sizes and colors are Figma's. */
@@ -2496,8 +3948,13 @@ html[data-intro] * {
     line-height: 31px;
   }
 
-  .case-section ul {
+  .case-section ul,
+  .case-section .case-rows li {
     grid-template-columns: 1fr;
+  }
+
+  .case-section .case-rows li {
+    gap: 4px;
   }
 
   .case-section .about-photos {

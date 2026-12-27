@@ -47,6 +47,9 @@ const ZOOM = 1.6
 /** Phones show the screen much smaller */
 const PHONE_ZOOM = 2.4
 const PHONE = '(max-width: 767px)'
+/** The least time a note stays up the first time through, in ms, however fast the scroll */
+const HOLD = 900
+const SCROLL_KEYS = [' ', 'PageDown', 'ArrowDown']
 
 /** Zoomed in on a spot, without showing past the screen's edges. Offsets are in percent of the frame. */
 function viewOf(zoom: number, issue?: (typeof issues)[number]) {
@@ -56,7 +59,7 @@ function viewOf(zoom: number, issue?: (typeof issues)[number]) {
 }
 
 /** The early dashboard, which stays put while the page scrolls through what was wrong with it: each
-    issue's number and note pop up in turn. `titles` stay put above it. Styled by .issues in index.css. */
+    issue's number and note pop up in turn. A fast scroll waits for each one. `titles` stay put above it. Styled by .issues in index.css. */
 export default function BuildChangeIssues({ titles }: { titles: ReactNode }) {
   const track = useRef<HTMLDivElement>(null)
   const stage = useRef<HTMLDivElement>(null)
@@ -65,7 +68,41 @@ export default function BuildChangeIssues({ titles }: { titles: ReactNode }) {
   const [zoom, setZoom] = useState(ZOOM)
 
   useEffect(() => {
+    /** The first issue not yet read, and when its note came up */
+    let next = 0
+    let since: number | null = null
+    /** Whether the reader is scrolling by hand. Links and the scrollbar go straight past. */
+    let byHand = false
+    const onHand = (e: Event) => {
+      if (!(e instanceof KeyboardEvent) || SCROLL_KEYS.includes(e.key)) byHand = true
+    }
+    const onJump = () => {
+      byHand = false
+    }
+
+    /** Keeps the page from passing an unread issue. The stage is stuck, so the wait doesn't show. */
+    const hold = () => {
+      const outer = track.current!.getBoundingClientRect()
+      const { height } = stage.current!.getBoundingClientRect()
+      const stepLength = (outer.height - height) / (issues.length + 1)
+      const travelled = parseFloat(getComputedStyle(stage.current!).top) - outer.top
+      while (next < issues.length && travelled >= stepLength * (next + 1)) {
+        since ??= performance.now()
+        const over = travelled - stepLength * (next + 1.5) // halfway through its step
+        if (over <= 1) return
+        if (byHand && performance.now() - since < HOLD) {
+          window.scrollTo({ top: window.scrollY - over, behavior: 'instant' })
+          return
+        }
+        next += 1
+        since = null
+      }
+    }
+
     const update = () => {
+      // Holds still while "back to top" has it folded, in SectionRail.tsx
+      if ('skipped' in track.current!.dataset) return
+      hold()
       setZoom(window.matchMedia(PHONE).matches ? PHONE_ZOOM : ZOOM)
       const outer = track.current!.getBoundingClientRect()
       const inner = stage.current!.getBoundingClientRect()
@@ -76,16 +113,26 @@ export default function BuildChangeIssues({ titles }: { titles: ReactNode }) {
     update()
     window.addEventListener('scroll', update, { passive: true })
     window.addEventListener('resize', update)
+    window.addEventListener('wheel', onHand, { passive: true })
+    window.addEventListener('touchmove', onHand, { passive: true })
+    window.addEventListener('keydown', onHand)
+    window.addEventListener('pointerdown', onJump)
+    window.addEventListener('click', onJump)
     return () => {
       window.removeEventListener('scroll', update)
       window.removeEventListener('resize', update)
+      window.removeEventListener('wheel', onHand)
+      window.removeEventListener('touchmove', onHand)
+      window.removeEventListener('keydown', onHand)
+      window.removeEventListener('pointerdown', onJump)
+      window.removeEventListener('click', onJump)
     }
   }, [])
 
   const { scale, x, y } = viewOf(zoom, issues[active])
 
   return (
-    <div ref={track} className="issues" style={{ '--steps': issues.length + 1 } as CSSProperties}>
+    <div ref={track} className="issues" data-skippable style={{ '--steps': issues.length + 1 } as CSSProperties}>
       <div ref={stage} className="issues-stage">
         {titles}
         <div className="issues-view">

@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="63" height="63" viewBox="0 0 63 63" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Circular Progress Indicator">
+<path id="Progress bar" d="M55.125 31.5C55.125 44.5477 44.5477 55.125 31.5 55.125C18.4523 55.125 7.875 44.5477 7.875 31.5C7.875 18.4523 18.4523 7.875 31.5 7.875C44.5477 7.875 55.125 18.4523 55.125 31.5ZM13.0725 31.5C13.0725 41.6772 21.3228 49.9275 31.5 49.9275C41.6772 49.9275 49.9275 41.6772 49.9275 31.5C49.9275 21.3228 41.6772 13.0725 31.5 13.0725C21.3228 13.0725 13.0725 21.3228 13.0725 31.5Z" fill="#0B493F" fill-opacity="0.3"/>
+<path id="Progress bar_2" d="M31.5 7.875C34.6025 7.875 37.6746 8.48608 40.5409 9.67335C43.4072 10.8606 46.0116 12.6008 48.2054 14.7946C50.3992 16.9884 52.1394 19.5928 53.3267 22.4591C54.5139 25.3254 55.125 28.3975 55.125 31.5H49.9275C49.9275 29.0801 49.4509 26.6838 48.5248 24.4481C47.5987 22.2124 46.2414 20.1809 44.5302 18.4698C42.8191 16.7586 40.7876 15.4013 38.5519 14.4752C36.3162 13.5491 33.9199 13.0725 31.5 13.0725V7.875Z" fill="url(#paint0_linear_0_15)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_15" x1="7.875" y1="31.5" x2="55.125" y2="31.5" gradientUnits="userSpaceOnUse">
+<stop stop-color="#0A5E2E"/>
+<stop offset="0.2" stop-color="#12A970"/>
+<stop offset="0.4" stop-color="#48FF6F"/>
+<stop offset="0.6" stop-color="#3D80CD"/>
+<stop offset="0.8" stop-color="#0043FF"/>
+<stop offset="1" stop-color="#0000FF"/>
+</linearGradient>
+</defs>
+</svg>

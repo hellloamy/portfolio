@@ -59,96 +59,88 @@ const files = [
 ]
 
 /** Build Change's design system, from its Figma file. The buttons are pictures of each state, so
-    they don't do anything. Styled by .bc- in index.css. */
+    they don't do anything. Needs Noto Sans, which BuildChange.tsx loads. Styled by .bc- in index.css. */
 export default function BuildChangeSystem() {
   return (
-    <>
-      {/* The product's typeface, which only this needs */}
-      <link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500&display=swap"
-      />
-
-      <div className="bc-board">
-        <div className="bc-type">
-          <h3>Type</h3>
-          <p className="bc-aa">
-            Aa <span>Noto Sans</span>
+    <div className="bc-board">
+      <div className="bc-type">
+        <h3>Type</h3>
+        <p className="bc-aa">
+          Aa <span>Noto Sans</span>
+        </p>
+        {type.map(({ name, style, size, weight }) => (
+          <p key={name}>
+            <span style={{ fontSize: size, fontWeight: weight }}>{name}</span>
+            {style}
           </p>
-          {type.map(({ name, style, size, weight }) => (
-            <p key={name}>
-              <span style={{ fontSize: size, fontWeight: weight }}>{name}</span>
-              {style}
-            </p>
-          ))}
-        </div>
+        ))}
+      </div>
 
-        <div className="bc-colors">
-          {colors.map(({ group, swatches }) => (
-            <div key={group}>
-              <h3>{group}</h3>
-              <ol>
-                {swatches.map(([name, hex]) => (
-                  <li key={hex}>
-                    <i style={{ background: hex }} />
-                    {name}
-                    <span>{hex}</span>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          ))}
-        </div>
-
-        <div>
-          <h3>Status tags</h3>
-          <div className="bc-row">
-            {tags.map(({ name, color }) => (
-              <span key={name} className="bc-tag" style={{ color }}>
-                <span>{name}</span>
-                10
-              </span>
-            ))}
+      <div className="bc-colors">
+        {colors.map(({ group, swatches }) => (
+          <div key={group}>
+            <h3>{group}</h3>
+            <ol>
+              {swatches.map(([name, hex]) => (
+                <li key={hex}>
+                  <i style={{ background: hex }} />
+                  {name}
+                  <span>{hex}</span>
+                </li>
+              ))}
+            </ol>
           </div>
-        </div>
+        ))}
+      </div>
 
-        <div className="bc-files">
-          <h3>File upload</h3>
-          {files.map(({ status, color, icon, canRetry }) => (
-            <div key={status} className="bc-file">
-              <img src={icon} alt="" />
-              <p>
-                file_name.png
-                <span style={{ color }}>{status}</span>
-              </p>
-              {canRetry && <img src={retry} alt="Retry" />}
-              <img src={close} alt="Remove" />
-            </div>
+      <div>
+        <h3>Status tags</h3>
+        <div className="bc-row">
+          {tags.map(({ name, color }) => (
+            <span key={name} className="bc-tag" style={{ color }}>
+              <span>{name}</span>
+              10
+            </span>
           ))}
-        </div>
-
-        <div>
-          <h3>Buttons</h3>
-          <div className="bc-row">
-            <span className="bc-button">
-              Multiselect <img src={multiselect} alt="" />
-            </span>
-            <span className="bc-button is-hover">
-              Multiselect <img src={multiselect} alt="" />
-            </span>
-            <span className="bc-button is-pressed">
-              Multiselect <img src={multiselectPressed} alt="" />
-            </span>
-          </div>
-          <div className="bc-row">
-            <span className="bc-button bc-download is-pressed">Download</span>
-            <span className="bc-button bc-download is-hover">Download</span>
-            <span className="bc-button bc-download is-muted">Download</span>
-            <img src={expand} alt="Expand" />
-            <img src={expandPressed} alt="Expand, pressed" />
-          </div>
         </div>
       </div>
-    </>
+
+      <div className="bc-files">
+        <h3>File upload</h3>
+        {files.map(({ status, color, icon, canRetry }) => (
+          <div key={status} className="bc-file">
+            <img src={icon} alt="" />
+            <p>
+              file_name.png
+              <span style={{ color }}>{status}</span>
+            </p>
+            {canRetry && <img src={retry} alt="Retry" />}
+            <img src={close} alt="Remove" />
+          </div>
+        ))}
+      </div>
+
+      <div>
+        <h3>Buttons</h3>
+        <div className="bc-row">
+          <span className="bc-button">
+            Multiselect <img src={multiselect} alt="" />
+          </span>
+          <span className="bc-button is-hover">
+            Multiselect <img src={multiselect} alt="" />
+          </span>
+          <span className="bc-button is-pressed">
+            Multiselect <img src={multiselectPressed} alt="" />
+          </span>
+        </div>
+        <div className="bc-row">
+          <span className="bc-button bc-download is-pressed">Download</span>
+          <span className="bc-button bc-download is-hover">Download</span>
+          <span className="bc-button bc-download is-muted">Download</span>
+          <img src={expand} alt="Expand" />
+          <img src={expandPressed} alt="Expand, pressed" />
+        </div>
+      </div>
+    </div>
   )
 }
