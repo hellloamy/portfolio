@@ -1876,8 +1876,37 @@ html[data-intro] * {
   font-weight: 700;
 }
 
-.case-section .case-goals {
-  color: #000;
+/* The question on the left, its answers on the right, framed like the features */
+.case-goals {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+  margin-top: 16px;
+  padding: 40px;
+  border: 1px solid rgb(118 118 118 / 0.2);
+  border-radius: calc(16px * var(--smooth));
+}
+
+.case-section .case-goals h2 {
+  margin: 0;
+}
+
+.case-section .case-goals ul {
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.case-section .case-goals li {
+  padding-top: 0;
+  border: 0;
+}
+
+.case-goals li p {
+  text-wrap: balance;
+}
+
+.case-goals li span {
+  white-space: nowrap;
 }
 
 /* A list in rows: the title on the left, what it means on the right */
@@ -3955,6 +3984,12 @@ html[data-intro] * {
 
   .case-section .case-rows li {
     gap: 4px;
+  }
+
+  .case-goals {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 20px;
   }
 
   .case-section .about-photos {

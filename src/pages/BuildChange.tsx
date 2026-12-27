@@ -120,6 +120,28 @@ const sections: CaseSection[] = [
     ),
   },
   {
+    id: 'goals',
+    label: 'goals',
+    // The heading goes in the box, so only the label sits above it
+    body: (
+      <div className="case-goals">
+        <h2>How might we help Build&nbsp;Change trust the model?</h2>
+        <ul>
+          <li>
+            <h3>Make it understandable</h3>
+            <p>
+              So admins can see how a photo got its go or <span>no-go</span> result.
+            </p>
+          </li>
+          <li>
+            <h3>Make it adjustable</h3>
+            <p>So admins can test the model on their own photos and change how it sorts them.</p>
+          </li>
+        </ul>
+      </div>
+    ),
+  },
+  {
     id: 'design',
     label: 'solution',
     heading: 'Main features',
@@ -151,22 +173,6 @@ const sections: CaseSection[] = [
         <h2>Design system</h2>
         <BuildChangeSystem />
       </>
-    ),
-  },
-  {
-    id: 'goals',
-    label: 'goals',
-    heading: 'How might we help Build Change trust the model?',
-    body: (
-      <ul className="case-bullets case-goals">
-        <li>
-          <strong>Make it understandable</strong>, so admins can see how a photo got its go or no-go result.
-        </li>
-        <li>
-          <strong>Make it adjustable</strong>, so admins can test the model on their own photos and change how it sorts
-          them.
-        </li>
-      </ul>
     ),
   },
   {
