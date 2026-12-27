@@ -71,7 +71,6 @@
   .bcp-calendar-head span,
   .bcp-open,
   .bcp-open-photo > img,
-  .bcp-open-photo > span,
   .bcp-masks > *,
   .bcs-table,
   .bcs-table::after,
@@ -2733,10 +2732,10 @@ html[data-intro] * {
 
 .bcp-open-photo > span {
   position: absolute;
-  top: 14px;
+  top: 16px;
   left: 16px;
   padding: 7px 10px;
-  border-radius: calc(10px * var(--smooth));
+  border-radius: 100px;
   background: #fff;
   color: #000;
 }
@@ -2779,8 +2778,13 @@ html[data-intro] * {
 }
 
 .bcp-masks > img {
-  border: 2px solid #5f5fbc;
+  border: 1px solid #d3dfde; /* the masks' white would run into the background */
   object-fit: cover;
+}
+
+/* The photo itself, which is the one shown large */
+.bcp-masks > img:first-child {
+  border: 2px solid #5f5fbc;
 }
 
 .bcp-open-foot {

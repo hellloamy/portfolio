@@ -2,6 +2,11 @@ import checked from '../assets/images/case-study/build-change/checked-small.svg'
 import chevron from '../assets/images/case-study/build-change/chevron.svg'
 import close from '../assets/images/case-study/build-change/close-large.svg'
 import download from '../assets/images/case-study/build-change/download.svg'
+import maskBricks from '../assets/images/case-study/build-change/mask-bricks.webp'
+import maskMortar from '../assets/images/case-study/build-change/mask-mortar.webp'
+import maskPath from '../assets/images/case-study/build-change/mask-path.webp'
+import maskPlants from '../assets/images/case-study/build-change/mask-plants.webp'
+import maskWall from '../assets/images/case-study/build-change/mask-wall.webp'
 import month from '../assets/images/case-study/build-change/month.svg'
 import nextLarge from '../assets/images/case-study/build-change/next-large.svg'
 import {
@@ -27,6 +32,9 @@ const photos = [
 const queues = sharedQueues.map((queue, i) => ({ ...queue, photos: photos[i] }))
 /** Where the second rebar photo is in Processing, which is opened once the rest are filtered out */
 const secondRebar = photos[1].flatMap(({ material }, i) => (material === 'Rebar' ? [i] : []))[1]
+
+/** Traced from photo-brick-path.webp, the only finished photo that gets opened */
+const masks = [maskWall, maskBricks, maskMortar, maskPath, maskPlants]
 
 /** First and last day of the month, or neither */
 type Range = [number?, number?]
@@ -156,7 +164,7 @@ function OpenPhoto({ queue, photo }: { queue: Queue; photo: Photo }) {
           <img src={photo.src} alt="" />
           {done && (
             <>
-              <span>Confidence: {photo.confidence}%</span>
+              <span>{photo.result}</span>
               <i>
                 <img src={download} alt="" />
               </i>
@@ -164,14 +172,11 @@ function OpenPhoto({ queue, photo }: { queue: Queue; photo: Photo }) {
           )}
         </div>
         {done && (
-          // The gray boxes are where the masks go, as they are in Figma
           <div className="bcp-masks">
             <img src={photo.src} alt="" />
-            <i />
-            <i />
-            <i />
-            <i />
-            <i />
+            {masks.map((mask) => (
+              <img key={mask} src={mask} alt="" />
+            ))}
           </div>
         )}
         <div className="bcp-open-foot">

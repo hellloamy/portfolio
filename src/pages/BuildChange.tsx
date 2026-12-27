@@ -92,6 +92,11 @@ const sections: CaseSection[] = [
           walls and rebar into go or no-go. This project brings the two together, in a dashboard where admins can follow
           each photo through the model.
         </p>
+        <p>
+          I led the design of the dashboard, validation runs, postprocessing scripts, image sort and request access
+          flow. Our team built the product and handed it off to Build Change&apos;s VP of Technology and AI/ML
+          engineer.
+        </p>
       </>
     ),
   },
@@ -125,7 +130,7 @@ const sections: CaseSection[] = [
     // The heading goes in the box, so only the label sits above it
     body: (
       <div className="case-goals">
-        <h2>How might we help Build&nbsp;Change trust the model?</h2>
+        <h2>How might we make the model easy to follow and adjust?</h2>
         <ul>
           <li>
             <h3>Make it understandable</h3>
@@ -147,28 +152,28 @@ const sections: CaseSection[] = [
     heading: 'Main features',
     body: (
       <>
-        <Feature label="01 authentication" demo={<BuildChangeAuth />} title="Log in with Google, or request access">
-          Only admins can get in, and each message says what to do next.
-        </Feature>
         <Feature
-          label="02 dashboard"
+          label="01 dashboard"
           demo={<BuildChangePrototype />}
           title="Follow each photo from the queue to its result"
         >
-          Finished photos show the model&apos;s confidence and a mask of the photo.
+          Finished photos show the model&apos;s go or no-go result and masks of the photo.
         </Feature>
-        <Feature label="03 validation runs" demo={<BuildChangeRuns />} title="Try the model on your own photos">
+        <Feature label="02 validation runs" demo={<BuildChangeRuns />} title="Try the model on your own photos">
           Upload one or many, and label each one before running it.
         </Feature>
         <Feature
-          label="04 postprocessing scripts"
+          label="03 postprocessing scripts"
           demo={<BuildChangeScripts />}
           title="Change how masks are categorized"
         >
           Each type of photo can have its own script.
         </Feature>
-        <Feature label="05 image sort" demo={<BuildChangeSort />} title="Sort photos before they join the queue">
+        <Feature label="04 image sort" demo={<BuildChangeSort />} title="Sort photos before they join the queue">
           Pick a material, then select its photos by hand.
+        </Feature>
+        <Feature label="05 authentication" demo={<BuildChangeAuth />} title="Log in with Google, or request access">
+          Only admins can get in, and each message says what to do next.
         </Feature>
         <h2>Design system</h2>
         <BuildChangeSystem />
@@ -189,8 +194,8 @@ const sections: CaseSection[] = [
               Real-time dashboard
             </h3>
             <p>
-              Follow each photo from the queue to its result, with the model&apos;s confidence and a mask of the photo.
-              Sort, filter, and download the data for the photos you pick.
+              Follow each photo from the queue to its result, with the model&apos;s go or no-go result and masks of the
+              photo. Sort, filter, and download the data for the photos you pick.
             </p>
           </li>
           <li>

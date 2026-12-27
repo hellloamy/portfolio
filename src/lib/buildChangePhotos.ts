@@ -9,7 +9,7 @@ import rebarConcretePhoto from '../assets/images/case-study/build-change/photo-r
 export type Material = 'Brick Wall' | 'Rebar'
 /** Someone who posts photos, with the colors of their smiley face */
 export type Person = { name: string; color: string; ink: string }
-export type Photo = { id: string; src: string; material: Material; person: Person; date: Date; confidence: number }
+export type Photo = { id: string; src: string; material: Material; person: Person; date: Date; result: 'Go' | 'No Go' }
 
 export const materialIcons: Record<Material, string> = { 'Brick Wall': brickIcon, Rebar: rebarIcon }
 
@@ -21,7 +21,7 @@ export const rebarConcrete = { src: rebarConcretePhoto, material: 'Rebar' } as c
 /** The moment the screens show, going by the dates in Figma */
 export const NOW = new Date(2026, 9, 4, 13, 17)
 export const MINUTE = 60_000
-const CONFIDENCES = [91, 78, 84, 66, 88, 73]
+const RESULTS = ['Go', 'Go', 'No Go'] as const
 
 /** In the colors from the page's cover */
 const yellow = { name: 'User302', color: '#ffe978', ink: '#4f2d00' }
@@ -77,7 +77,7 @@ export function makePhotos(name: string, start: number, newest: Date, gap: numbe
       person,
       id: `${name}-${i}`,
       date: new Date(newest.getTime() - i * gap * MINUTE),
-      confidence: CONFIDENCES[i % CONFIDENCES.length],
+      result: RESULTS[i % RESULTS.length],
     }
   })
 }
