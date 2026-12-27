@@ -1,9 +1,8 @@
 import { useEffect, useRef } from 'react'
 import lanternSvg from '../assets/images/landing/lantern.svg?raw'
 
-/** Where things hang from in lantern.svg's own 640x900 space. */
+/** Where it hangs from in lantern.svg's own 640x900 space. The tassel's own pivots are in index.css. */
 const HOOK = '320 0'
-const TASSEL_KNOT = '320 640'
 
 const MAX_ANGLE = 0.55
 const STEP = 1 / 240
@@ -13,12 +12,13 @@ const MAX_BRUSH = 1.1
 /**
  * The lantern hangs still until someone plays with it: brush past it with the mouse,
  * drag it and let go, or tap it on a touch screen. It swings like a pendulum with the tassel trailing behind,
- * then settles and the animation loop stops.
+ * and the tassel's strands trailing behind that, then settles and the animation loop stops.
+ * At rest only the tassel moves, stirring in a light breeze, which is all in index.css.
  */
 export default function Lantern({ className = '' }: { className?: string }) {
   const ref = useRef<HTMLDivElement>(null)
   // Angles are radians, clockwise positive to match SVG's rotate()
-  const sim = useRef({ angle: 0, speed: 0, tassel: 0, tasselSpeed: 0, target: null as number | null, frame: 0, last: 0 })
+  const sim = useRef({ angle: 0, speed: 0, tassel: 0, tasselSpeed: 0, strands: 0, strandsSpeed: 0, target: null as number | null, frame: 0, last: 0 })
   const grab = useRef<{ offset: number; x: number; y: number; moved: boolean } | null>(null)
   const entered = useRef(false)
 
@@ -34,7 +34,9 @@ export default function Lantern({ className = '' }: { className?: string }) {
     const s = sim.current
     const deg = 180 / Math.PI
     ref.current?.querySelector('.lantern')?.setAttribute('transform', `rotate(${s.angle * deg} ${HOOK})`)
-    ref.current?.querySelector('.tassel')?.setAttribute('transform', `rotate(${s.tassel * deg} ${TASSEL_KNOT})`)
+    // Read by the tassel's styles, which add the breeze on top
+    ref.current?.style.setProperty('--tassel', `${s.tassel * deg}deg`)
+    ref.current?.style.setProperty('--strands', `${s.strands * deg}deg`)
     // Lets the cursor recolour when the lantern swings out from under it
     document.dispatchEvent(new Event('lantern-swing'))
   }
@@ -62,11 +64,15 @@ export default function Lantern({ className = '' }: { className?: string }) {
         const trail = -45 * s.tassel - (calm ? 14 : 2.4) * s.tasselSpeed - 1.6 * pull
         s.tasselSpeed += trail * dt
         s.tassel = Math.min(Math.max(s.tassel + s.tasselSpeed * dt, -0.6), 0.6)
+        // And the strands are dragged along by the tassel in the same way
+        const flick = -70 * s.strands - (calm ? 16 : 5) * s.strandsSpeed - 3 * trail
+        s.strandsSpeed += flick * dt
+        s.strands = Math.min(Math.max(s.strands + s.strandsSpeed * dt, -0.3), 0.3)
       }
 
-      const still = [s.angle, s.speed, s.tassel, s.tasselSpeed].every((v) => Math.abs(v) < 0.002)
+      const still = [s.angle, s.speed, s.tassel, s.tasselSpeed, s.strands, s.strandsSpeed].every((v) => Math.abs(v) < 0.002)
       if (still && !s.target) {
-        s.angle = s.speed = s.tassel = s.tasselSpeed = 0
+        s.angle = s.speed = s.tassel = s.tasselSpeed = s.strands = s.strandsSpeed = 0
         s.frame = 0
       } else {
         s.frame = requestAnimationFrame(tick)

@@ -708,6 +708,78 @@ html[data-intro] * {
   pointer-events: auto;
 }
 
+/* The tassel turns on its knot, and its five strands on the gold band that covers their tops.
+   Lantern.tsx sets --tassel and --strands while the lantern swings. The breeze uses rotate
+   rather than transform, so the two add up. */
+.landing-lantern .tassel {
+  transform: rotate(var(--tassel, 0deg));
+  transform-origin: 320px 640px;
+}
+
+.landing-lantern .tassel polygon:nth-child(-n + 5) {
+  --stir: 2deg;
+  transform: rotate(calc(var(--strands, 0deg) * var(--loose, 1)));
+  transform-origin: 321px 712px;
+}
+
+/* The outer strands are looser than the middle one, so they fan out as they trail */
+.landing-lantern .tassel polygon:nth-child(1) {
+  --loose: 1.3;
+  --stir: 2.6deg;
+}
+
+.landing-lantern .tassel polygon:nth-child(2) {
+  --loose: 1.2;
+  --stir: 2.4deg;
+}
+
+.landing-lantern .tassel polygon:nth-child(5) {
+  --loose: 0.7;
+  --stir: 1.4deg;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .landing-lantern .tassel {
+    --stir: 2.2deg;
+    animation: tassel-stir 2.9s -1.45s ease-in-out infinite alternate;
+  }
+
+  /* Each strand keeps its own time, so they never move as one piece */
+  .landing-lantern .tassel polygon:nth-child(-n + 5) {
+    animation: tassel-stir 2.3s -0.6s ease-in-out infinite alternate;
+  }
+
+  .landing-lantern .tassel polygon:nth-child(2) {
+    animation-duration: 2.7s;
+    animation-delay: -1.9s;
+  }
+
+  .landing-lantern .tassel polygon:nth-child(3) {
+    animation-duration: 1.9s;
+    animation-delay: -1.2s;
+  }
+
+  .landing-lantern .tassel polygon:nth-child(4) {
+    animation-duration: 2.1s;
+    animation-delay: -0.3s;
+  }
+
+  .landing-lantern .tassel polygon:nth-child(5) {
+    animation-duration: 1.7s;
+    animation-delay: -0.9s;
+  }
+}
+
+@keyframes tassel-stir {
+  from {
+    rotate: calc(var(--stir) * -1);
+  }
+
+  to {
+    rotate: var(--stir);
+  }
+}
+
 /* More cord above the hook, for when the lantern swings */
 .landing-lantern::before {
   position: absolute;
