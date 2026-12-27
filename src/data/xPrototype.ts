@@ -1,3 +1,4 @@
+import type { PhoneFlow } from '../components/PhoneDemo'
 import amaya from '../assets/images/case-study/x-redesign/phone/amaya.webp'
 import book from '../assets/images/case-study/x-redesign/phone/book.webp'
 import cow from '../assets/images/case-study/x-redesign/phone/cow.webp'
@@ -25,23 +26,7 @@ export type XScene = {
   paintings?: number
 }
 
-/** The finger taps `to`, a data-at, or swipes across it. Without a `to`, it swipes the middle of the page.
-    Then the scene changes and holds for `hold` ms. Without either, the scene changes by itself. */
-export type XStep = {
-  to?: string
-  swipe?: 'left' | 'right' | 'up' | 'down'
-  set: Partial<XScene>
-  hold: number
-}
-
-export type XPhoneFlow = {
-  start: XScene
-  steps: XStep[]
-  /** The scene for reduced motion */
-  still: XScene
-  /** Says what happens, for screen readers */
-  label: string
-}
+export type XPhoneFlow = PhoneFlow<XScene>
 
 export type XPost = {
   name: string

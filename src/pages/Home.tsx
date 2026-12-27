@@ -21,7 +21,7 @@ const columns: ProjectCardProps[][] = [
     { title: 'X Redesign', meta: 'Spring 2026', device: 'mobile', image: xMotion, to: '/projects/x-redesign', shape: 'aspect-[4/5]', className: 'order-3' },
   ],
   [
-    { title: 'Veeza', meta: 'Fall 2026', device: 'mobile', image: veezaMotion, shape: 'aspect-[4/5]', className: 'order-2' },
+    { title: 'Veeza', meta: 'Fall 2026', device: 'mobile', image: veezaMotion, to: '/projects/veeza', shape: 'aspect-[4/5]', className: 'order-2' },
     { title: 'findback.', meta: 'Fall 2026', device: 'mobile', image: findbackMotion, shape: 'aspect-[8/7]', className: 'order-4' },
   ],
 ]

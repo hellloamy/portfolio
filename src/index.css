@@ -3963,6 +3963,246 @@ html[data-intro] * {
   }
 }
 
+/* Veeza's design system, from VeezaSystem.tsx, on Build Change's board. Sizes and colors are Figma's. */
+.vs-board {
+  color: #282c30;
+  font-family: "Montserrat", var(--font-sans);
+}
+
+.vs-board h3 {
+  color: #686f79;
+}
+
+.vs-board > .bc-type {
+  border-color: #224cb5;
+  background: #224cb5;
+}
+
+.vs-board .bc-type h3,
+.vs-board .bc-type p {
+  color: #edf9ff;
+}
+
+.vs-board .bc-type .bc-aa {
+  color: #83c7f1;
+  font-weight: 700;
+}
+
+.vs-board .bc-aa > span {
+  font-weight: 600;
+}
+
+.vs-board .bc-colors i {
+  box-shadow: inset 0 1px #d4d8dd, inset 0 -1px #d4d8dd;
+}
+
+.vs-board .bc-colors li:first-child i {
+  box-shadow: inset 1px 0 #d4d8dd, inset 0 1px #d4d8dd, inset 0 -1px #d4d8dd;
+}
+
+/* Each type in a column, then its hover and pressed states. A bit smaller than Figma's, so they fit. */
+.vs-buttons {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: space-between;
+  gap: 14px 8px;
+  zoom: 0.85;
+}
+
+.vs-button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 44px;
+  padding: 0 22px;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.vs-button.is-primary {
+  background: rgb(34 76 181 / var(--tint, 1)) border-box;
+  color: #fff;
+}
+
+.vs-button.is-secondary {
+  background: rgb(131 199 241 / var(--tint, 1)) border-box;
+}
+
+.vs-button.is-outline {
+  border-color: #83c7f1;
+  background: #fff;
+}
+
+.vs-button.is-hover {
+  --tint: 0.88;
+}
+
+.vs-button.is-secondary.is-hover {
+  --tint: 0.85;
+}
+
+.vs-button.is-pressed {
+  --tint: 0.72;
+}
+
+.vs-button.is-secondary.is-pressed {
+  --tint: 0.7;
+}
+
+.vs-button.is-outline.is-hover {
+  background: rgb(104 111 121 / 0.06);
+}
+
+.vs-button.is-outline.is-pressed {
+  border-color: rgb(104 111 121 / 0.4);
+  background: rgb(104 111 121 / 0.12);
+}
+
+.vs-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 8px;
+  white-space: nowrap;
+}
+
+.vs-badge {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgb(from currentColor r g b / 0.12);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 18px;
+}
+
+.vs-badge i {
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+}
+
+.vs-nav {
+  display: flex;
+  height: 78px;
+  max-width: 370px;
+  padding: 8px 12px;
+  border: 1px solid rgb(104 111 121 / 0.12);
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.08);
+}
+
+.vs-nav span {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 18px;
+}
+
+.vs-nav span:first-child {
+  background: rgb(131 199 241 / 0.45);
+  color: #224cb5;
+}
+
+.vs-nav i {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+}
+
+/* The countries start higher than the navigation beside them, since the badges are shorter than the buttons */
+.vs-board > .vs-tall {
+  grid-row: span 2;
+}
+
+.vs-board > .vs-badges {
+  grid-column: 3;
+}
+
+.vs-board > .vs-countries {
+  grid-row: 3 / span 2;
+  grid-column: 3;
+}
+
+.vs-countries p {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 38px;
+  padding: 0 12px 0 18px;
+  border: 1px solid #d0d5dc;
+  border-radius: 19px;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.08);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+}
+
+.vs-countries p + p {
+  margin-top: 14px;
+}
+
+.vs-countries i {
+  position: relative;
+  width: 18px;
+  height: 12px;
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+/* Australia's is a bit bigger than its frame, and hangs over the top left */
+.vs-countries i img {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  max-width: none;
+}
+
+.vs-countries p > img {
+  margin-left: auto;
+}
+
+@media (max-width: 959px) {
+  .vs-board {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .vs-board .bc-colors {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Long names wrap instead of widening the board */
+  .vs-board .bc-colors ol {
+    grid-auto-columns: minmax(0, 1fr);
+  }
+
+  .vs-board > :is(.vs-tall, .vs-badges, .vs-countries) {
+    grid-row: auto;
+    grid-column: auto;
+  }
+
+  .vs-buttons {
+    max-width: 430px;
+  }
+
+  .vs-button {
+    padding: 0 16px;
+  }
+}
+
 /* The X Redesign case study, from XRedesign.tsx */
 
 /* Four short points, two to a row */
@@ -3995,7 +4235,7 @@ html[data-intro] * {
   max-width: none;
 }
 
-/* The X prototype on a phone, from XPhone.tsx and XScreens.tsx. Sizes and colors are Figma's: the screen is
+/* The X prototype on a phone, from PhoneDemo.tsx and XScreens.tsx. Sizes and colors are Figma's: the screen is
    laid out at 393px, then the phone is scaled down. The frame is the one on Home's X card. */
 .xp {
   --scale: 0.716;
@@ -4600,6 +4840,15 @@ html[data-intro] * {
   }
 }
 
+/* Veeza's logos are whole app icons, so they fill their tiles */
+.v-competitors .x-competitor-logos span {
+  background: none;
+}
+
+.v-competitors .x-competitor-logos img {
+  width: 100%;
+}
+
 /* A picture that opens over the whole window, from Expandable.tsx */
 .expandable {
   position: relative;
@@ -4665,6 +4914,196 @@ html[data-intro] * {
   position: fixed;
   top: 16px;
   right: 24px;
+}
+
+/* Veeza's prototype, from VeezaPhone.tsx, on the X prototype's phone. The screens are pictures of the 402px
+   wide frames in Figma, scaled to fit. */
+.vp {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 402px;
+  height: 874px;
+  overflow: hidden;
+  background: #fff;
+  transform: scale(calc(393 / 402));
+  transform-origin: 0 0;
+}
+
+.vp-screen,
+.vp-scroll {
+  position: absolute;
+  inset: 0;
+}
+
+.vp-screen {
+  overflow: hidden;
+  background: #fff;
+  transition: translate 0.45s cubic-bezier(0.3, 0.8, 0.3, 1);
+}
+
+.vp-screen[data-state="closed"] {
+  translate: 100% 0;
+}
+
+/* A new checklist comes up from the bottom */
+.vp-screen[data-name="country"][data-state="closed"] {
+  translate: 0 100%;
+}
+
+.vp-screen[data-state="under"] {
+  translate: -25% 0;
+}
+
+.vp-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #0a1230;
+  opacity: 0;
+  transition: opacity 0.45s;
+}
+
+.vp-screen[data-state="under"]::after {
+  opacity: 0.2;
+}
+
+.vp-scroll {
+  transition: translate 0.6s cubic-bezier(0.3, 0.6, 0.2, 1);
+}
+
+.vp img,
+.vp i {
+  position: absolute;
+}
+
+.vp-scroll > img:first-child {
+  width: 402px;
+  height: 874px;
+}
+
+.vp-todo,
+.vp-switch {
+  transition: opacity 0.25s;
+}
+
+.vp [data-hidden] {
+  opacity: 0;
+}
+
+.vp-todo {
+  top: 461px;
+  left: 33px;
+  width: 56px;
+}
+
+.vp-switch {
+  top: 520px;
+  left: 313px;
+  width: 52px;
+}
+
+.vp-header {
+  top: 0;
+  left: 0;
+  width: 402px;
+}
+
+.vp-nav {
+  top: 771px;
+  left: 16px;
+  width: 370px;
+  border-radius: 39px;
+  box-shadow: 0 4px 12px rgb(20 24 32 / 0.1);
+}
+
+/* Each number in its own box, on the same gray as the goals */
+.case-section .v-stats {
+  gap: 16px;
+}
+
+.case-section .v-stats li {
+  padding: 24px;
+  border: 0;
+  border-radius: calc(16px * var(--smooth));
+  background: #f4f4f4;
+}
+
+.case-section .v-stats h3 {
+  font-size: 28px;
+  line-height: 36px;
+}
+
+.case-section > .v-stats + p {
+  margin-top: 30px;
+}
+
+/* One wide picture instead of two */
+.v-rounds img:only-child {
+  grid-column: 1 / -1;
+}
+
+/* Two tests side by side, each with its two options stacked, the one we picked on gray */
+.v-tests {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin-top: 30px;
+}
+
+.v-tests .case-feature {
+  margin-top: 0;
+}
+
+.v-tests .v-options {
+  display: grid;
+  gap: 12px;
+  margin-top: 0;
+}
+
+.v-options > div {
+  position: relative;
+  padding: 16px;
+  border: 1px solid rgb(118 118 118 / 0.2);
+  border-radius: calc(12px * var(--smooth));
+}
+
+.v-options > div:last-child {
+  border-color: transparent;
+  background: #f4f4f4;
+}
+
+.v-options img {
+  width: auto;
+  height: 64px;
+  margin-inline: auto;
+}
+
+/* Hides the white behind a screenshot */
+.v-options > div:last-child img {
+  mix-blend-mode: multiply;
+}
+
+.v-options span {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 2px 10px;
+  border-radius: 9999px;
+  background: #000;
+  color: #fff;
+  font-size: 14px;
+  line-height: 22px;
+}
+
+@media (max-width: 767px) {
+  .v-tests {
+    grid-template-columns: 1fr;
+  }
+
+  .v-options img {
+    height: 52px;
+  }
 }
 
 /* A persona, then their journey step by step */
@@ -5014,6 +5453,10 @@ html[data-intro] * {
   .case-goals {
     grid-template-columns: 1fr;
     gap: 20px;
+    padding: 20px;
+  }
+
+  .case-section .v-stats li {
     padding: 20px;
   }
 

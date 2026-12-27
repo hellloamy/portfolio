@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import CaseStudy, { type CaseSection } from '../components/CaseStudy'
 import DrawnArrow from '../components/DrawnArrow'
 import Expandable from '../components/Expandable'
+import MoodFace from '../components/MoodFace'
 import Photos, { type Photo } from '../components/Photos'
 import XFlow from '../components/XFlow'
 import XPhone from '../components/XPhone'
@@ -18,7 +19,6 @@ import competitorOrganized from '../assets/images/case-study/competitor-screensh
 import competitorCrowded from '../assets/images/case-study/competitor-screenshot-2.webp'
 import affinityMap from '../assets/images/case-study/affinity-mapping.webp'
 import issac from '../assets/images/case-study/x-redesign/persona-issac.webp'
-import nora from '../assets/images/case-study/x-redesign/persona-nora.webp'
 import sketchSideNav from '../assets/images/case-study/sketch-1.webp'
 import sketchSearch from '../assets/images/case-study/sketch-2.webp'
 import lowfiSideNav from '../assets/images/case-study/lowfi-sidenav.png'
@@ -90,40 +90,7 @@ const personas: {
       { step: 'Half the results are paid checkmarks', pain: 'Credible and paid look identical', mood: 2 },
     ],
   },
-  {
-    name: 'Normal Nora',
-    photo: nora,
-    about: '30, market analyst in Stockholm, uses X to be social',
-    needs: 'A feed she can customize, search filters for time and popularity, and a friends tab',
-    journey: [
-      { step: 'Looks for the app’s settings', pain: 'Too many places to check for a simple task', mood: 0 },
-      { step: 'Tries to open her profile', pain: 'Not in the bottom bar, so it takes two taps', mood: 2 },
-      { step: 'Writes a post', pain: 'Easy, but the plus button is small and unclear', mood: 4 },
-      { step: 'Searches for a post from 2023', pain: 'Can’t filter by account or date', mood: 1 },
-      { step: 'Tries to customize her feed', pain: 'Lists are hard to find, so she gives up', mood: 1 },
-    ],
-  },
 ]
-
-const moods = [
-  { name: 'Frustrated', mouth: 'M 6 14 Q 10 9 14 14' },
-  { name: 'Annoyed', mouth: 'M 6 13.5 Q 10 11 14 13.5' },
-  { name: 'Neutral', mouth: 'M 6 12.5 L 14 12.5' },
-  { name: 'Pleased', mouth: 'M 6 12 Q 10 15 14 12' },
-  { name: 'Happy', mouth: 'M 6 11.5 Q 10 17 14 11.5' },
-]
-
-function MoodFace({ mood }: { mood: number }) {
-  const { name, mouth } = moods[mood]
-  return (
-    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.1" role="img" aria-label={name}>
-      <circle cx="10" cy="10" r="8.5" />
-      <circle cx="7" cy="8" r="0.9" fill="currentColor" stroke="none" />
-      <circle cx="13" cy="8" r="0.9" fill="currentColor" stroke="none" />
-      <path d={mouth} strokeLinecap="round" />
-    </svg>
-  )
-}
 
 /** A round of drawings: what they are on the left, two of them on the right */
 const rounds = [
@@ -321,7 +288,7 @@ const sections: CaseSection[] = [
           </li>
         </ul>
 
-        <h2>User personas</h2>
+        <h2>User persona</h2>
         {personas.map(({ name, photo, about, needs, journey }) => (
           <div key={name} className="case-feature x-persona">
             <div className="x-persona-head">

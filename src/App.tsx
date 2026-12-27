@@ -5,6 +5,7 @@ import Home from './pages/Home'
 import About from './pages/About'
 import BuildChange from './pages/BuildChange'
 import XRedesign from './pages/XRedesign'
+import Veeza from './pages/Veeza'
 import VoiceMemos from './pages/VoiceMemos'
 // Guestbook is hidden for now (its Supabase project is paused). The code is kept in
 // src/pages/Guestbook.tsx and src/lib/guestbook.ts. To bring it back, restore this
@@ -38,6 +39,7 @@ function App() {
         {/* <Route path="/guestbook" element={<Guestbook />} /> */}
         <Route path="/projects/build-change" element={<BuildChange />} />
         <Route path="/projects/x-redesign" element={<XRedesign />} />
+        <Route path="/projects/veeza" element={<Veeza />} />
         <Route path="/projects/voice-memos" element={<VoiceMemos />} />
       </Routes>
     </BrowserRouter>
