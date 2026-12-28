@@ -116,9 +116,15 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Highlighted text: the site cursor's red, at 20% */
+/* Highlighted text: white on the site cursor's red */
 ::selection {
-  background: rgb(228 48 31 / 0.2);
+  background: #e4301f;
+  color: #fff;
+}
+
+/* Pictures caught in a selection stay as they are, instead of turning into red boxes */
+:is(img, svg, video, canvas)::selection {
+  background: transparent;
 }
 
 #root {

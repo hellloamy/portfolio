@@ -4,6 +4,7 @@ import DrawnArrow from '../components/DrawnArrow'
 import MoodFace from '../components/MoodFace'
 import type { PhoneFlow } from '../components/PhoneDemo'
 import Photos, { type Photo } from '../components/Photos'
+import CountUp from '../components/CountUp'
 import VeezaPhone from '../components/VeezaPhone'
 import VeezaSystem from '../components/VeezaSystem'
 import { newTripFlow, planFlow, stepFlow, type VeezaScene } from '../data/veezaPrototype'
@@ -217,15 +218,21 @@ const sections: CaseSection[] = [
         </p>
         <ul className="v-stats">
           <li>
-            <h3>71%</h3>
+            <h3>
+              <CountUp to={71} />
+            </h3>
             <p>used two or more tools to plan a single trip.</p>
           </li>
           <li>
-            <h3>33%</h3>
+            <h3>
+              <CountUp to={33} />
+            </h3>
             <p>found getting official information the most confusing step.</p>
           </li>
           <li>
-            <h3>23%</h3>
+            <h3>
+              <CountUp to={23} />
+            </h3>
             <p>asked friends or family about entry requirements.</p>
           </li>
         </ul>
