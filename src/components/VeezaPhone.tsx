@@ -7,13 +7,13 @@ import PhoneDemo, { type PhoneFlow } from './PhoneDemo'
 
 const names = Object.keys(screens) as VeezaScreen[]
 
-/** The Checklists prototype, playing by itself. Styled by .vp in index.css. */
+/** The Checklists prototype, playing by itself. Needs Montserrat, which Veeza.tsx loads. Styled by .vp in index.css. */
 export default function VeezaPhone({ flow }: { flow: PhoneFlow<VeezaScene> }) {
   const used = new Set([flow.start, flow.still, ...flow.steps.map(({ set }) => set)].flatMap(({ open = [] }) => open))
 
   return (
     <PhoneDemo flow={flow}>
-      {({ open, y = 0, booked, calendar }) => (
+      {({ open, y = 0, booked, flyTo, calendar }) => (
         <div className="vp">
           {names
             .filter((name) => used.has(name))
@@ -25,6 +25,7 @@ export default function VeezaPhone({ flow }: { flow: PhoneFlow<VeezaScene> }) {
                   <div className="vp-scroll" style={name === 'plan' ? { translate: `0 ${-y}px` } : undefined}>
                     <img src={src} alt="" />
                     {name === 'plan' && <img className="vp-todo" src={todo} alt="" data-hidden={booked || undefined} />}
+                    {name === 'plan' && flyTo && <span className="vp-fly">Fly to {flyTo}</span>}
                     {name === 'step' && (
                       <img className="vp-switch" src={switchOn} alt="" data-hidden={!calendar || undefined} />
                     )}

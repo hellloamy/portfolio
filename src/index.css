@@ -4908,6 +4908,17 @@ html[data-intro] * {
   width: 56px;
 }
 
+/* Covers "Fly to Japan" in the picture */
+.vp-fly {
+  position: absolute;
+  top: 748px;
+  left: 105px;
+  width: 200px;
+  background: #fff;
+  color: #282c30;
+  font: 600 16px / 24px "Montserrat", var(--font-sans);
+}
+
 .vp-switch {
   top: 520px;
   left: 313px;

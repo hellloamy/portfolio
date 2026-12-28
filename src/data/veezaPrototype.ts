@@ -28,6 +28,8 @@ export type VeezaScene = {
   y?: number
   /** The embassy appointment is booked, which turns its date light */
   booked?: boolean
+  /** Where the plan's last step flies to, when it isn't Japan like in the picture */
+  flyTo?: string
   /** Add to calendar is on */
   calendar?: boolean
 }
@@ -52,8 +54,8 @@ export const planFlow: PhoneFlow<VeezaScene> = {
 export const newTripFlow: PhoneFlow<VeezaScene> = {
   label:
     'Prototype of starting a new checklist: picking a country, the reason for the trip, a passport and a departure date, then seeing the plan.',
-  start: { open: ['home'] },
-  still: { open: ['dates'] },
+  start: { open: ['home'], flyTo: 'Argentina' },
+  still: { open: ['dates'], flyTo: 'Argentina' },
   steps: [
     { set: {}, hold: 1000 },
     { to: 'new', set: { open: ['home', 'country'] }, hold: 1600 },
