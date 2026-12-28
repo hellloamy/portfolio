@@ -17,12 +17,12 @@ import xMotion from '../assets/images/x-card-motion.svg'
 // git show 546bfeb:src/pages/Home.tsx
 const columns: ProjectCardProps[][] = [
   [
-    { title: 'Build Change', meta: 'Fall 2026', device: 'desktop', image: buildChangeMotion, to: '/projects/build-change', shape: 'aspect-[8/7]', className: 'order-1' },
-    { title: 'X Redesign', meta: 'Spring 2026', device: 'mobile', image: xMotion, to: '/projects/x-redesign', shape: 'aspect-[4/5]', className: 'order-3' },
+    { title: 'Build Change', meta: 'Fall 2026', device: 'desktop', kind: '0 → 1', image: buildChangeMotion, to: '/projects/build-change', shape: 'aspect-[8/7]', className: 'order-1' },
+    { title: 'X Redesign', meta: 'Spring 2026', device: 'mobile', kind: 'redesign', image: xMotion, to: '/projects/x-redesign', shape: 'aspect-[4/5]', className: 'order-3' },
   ],
   [
-    { title: 'Veeza', meta: 'Fall 2026', device: 'mobile', image: veezaMotion, to: '/projects/veeza', shape: 'aspect-[4/5]', className: 'order-2' },
-    { title: 'findback.', meta: 'Fall 2026', device: 'mobile', image: findbackMotion, shape: 'aspect-[8/7]', className: 'order-4' },
+    { title: 'Veeza', meta: 'Fall 2026', device: 'mobile', kind: '0 → 1', image: veezaMotion, to: '/projects/veeza', shape: 'aspect-[4/5]', className: 'order-2' },
+    { title: 'findback.', meta: 'Fall 2026', device: 'mobile', image: findbackMotion, to: '/projects/findback', shape: 'aspect-[8/7]', className: 'order-4' },
   ],
 ]
 

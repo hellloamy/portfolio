@@ -5,6 +5,8 @@ export type ProjectCardProps = {
   meta: string
   /** Shown as a tag, after "coming soon" until there's a `to` */
   device: 'mobile' | 'desktop'
+  /** What sort of project it was, as a tag before the device */
+  kind?: '0 → 1' | 'redesign'
   /** Left out for a placeholder, which gets a plain cover */
   image?: string
   to?: string
@@ -13,8 +15,8 @@ export type ProjectCardProps = {
   className?: string
 }
 
-export default function ProjectCard({ title, meta, device, image, to, shape, className = '' }: ProjectCardProps) {
-  const tags = to ? [device] : ['coming soon', device]
+export default function ProjectCard({ title, meta, device, kind, image, to, shape, className = '' }: ProjectCardProps) {
+  const tags = [to ? undefined : 'coming soon', kind, device].filter((tag) => tag !== undefined)
 
   const content = (
     <>

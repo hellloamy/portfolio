@@ -1741,8 +1741,10 @@ html[data-intro] * {
   rotate: var(--tilt);
 }
 
-/* Says what's going on, below the photo. Touch screens can't hover, so there it's always out. */
+/* Says what's going on, below the photo. It's a little surprise for whoever points at one, so
+   touch screens, which can't, don't get it. */
 .about-caption {
+  display: none;
   position: absolute;
   top: calc(100% + 16px);
   left: 0;
@@ -1754,6 +1756,7 @@ html[data-intro] * {
 
 @media (hover: hover) {
   .about-caption {
+    display: block;
     opacity: 0;
     transition: opacity 0.25s ease-out;
   }
@@ -4945,6 +4948,465 @@ html[data-intro] * {
   box-shadow: 0 4px 12px rgb(20 24 32 / 0.1);
 }
 
+/* findback's prototype, from FindbackPhone.tsx, on the X prototype's phone. The screens are pictures of the
+   393px wide frames in Figma, moved down 40px for the status bar. */
+.fb {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #fff;
+  color: #001a9d;
+  font: 400 14px / 18px "Geist", var(--font-sans);
+  white-space: normal;
+}
+
+.fb img,
+.fb i {
+  position: absolute;
+}
+
+.fb-screen {
+  position: absolute;
+  inset: 0;
+  /* Keeps its status bar under the screens above it */
+  isolation: isolate;
+  overflow: hidden;
+  background: #fff;
+  transition: translate 0.45s cubic-bezier(0.3, 0.8, 0.3, 1);
+}
+
+.fb-screen[data-name="listing"]:not([data-open]) {
+  translate: 100% 0;
+}
+
+/* A new post comes up from the bottom */
+.fb-screen[data-name="report"]:not([data-open]) {
+  translate: 0 100%;
+}
+
+.fb-body {
+  position: absolute;
+  inset: 110px 0 auto;
+  transition: translate 0.6s cubic-bezier(0.3, 0.6, 0.2, 1);
+}
+
+.fb-body > img {
+  width: 393px;
+}
+
+.fb-screen[data-name="home"] .fb-body {
+  top: 249px;
+}
+
+/* Its header is taller */
+.fb-screen[data-name="listing"] .fb-body {
+  top: 122px;
+}
+
+.fb-screen[data-name="home"] .fb-body > img {
+  left: 24px;
+  width: 345px;
+}
+
+.fb-header,
+.fb-filter {
+  top: 40px;
+  left: 0;
+  width: 393px;
+}
+
+/* Behind the status bar */
+.fb-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 41px;
+  background: #001a9d;
+}
+
+.fb-status {
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  color: #fff;
+}
+
+.fb-intro .fb-status {
+  color: #000;
+}
+
+/* Part of the phone, so it stays put while screens slide */
+.fb-island {
+  position: absolute;
+  top: 11px;
+  left: 136px;
+  width: 120px;
+  height: 35px;
+  border-radius: 18px;
+  background: #0b0b12;
+}
+
+.fb-status svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.fb-filter,
+.fb-shade,
+.fb-header,
+.fb-field,
+.fb-waiting,
+.fb-categories,
+.fb-verify {
+  transition: opacity 0.25s, clip-path 0.45s cubic-bezier(0.3, 0.8, 0.3, 1);
+}
+
+/* Unrolls from under the search bar */
+.fb-filter:not([data-shown]) {
+  clip-path: inset(0 0 calc(100% - 140px));
+  opacity: 0;
+}
+
+.fb-shade {
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 0.17);
+}
+
+.fb-header[data-hidden],
+.fb-shade:not([data-shown]),
+.fb-field:not([data-shown]),
+.fb-waiting:not([data-shown]),
+.fb-verify:not([data-shown]) {
+  opacity: 0;
+}
+
+/* Covers the placeholder in the picture */
+.fb-field {
+  position: absolute;
+  left: 34px;
+  width: 285px;
+  min-height: 18px;
+  background: #fff;
+}
+
+.fb-untyped {
+  visibility: hidden;
+}
+
+/* Covers the arrow in the picture, to flip while the dropdown is open */
+.fb-chevron {
+  position: absolute;
+  top: 492px;
+  left: 345px;
+  width: 17px;
+  height: 17px;
+  background: #fff;
+  transition: rotate 0.25s;
+}
+
+.fb-chevron[data-open] {
+  rotate: 180deg;
+}
+
+/* The report's category dropdown: the filter's buttons, in blue on white */
+.fb-categories {
+  position: absolute;
+  z-index: 1;
+  top: 529px;
+  left: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 345px;
+  padding: 14px;
+  border: 1.5px solid #001a9d;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 8px 20px rgb(0 26 157 / 0.16);
+}
+
+.fb-categories:not([data-shown]) {
+  clip-path: inset(0 0 100%);
+  opacity: 0;
+}
+
+/* Leaves room for the shadow */
+.fb-categories[data-shown] {
+  clip-path: inset(-30px);
+}
+
+.fb-categories span {
+  position: relative;
+  padding: 4px 10px;
+  border: 1.5px solid #001a9d;
+  border-radius: 10px;
+  white-space: nowrap;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.fb-categories [data-chosen] {
+  border-color: #fddd3a;
+  background: #fddd3a;
+}
+
+/* Takes no space, so typing doesn't push the line along */
+.fb-caret {
+  display: inline-block;
+  width: 1.5px;
+  height: 15px;
+  margin-right: -1.5px;
+  background: #001a9d;
+  vertical-align: -2px;
+}
+
+.fb-placeholder {
+  position: absolute;
+}
+
+.fb-pickup {
+  position: absolute;
+  top: 1111px;
+}
+
+.fb-pickup img {
+  width: 108px;
+  transition: opacity 0.2s;
+}
+
+.fb-pickup img:not([data-shown]) {
+  opacity: 0;
+}
+
+/* Covers decline and accept */
+.fb-waiting {
+  position: absolute;
+  top: 502px;
+  left: 36px;
+  width: 321px;
+  padding: 2px;
+  background: #001a9d;
+  color: #fddd3a;
+  font-weight: 500;
+  line-height: 30px;
+  text-align: center;
+}
+
+/* An outline as big as the two buttons it covers */
+.fb-waiting::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border: 1px solid;
+  border-radius: 15px;
+}
+
+.fb-nav {
+  position: absolute;
+  inset: auto 0 0;
+  height: 80px;
+  background: #ffe6e4;
+}
+
+.fb-nav img {
+  top: 0;
+  left: 0;
+  width: 393px;
+}
+
+/* Fades into home, over its nav */
+.fb-intro {
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.45s;
+}
+
+.fb-intro:not([data-shown]) {
+  opacity: 0;
+}
+
+.fb-intro img {
+  width: 393px;
+  height: 852px;
+}
+
+.fb-nav::after,
+.fb-intro::after {
+  content: "";
+  position: absolute;
+  bottom: 8px;
+  left: 129px;
+  width: 135px;
+  height: 5px;
+  border-radius: 3px;
+  background: #001a9d;
+}
+
+.fb-verify {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgb(0 0 0 / 0.4);
+}
+
+.fb-verify > div {
+  width: 345px;
+  padding: 24px;
+  border-radius: 20px;
+  background: #fff;
+}
+
+.fb-verify h3 {
+  color: #001a9d;
+  font: 400 24px / 34px "Young Serif", serif;
+}
+
+.fb-verify h3 + div {
+  margin-top: 24px;
+}
+
+.fb-examples {
+  display: grid;
+  margin-block: 24px;
+  padding: 14px;
+  border-radius: 10px;
+  background: #ffe6e4;
+}
+
+.fb-examples b {
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+
+.fb-detail {
+  position: relative;
+  height: 81px;
+  padding: 10px;
+  border: 1.5px solid #001a9d;
+  border-radius: 10px;
+}
+
+.fb-submit {
+  position: relative;
+  margin-top: 16px;
+  border-radius: 36px;
+  background: #fddd3a;
+  font-weight: 500;
+  line-height: 36px;
+  text-align: center;
+}
+
+/* findback's styles, from FindbackSystem.tsx, on Build Change's board */
+.fs-board {
+  color: #001a9d;
+  font-family: "Geist", var(--font-sans);
+}
+
+.fs-board h3 {
+  color: #001a9d;
+}
+
+.fs-board > .bc-type {
+  border-color: #001a9d;
+  background: #001a9d;
+}
+
+.fs-board .bc-type h3,
+.fs-board .bc-type p {
+  color: #ffe6e4;
+}
+
+.fs-board .bc-type .bc-aa {
+  color: #fddd3a;
+  font-family: "Young Serif", serif;
+  font-weight: 400;
+}
+
+.fs-serif {
+  font-family: "Young Serif", serif;
+}
+
+.fs-board .bc-colors i {
+  box-shadow: inset 0 0 0 1px rgb(0 26 157 / 0.15);
+}
+
+.fs-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.fs-button {
+  padding: 8px 28px;
+  border-radius: 999px;
+  background: #001a9d;
+  color: #fff;
+  font-weight: 500;
+}
+
+.fs-button.is-yellow {
+  background: #fddd3a;
+  color: #001a9d;
+}
+
+.fs-tag {
+  padding: 4px 10px;
+  border-radius: 10px;
+  background: #ffe6e4;
+}
+
+@media (min-width: 960px) {
+  .fs-board {
+    grid-template-columns: 337px 1fr;
+  }
+
+  .fs-board > div {
+    grid-column: auto;
+  }
+
+  .fs-board > .bc-type {
+    grid-row: span 2;
+  }
+}
+
+@media (max-width: 959px) {
+  .fs-board {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fs-board > div,
+  .fs-board > .bc-type {
+    grid-column: auto;
+  }
+}
+
+/* findback's illustration being drawn, framed like the prototypes */
+.fs-drawing {
+  width: 100%;
+  height: auto;
+  margin-top: 30px;
+  border: 1px solid rgb(118 118 118 / 0.2);
+  border-radius: calc(16px * var(--smooth));
+}
+
+/* findback's two headers, each above its votes */
+.x-versions.fs-versions .case-feature {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.fs-versions img {
+  width: 100%;
+  border: 1px solid rgb(118 118 118 / 0.2);
+  border-radius: calc(12px * var(--smooth));
+}
+
 /* Each number in its own box, on the same gray as the goals */
 .case-section .v-stats {
   gap: 16px;
@@ -5485,6 +5947,14 @@ html[data-intro] * {
     margin: 12px calc(-1 * var(--edge)) -30px;
     padding: 20px var(--edge) 90px;
     overflow-x: auto;
+  }
+
+  /* No captions there, so only the tilted corners need room */
+  @media (hover: none) {
+    .case-section .about-photos {
+      margin-bottom: -20px;
+      padding-bottom: 20px;
+    }
   }
 
   .case-section .about-photos li {
