@@ -289,6 +289,7 @@ const sections: CaseSection[] = [
         </ul>
 
         <h2>User persona</h2>
+        <p>We each made a persona and mapped their journey. Mine was Issac, who opens X for tech news he can trust.</p>
         {personas.map(({ name, photo, about, needs, journey }) => (
           <div key={name} className="case-feature x-persona">
             <div className="x-persona-head">
