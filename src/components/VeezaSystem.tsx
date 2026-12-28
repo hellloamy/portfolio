@@ -1,13 +1,6 @@
-import argentina from '../assets/images/case-study/veeza/system/argentina.svg'
-import armenia from '../assets/images/case-study/veeza/system/armenia.svg'
-import australia from '../assets/images/case-study/veeza/system/australia.svg'
-import checklist from '../assets/images/case-study/veeza/system/checklist.svg'
-import chevron from '../assets/images/case-study/veeza/system/chevron.svg'
 import eligible from '../assets/images/case-study/veeza/system/eligible.svg'
 import evisa from '../assets/images/case-study/veeza/system/evisa.svg'
-import explore from '../assets/images/case-study/veeza/system/explore.svg'
 import notAllowed from '../assets/images/case-study/veeza/system/not-allowed.svg'
-import profile from '../assets/images/case-study/veeza/system/profile.svg'
 import uncertain from '../assets/images/case-study/veeza/system/uncertain.svg'
 import visaNeeded from '../assets/images/case-study/veeza/system/visa-needed.svg'
 
@@ -58,19 +51,7 @@ const badges = [
   { name: 'Uncertain', color: '#755eae', icon: uncertain },
 ]
 
-const tabs = [
-  { name: 'Checklist', icon: checklist },
-  { name: 'Explore', icon: explore },
-  { name: 'Profile', icon: profile },
-]
-
-const countries = [
-  { name: 'Argentina', flag: argentina },
-  { name: 'Armenia', flag: armenia },
-  { name: 'Australia', flag: australia },
-]
-
-/** Veeza's design system, from its Figma file. The components are pictures of each state, so they
+/** Veeza's design system, from its Figma file. The buttons are only pictures, so they
     don't do anything. On Build Change's board, .bc- in index.css, with its own parts in .vs-. Needs
     Montserrat, which Veeza.tsx loads. */
 export default function VeezaSystem() {
@@ -106,20 +87,18 @@ export default function VeezaSystem() {
         ))}
       </div>
 
-      <div className="vs-tall">
+      <div>
         <h3>Buttons</h3>
         <div className="vs-buttons">
-          {['', 'is-hover', 'is-pressed'].map((state) =>
-            ['Primary', 'Secondary', 'Outline'].map((name) => (
-              <span key={name + state} className={`vs-button is-${name.toLowerCase()} ${state}`}>
-                {name}
-              </span>
-            )),
-          )}
+          {['Primary', 'Secondary', 'Outline'].map((name) => (
+            <span key={name} className={`vs-button is-${name.toLowerCase()}`}>
+              {name}
+            </span>
+          ))}
         </div>
       </div>
 
-      <div className="vs-badges">
+      <div>
         <h3>Status badges</h3>
         <div className="vs-row">
           {badges.map(({ name, color, icon }) => (
@@ -131,33 +110,6 @@ export default function VeezaSystem() {
             </span>
           ))}
         </div>
-      </div>
-
-      <div>
-        <h3>Navigation</h3>
-        <div className="vs-nav">
-          {tabs.map(({ name, icon }) => (
-            <span key={name}>
-              <i>
-                <img src={icon} alt="" />
-              </i>
-              {name}
-            </span>
-          ))}
-        </div>
-      </div>
-
-      <div className="vs-countries">
-        <h3>Country list</h3>
-        {countries.map(({ name, flag }) => (
-          <p key={name}>
-            <i>
-              <img src={flag} alt="" />
-            </i>
-            {name}
-            <img src={chevron} alt="" />
-          </p>
-        ))}
       </div>
     </div>
   )

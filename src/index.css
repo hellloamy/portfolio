@@ -3963,7 +3963,8 @@ html[data-intro] * {
   }
 }
 
-/* Veeza's design system, from VeezaSystem.tsx, on Build Change's board. Sizes and colors are Figma's. */
+/* Veeza's design system, from VeezaSystem.tsx, on Build Change's board. Colors are Figma's, and
+   sizes are scaled down from it to keep the board short. */
 .vs-board {
   color: #282c30;
   font-family: "Montserrat", var(--font-sans);
@@ -3983,6 +3984,11 @@ html[data-intro] * {
   color: #edf9ff;
 }
 
+.vs-board .bc-type p:not(.bc-aa) {
+  font-size: 15px;
+  zoom: 0.8;
+}
+
 .vs-board .bc-type .bc-aa {
   color: #83c7f1;
   font-weight: 700;
@@ -4000,13 +4006,13 @@ html[data-intro] * {
   box-shadow: inset 1px 0 #d4d8dd, inset 0 1px #d4d8dd, inset 0 -1px #d4d8dd;
 }
 
-/* Each type in a column, then its hover and pressed states. A bit smaller than Figma's, so they fit. */
+/* A bit smaller than Figma's, so they fit */
 .vs-buttons {
   display: grid;
   grid-template-columns: repeat(3, auto);
   justify-content: space-between;
   gap: 14px 8px;
-  zoom: 0.85;
+  zoom: 0.72;
 }
 
 .vs-button {
@@ -4014,7 +4020,7 @@ html[data-intro] * {
   display: grid;
   place-items: center;
   height: 44px;
-  padding: 0 22px;
+  padding: 0 20px;
   border: 2px solid transparent;
   border-radius: 999px;
   font-size: 16px;
@@ -4023,12 +4029,12 @@ html[data-intro] * {
 }
 
 .vs-button.is-primary {
-  background: rgb(34 76 181 / var(--tint, 1)) border-box;
+  background: #224cb5;
   color: #fff;
 }
 
 .vs-button.is-secondary {
-  background: rgb(131 199 241 / var(--tint, 1)) border-box;
+  background: #83c7f1;
 }
 
 .vs-button.is-outline {
@@ -4036,36 +4042,12 @@ html[data-intro] * {
   background: #fff;
 }
 
-.vs-button.is-hover {
-  --tint: 0.88;
-}
-
-.vs-button.is-secondary.is-hover {
-  --tint: 0.85;
-}
-
-.vs-button.is-pressed {
-  --tint: 0.72;
-}
-
-.vs-button.is-secondary.is-pressed {
-  --tint: 0.7;
-}
-
-.vs-button.is-outline.is-hover {
-  background: rgb(104 111 121 / 0.06);
-}
-
-.vs-button.is-outline.is-pressed {
-  border-color: rgb(104 111 121 / 0.4);
-  background: rgb(104 111 121 / 0.12);
-}
-
 .vs-row {
   display: flex;
   flex-wrap: wrap;
   gap: 10px 8px;
   white-space: nowrap;
+  zoom: 0.85;
 }
 
 .vs-badge {
@@ -4087,92 +4069,26 @@ html[data-intro] * {
   height: 16px;
 }
 
-.vs-nav {
-  display: flex;
-  height: 78px;
-  max-width: 370px;
-  padding: 8px 12px;
-  border: 1px solid rgb(104 111 121 / 0.12);
-  border-radius: 999px;
-  background: #fff;
-  box-shadow: 0 4px 12px rgb(0 0 0 / 0.08);
-}
+/* Type and colors on top, like Build Change's, then buttons and badges lined up under them */
+@media (min-width: 960px) {
+  .vs-board {
+    grid-template-columns: 337px 1fr;
+  }
 
-.vs-nav span {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  border-radius: 999px;
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 18px;
-}
+  .vs-board > div {
+    grid-column: auto;
+  }
 
-.vs-nav span:first-child {
-  background: rgb(131 199 241 / 0.45);
-  color: #224cb5;
-}
+  .vs-row {
+    align-items: center;
+    justify-content: space-between;
+    min-height: 38px;
+  }
 
-.vs-nav i {
-  display: grid;
-  place-items: center;
-  width: 24px;
-  height: 24px;
-}
-
-/* The countries start higher than the navigation beside them, since the badges are shorter than the buttons */
-.vs-board > .vs-tall {
-  grid-row: span 2;
-}
-
-.vs-board > .vs-badges {
-  grid-column: 3;
-}
-
-.vs-board > .vs-countries {
-  grid-row: 3 / span 2;
-  grid-column: 3;
-}
-
-.vs-countries p {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  height: 38px;
-  padding: 0 12px 0 18px;
-  border: 1px solid #d0d5dc;
-  border-radius: 19px;
-  box-shadow: 0 4px 12px rgb(0 0 0 / 0.08);
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 18px;
-}
-
-.vs-countries p + p {
-  margin-top: 14px;
-}
-
-.vs-countries i {
-  position: relative;
-  width: 18px;
-  height: 12px;
-  overflow: hidden;
-  border-radius: 2px;
-}
-
-/* Australia's is a bit bigger than its frame, and hangs over the top left */
-.vs-countries i img {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  max-width: none;
-}
-
-.vs-countries p > img {
-  margin-left: auto;
+  /* So all five fit on one line */
+  .vs-badge {
+    padding: 4px 9px;
+  }
 }
 
 @media (max-width: 959px) {
@@ -4187,11 +4103,6 @@ html[data-intro] * {
   /* Long names wrap instead of widening the board */
   .vs-board .bc-colors ol {
     grid-auto-columns: minmax(0, 1fr);
-  }
-
-  .vs-board > :is(.vs-tall, .vs-badges, .vs-countries) {
-    grid-row: auto;
-    grid-column: auto;
   }
 
   .vs-buttons {
