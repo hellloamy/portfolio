@@ -32,7 +32,7 @@ const experience: { role: string; company: string; logo: string; dates: string }
 ]
 
 const photos: Photo[] = [
-  { src: outside1, caption: 'pre-barn dance w/ hack4impact!!', tilt: -2.2, alt: 'Eleven friends posing together in a living room', crop: { width: '117.71%', height: '104.63%', left: '-8.83%', top: '-4.63%' } },
+  { src: outside1, caption: 'pre-barn dance with hack4impact!!', tilt: -2.2, alt: 'Eleven friends posing together in a living room', crop: { width: '117.71%', height: '104.63%', left: '-8.83%', top: '-4.63%' } },
   { src: outside2, caption: 'FINAL FOUR!! with the best', tilt: 1.4, alt: 'Friends in Illini colors posing outside at night', crop: { width: '100%', height: '100.01%', left: 0, top: 0 } },
   { src: outside3, caption: 'wcs board :D', tilt: -1.1, alt: 'Ten friends in spring dresses on a patio', crop: { width: '112.49%', height: '100%', left: '-6.43%', top: 0 } },
   { src: outside4, caption: 'my frat familyy', tilt: 2.6, alt: 'Five friends in blazers in a brick atrium', crop: { width: '125.13%', height: '111.23%', left: '-8.23%', top: '-11.23%' } },
