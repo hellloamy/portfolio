@@ -22,7 +22,7 @@ const columns: ProjectCardProps[][] = [
   ],
   [
     { title: 'Veeza', meta: 'Fall 2026', device: 'mobile', kind: '0 → 1', image: veezaMotion, to: '/projects/veeza', shape: 'aspect-[4/5]', className: 'order-2' },
-    { title: 'findback.', meta: 'Fall 2026', device: 'mobile', image: findbackMotion, to: '/projects/findback', shape: 'aspect-[8/7]', className: 'order-4' },
+    { title: 'findback.', meta: 'Fall 2026', device: 'mobile', kind: 'design challenge', image: findbackMotion, to: '/projects/findback', shape: 'aspect-[8/7]', className: 'order-4' },
   ],
 ]
 

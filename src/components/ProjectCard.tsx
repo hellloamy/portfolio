@@ -6,7 +6,7 @@ export type ProjectCardProps = {
   /** Shown as a tag, after "coming soon" until there's a `to` */
   device: 'mobile' | 'desktop'
   /** What sort of project it was, as a tag before the device */
-  kind?: '0 → 1' | 'redesign'
+  kind?: '0 → 1' | 'redesign' | 'design challenge'
   /** Left out for a placeholder, which gets a plain cover */
   image?: string
   to?: string

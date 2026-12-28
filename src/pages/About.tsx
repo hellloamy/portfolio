@@ -58,6 +58,11 @@ export default function About() {
               alt="Amy sitting on the Brooklyn Bridge with the Manhattan skyline behind"
               crop={{ width: '144.14%', height: '144.14%', left: '-3.79%', top: '-29.12%' }}
             />
+            <p className="about-bubble">
+              looking for summer 2027
+              <br />
+              internship opportunities!
+            </p>
           </div>
           <div className="about-words">
             <h1>hi! i’m amy</h1>
