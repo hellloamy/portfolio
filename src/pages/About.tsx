@@ -20,10 +20,10 @@ import outside5 from '../assets/images/about/outside-5.webp'
 /** Hovering a company pops up its `logo` */
 const experience: { role: string; company: string; logo: string; dates: string }[] = [
   {
-    role: 'Incoming Spring UI/UX Intern',
+    role: 'Incoming UI/UX Intern',
     company: 'COUNTRY Financial',
     logo: countryFinancial,
-    dates: 'Starting Jan 2027',
+    dates: 'Jan 2027 - May 2027',
   },
   { role: 'Product Designer', company: 'Hack4Impact', logo: hack4impact, dates: 'Sep 2026 - Present' },
   { role: 'Product Designer', company: 'Design Innovation', logo: designInnovation, dates: 'Sep 2025 - Present' },
