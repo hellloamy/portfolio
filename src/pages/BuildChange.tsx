@@ -94,8 +94,7 @@ const sections: CaseSection[] = [
         </p>
         <p>
           I led the design of the dashboard, validation runs, postprocessing scripts, image sort and request access
-          flow. Our team built the product and handed it off to Build Change&apos;s VP of Technology and AI/ML
-          engineer.
+          flow. Our team built the product and handed it off to Build Change&apos;s VP of Technology.
         </p>
       </>
     ),
