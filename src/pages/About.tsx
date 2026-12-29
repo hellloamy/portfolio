@@ -28,7 +28,7 @@ const experience: { role: string; company: string; logo: string; dates: string }
   { role: 'Product Designer', company: 'Hack4Impact', logo: hack4impact, dates: 'Sep 2026 - Present' },
   { role: 'Product Designer', company: 'Design Innovation', logo: designInnovation, dates: 'Sep 2025 - Dec 2026' },
   { role: 'Marketing Chair', company: 'Women in Computer Science', logo: wcs, dates: 'May 2026 - Present' },
-  { role: 'High School Intern', company: 'Code Ninjas', logo: codeNinjas, dates: 'May 2025 - July 2025' },
+  { role: 'Intern', company: 'Code Ninjas', logo: codeNinjas, dates: 'May 2025 - July 2025' },
 ]
 
 const photos: Photo[] = [
