@@ -93,7 +93,7 @@ const sections: CaseSection[] = [
           each photo through the model.
         </p>
         <p>
-          I led the design of the dashboard, validation runs, postprocessing scripts, image sort and request access
+          My focus was on the dashboard, validation runs, postprocessing scripts, image sort and request access
           flow. Our team built the product and handed it off to Build Change&apos;s VP of Technology.
         </p>
       </>
