@@ -29,7 +29,7 @@ const headers = [
 const teamPhotos: Photo[] = [
   {
     src: teamPhoto,
-    caption: 'i got in!! so grateful “findback.” led me to this amazing community',
+    caption: 'i got in!! so grateful findback led me to this amazing community',
     tilt: -1.8,
     alt: 'A big group of people in coats, posing by a lake with autumn trees behind them',
     // Trimmed on both sides, so the group is centered
@@ -173,7 +173,7 @@ const sections: CaseSection[] = [
         </ul>
 
         <h2>Drawing the illustration</h2>
-        <p>I drew the opening screen&apos;s illustration by hand: a box of lost things, passed from one person to another.</p>
+        <p>I drew the opening screen&apos;s illustration by hand: a box of lost items, passed from one person to another.</p>
         <FindbackDrawing />
 
         <h2>A/B testing</h2>
