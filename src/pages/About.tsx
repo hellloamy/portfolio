@@ -11,11 +11,11 @@ import cloudWisp from '../assets/images/landing/cloud-2.svg'
 import cloudLong from '../assets/images/landing/cloud-4.svg'
 import cloudSmall from '../assets/images/landing/cloud-7.svg'
 import portrait from '../assets/images/about/portrait.webp'
-import outside1 from '../assets/images/about/outside-1.webp'
 import outside2 from '../assets/images/about/outside-2.webp'
 import outside3 from '../assets/images/about/outside-3.webp'
 import outside4 from '../assets/images/about/outside-4.webp'
-import outside5 from '../assets/images/about/outside-5.webp'
+import outside6 from '../assets/images/about/outside-6.webp'
+import outside7 from '../assets/images/about/outside-7.webp'
 
 /** Hovering a company pops up its `logo` */
 const experience: { role: string; company: string; logo: string; dates: string }[] = [
@@ -32,11 +32,11 @@ const experience: { role: string; company: string; logo: string; dates: string }
 ]
 
 const photos: Photo[] = [
-  { src: outside1, caption: 'pre-barn dance with hack4impact!!', tilt: -2.2, alt: 'Eleven friends posing together in a living room', crop: { width: '117.71%', height: '104.63%', left: '-8.83%', top: '-4.63%' } },
   { src: outside2, caption: 'FINAL FOUR!! with the best', tilt: 1.4, alt: 'Friends in Illini colors posing outside at night', crop: { width: '100%', height: '100.01%', left: 0, top: 0 } },
   { src: outside3, caption: 'wcs board :D', tilt: -1.1, alt: 'Ten friends in spring dresses on a patio', crop: { width: '112.49%', height: '100%', left: '-6.43%', top: 0 } },
   { src: outside4, caption: 'my frat familyy', tilt: 2.6, alt: 'Five friends in blazers in a brick atrium', crop: { width: '125.13%', height: '111.23%', left: '-8.23%', top: '-11.23%' } },
-  { src: outside5, caption: 'bid day fall 2026!!', tilt: -1.7, alt: 'A big group of friends under happy bid day balloons', crop: { width: '100%', height: '100%', left: 0, top: 0, objectFit: 'cover' } },
+  { src: outside6, caption: 'badminton tournament in virginia!!', tilt: -2, alt: 'Amy and a doubles partner mid-rally on a green indoor badminton court', crop: { width: '100%', height: '100%', left: 0, top: 0 } },
+  { src: outside7, caption: 'visiting new york with hometown friends :)', tilt: 1.8, alt: 'Five friends laughing in front of the Manhattan skyline at night', crop: { width: '100%', height: '100%', left: 0, top: 0 } },
 ]
 
 /** Styled by .about in index.css */
