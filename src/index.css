@@ -3234,6 +3234,12 @@ html[data-intro] * {
   padding-top: 71px;
   border: 2px dashed #d3dfde;
   border-radius: calc(10px * var(--smooth));
+  transition: opacity 0.2s;
+}
+
+/* Off while a folder is attached, since a script only has one */
+.bcs-drop[data-full] {
+  opacity: 0.4;
 }
 
 .bcs-drop p {
@@ -3274,16 +3280,21 @@ html[data-intro] * {
 
 .bcs-script span {
   display: inline-block;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 12px;
+  line-height: 18px;
+  white-space: pre;
   color: #022b25;
 }
 
 .bcs-script [data-typing] {
-  animation: bcs-type 1.2s steps(41);
+  animation: bcs-type 1.4s steps(16);
 }
 
+/* A line at a time */
 @keyframes bcs-type {
   from {
-    clip-path: inset(0 100% 0 0);
+    clip-path: inset(0 0 100%);
   }
   to {
     clip-path: inset(0);
