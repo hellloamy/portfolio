@@ -219,7 +219,7 @@ const sections: CaseSection[] = [
           </li>
         </ul>
         <div className="case-screens">
-          <BuildChangeIssues titles={<h2>What didn&apos;t work at first</h2>} />
+          <BuildChangeIssues titles={<h2>What our first draft got wrong</h2>} />
         </div>
       </>
     ),
